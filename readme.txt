@@ -5,7 +5,7 @@ Tags: elementor, atomic, global classes, animations, design system
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.25.0
+Stable tag: 0.25.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -130,6 +130,11 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 
 == Changelog ==
 
+= 0.25.1 =
+* Fixed: MCP capabilities never fill an email slot with WordPress's admin email (on a copied site that was whoever set it up, not the business): give the business's email, or the slot stays empty.
+* Fixed: Review avatars skip "and", "&" and "+", so "Tom and Shelley" shows TS.
+* Improved: MCP capabilities: nori/create-page notes when Bento reviews leave a short last row (3 or 6 fill the rows).
+
 = 0.25.0 =
 * New: MCP capabilities: nori/set-seo takes business details (business type, phone, founding year, license, areas served, hours, address and profiles) and shows them to search engines as LocalBusiness structured data on Yoast SEO's Organization, and can switch on Yoast's llms.txt for AI search tools.
 
@@ -185,12 +190,5 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 = 0.20.1 =
 * Improved: On phones the header's button moves into the phone menu (it's at the bottom of the open menu), so the header bar has room for long business names.
 * Improved: The readme describes Nori's MCP server and its tools, and the template screenshots on the Templates screen are up to date.
-
-= 0.20.0 =
-* New: MCP abilities nori/update-page and nori/get-pages: change a page in place (one section's content or style, remove or add sections, or the whole page) and it keeps its address, SEO and any edits made in Elementor to the other sections.
-* New: Pages made from templates switch on Smooth Scroll (Snappy, 0.5s) and Exit-Fade-Up, and their sections fade as visitors scroll. If Slide-Fade-Blur is already on, pages use it instead. A site's own scroll speed is kept.
-* Improved: Mobile Menu matches its header: under a rounded header bar (Bento) it opens as a rounded card just below it; under a square header (Studio) as a full-width sheet. A tap outside closes it.
-* Improved: Galleries lay out any number of photos with every row full, in both styles.
-* Improved: Pages made over MCP leave out the reviews section when no real reviews are given.
 
 Older versions: https://noriforelement.com/changelog.html

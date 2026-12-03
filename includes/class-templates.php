@@ -199,13 +199,16 @@ class Templates {
 	/**
 	 * What the site already knows about itself, for slots of the same name: the business name from
 	 * the site title, the email from WordPress's settings. Everything else keeps its sample text.
+	 *
+	 * @param bool $email Fill email slots with WordPress's admin email. The MCP abilities pass false:
+	 *                    on a copied site that's whoever set the site up, not the business's address.
 	 */
-	public static function site_details() {
+	public static function site_details( $email = true ) {
 		$name = get_bloginfo( 'name' );
 		return array_filter(
 			array(
 				'business_name' => $name,
-				'email'         => get_option( 'admin_email' ),
+				'email'         => $email ? get_option( 'admin_email' ) : '',
 				'legal_line'    => '© ' . gmdate( 'Y' ) . ( $name ? ' ' . $name : '' ),
 			)
 		);
@@ -232,14 +235,15 @@ class Templates {
 	 * A page template's sections, each with the site's details, the template's own content and the
 	 * content given for it (by section index).
 	 *
+	 * @param bool $email Fill email slots with WordPress's admin email (see site_details()).
 	 * @return array[] [ key, variant, content ] per section; [] for an unknown template.
 	 */
-	public function page_sections( $key, array $content = array() ) {
+	public function page_sections( $key, array $content = array(), $email = true ) {
 		$p = $this->page( $key );
 		if ( ! $p ) {
 			return array();
 		}
-		$details  = self::site_details();
+		$details  = self::site_details( $email );
 		$sections = array();
 		foreach ( array_values( $p['sections'] ) as $i => $s ) {
 			$tpl        = $this->get( $s['key'] ?? '' );
@@ -849,6 +853,8 @@ class Templates {
 		}
 		if ( 'initials' === $filter ) {
 			$words = is_scalar( $value ) ? preg_split( '/\s+/', trim( (string) $value ) ) : array();
+			// "Tom and Shelley" is TS, not TA.
+			$words = array_filter( $words, fn( $w ) => ! in_array( strtolower( $w ), array( 'and', '&', '+' ), true ) );
 			return strtoupper( implode( '', array_map( fn( $w ) => mb_substr( $w, 0, 1 ), array_slice( array_filter( (array) $words ), 0, 2 ) ) ) );
 		}
 				if ( 'mailto' === $filter ) {

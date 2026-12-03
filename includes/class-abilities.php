@@ -134,7 +134,7 @@ class Abilities {
 			'nori/create-page',
 			array(
 				'label'               => __( 'Create a page from Nori templates', 'nori-for-elementor' ),
-				'description'         => __( 'Creates an Elementor page (a draft unless you say otherwise) from a Nori page template, or from a list of section templates in the order you give. Fill each section\'s slots with content for the business; anything left out keeps the template\'s sample text (except reviews: a testimonials section without real items is left out), and the business name and email come from the site. Every element is a normal Elementor Atomic element styled with Nori classes and variables, so it stays easy to edit. Returns the page id, its address on the site (for menus and buttons) and its edit, preview and view links.', 'nori-for-elementor' ),
+				'description'         => __( 'Creates an Elementor page (a draft unless you say otherwise) from a Nori page template, or from a list of section templates in the order you give. Fill each section\'s slots with content for the business; anything left out keeps the template\'s sample text (except reviews: a testimonials section without real items is left out), and the business name comes from the site title (give the business\'s email: WordPress\'s admin email is never used). Every element is a normal Elementor Atomic element styled with Nori classes and variables, so it stays easy to edit. Returns the page id, its address on the site (for menus and buttons) and its edit, preview and view links.', 'nori-for-elementor' ),
 				'category'            => self::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -362,7 +362,7 @@ class Abilities {
 						),
 						'header_footer' => array(
 							'type'                 => 'object',
-							'description'          => __( 'Make the site header and footer. Slot values for each, as in nori/list-templates (sections site-header and site-footer); the business name and email come from the site. Give the business\'s real phone, address and hours: left out, they stay empty. Use {} for both to keep the sample menu and button.', 'nori-for-elementor' ),
+							'description'          => __( 'Make the site header and footer. Slot values for each, as in nori/list-templates (sections site-header and site-footer); the business name comes from the site title. Give the business\'s real email, phone, address and hours: left out, they stay empty. Use {} for both to keep the sample menu and button.', 'nori-for-elementor' ),
 							'properties'           => array(
 								'header'  => array( 'type' => 'object' ),
 								'footer'  => array( 'type' => 'object' ),
@@ -940,7 +940,6 @@ class Abilities {
 			),
 			'site'       => array(
 				'business_name' => get_bloginfo( 'name' ),
-				'email'         => (string) get_option( 'admin_email' ),
 				'site_type'     => $this->site_type(),
 				'preset'        => (string) ( $brand['preset'] ?? '' ),
 				'header_footer' => (bool) $this->plugin->site_parts->status()['parts'],
@@ -975,10 +974,10 @@ class Abilities {
 				/* translators: %s: list of page template keys. */
 				return new WP_Error( 'nori_ability_template', sprintf( __( 'There is no page template with that key. Use one of: %s.', 'nori-for-elementor' ), implode( ', ', array_keys( $templates->pages() ) ) ) );
 			}
-			$sections = $templates->page_sections( $key, array_values( array_map( fn( $c ) => is_array( $c ) ? $c : array(), (array) ( $input['content'] ?? array() ) ) ) );
+			$sections = $templates->page_sections( $key, array_values( array_map( fn( $c ) => is_array( $c ) ? $c : array(), (array) ( $input['content'] ?? array() ) ) ), false );
 			$title    = (string) ( $p['title'] ?? $p['label'] ?? $key );
 		} else {
-			$details  = Templates::site_details();
+			$details  = Templates::site_details( false );
 			$sections = array();
 			foreach ( array_values( (array) ( $input['sections'] ?? array() ) ) as $i => $s ) {
 				$skey = sanitize_key( (string) ( $s['key'] ?? '' ) );
@@ -1007,6 +1006,12 @@ class Abilities {
 				/* translators: %s: section name. */
 				$notes[] = sprintf( __( 'Left out the %s section: no real ones were given. Add it with nori/update-page when the owner has some.', 'nori-for-elementor' ), $this->plugin->templates->get( $s['key'] )['label'] ?? $s['key'] );
 				continue;
+			}
+			// Bento lays reviews out three to a row: 4 or 5 leave a short last row.
+			$n = 'testimonials' === $s['key'] ? count( (array) ( $s['content']['items'] ?? array() ) ) : 0;
+			if ( $n > 3 && $n % 3 && 'bento' === ( empty( $s['variant'] ) ? Templates::site_style() : $s['variant'] ) ) {
+				/* translators: %d: number of reviews. */
+				$notes[] = sprintf( __( 'The Testimonials section has %d reviews, three to a row, so the last row is short: 3 or 6 fill the rows.', 'nori-for-elementor' ), $n );
 			}
 			$out[] = $s;
 		}
@@ -1119,7 +1124,7 @@ class Abilities {
 						array(
 							'key'     => $key,
 							'variant' => sanitize_key( (string) ( $a['variant'] ?? '' ) ),
-							'content' => array_merge( array_intersect_key( Templates::site_details(), (array) ( $tpl['slots'] ?? array() ) ), (array) ( $a['content'] ?? array() ) ),
+							'content' => array_merge( array_intersect_key( Templates::site_details( false ), (array) ( $tpl['slots'] ?? array() ) ), (array) ( $a['content'] ?? array() ) ),
 						),
 					),
 					$notes
@@ -1750,7 +1755,7 @@ class Abilities {
 			if ( $logo && ! isset( $content['header']['logo'] ) ) {
 				$content['header']['logo'] = $logo;
 			}
-			$r = $this->plugin->site_parts->create( $content, array_values( array_intersect( (array) ( $hf['replace'] ?? array() ), array( 'header', 'footer' ) ) ), sanitize_key( (string) ( $hf['style'] ?? '' ) ) );
+			$r = $this->plugin->site_parts->create( $content, array_values( array_intersect( (array) ( $hf['replace'] ?? array() ), array( 'header', 'footer' ) ) ), sanitize_key( (string) ( $hf['style'] ?? '' ) ), false );
 			if ( is_wp_error( $r ) ) {
 				return $r;
 			}

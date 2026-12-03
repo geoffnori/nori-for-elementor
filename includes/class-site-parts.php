@@ -146,9 +146,10 @@ class Site_Parts {
 	 * @param array  $replace Parts to make again even though they exist ('header', 'footer'). The old one
 	 *                        goes to the trash, so it can be restored.
 	 * @param string $style   The look to make them in (a key of Templates::styles()); '' keeps the site's.
+	 * @param bool   $email   Fill the email with WordPress's admin email when none is given (see Templates::site_details()).
 	 * @return array|WP_Error { made: string[], kept: string[], replaced: string[], notes: string[] }
 	 */
-	public function create( array $content = array(), array $replace = array(), $style = '' ) {
+	public function create( array $content = array(), array $replace = array(), $style = '', $email = true ) {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return new WP_Error( 'nori_site_parts', __( 'Only administrators can add a site header and footer.', 'nori-for-elementor' ) );
 		}
@@ -162,7 +163,7 @@ class Site_Parts {
 		$name   = get_bloginfo( 'name' );
 		$common = array(
 			'business_name' => $name ? $name : null,
-			'email'         => get_option( 'admin_email' ),
+			'email'         => $email ? get_option( 'admin_email' ) : '',
 			'legal_line'    => '© ' . gmdate( 'Y' ) . ( $name ? ' ' . $name : '' ),
 			// The site's logo (Customizer or Site Identity), so a header made later still shows it.
 			'logo'          => wp_attachment_is_image( (int) get_theme_mod( 'custom_logo' ) ) ? (int) get_theme_mod( 'custom_logo' ) : null,
