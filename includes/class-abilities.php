@@ -579,7 +579,7 @@ class Abilities {
 			'nori/set-seo',
 			array(
 				'label'               => __( 'Set search and sharing details (Yoast SEO)', 'nori-for-elementor' ),
-				'description'         => __( 'Writes each page\'s SEO title, meta description, social sharing image and focus keyphrase into Yoast SEO, and the site\'s organization name, logo and default sharing image. Needs Yoast SEO (free) active. Titles of 60 characters or less and descriptions of 70 to 160 show best; sharing images should be 1200×630 (add them with nori/add-image).', 'nori-for-elementor' ),
+				'description'         => __( 'Writes each page\'s SEO title, meta description, social sharing image and focus keyphrase into Yoast SEO, and the site\'s organization name, logo and default sharing image. For local search and AI answers, also give site.business (LocalBusiness schema: type, description, phone, address or areas served, hours, license, profiles) and site.llms_txt. Needs Yoast SEO (free) active. Titles of 60 characters or less and descriptions of 70 to 160 show best; sharing images should be 1200×630 (add them with nori/add-image).', 'nori-for-elementor' ),
 				'category'            => self::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -599,6 +599,62 @@ class Abilities {
 								'default_image' => array(
 									'type'        => 'integer',
 									'description' => __( 'Media library id of the sharing image for pages without their own (1200×630).', 'nori-for-elementor' ),
+								),
+								'business'      => array(
+									'type'                 => 'object',
+									'description'          => __( 'The business as a schema.org LocalBusiness, added to Yoast\'s Organization schema for local search and AI answers. Real details only; leave out what you don\'t know. An empty object removes them.', 'nori-for-elementor' ),
+									'properties'           => array(
+										'type'          => array(
+											'type'        => 'string',
+											'enum'        => Site_Tools::business_types(),
+											'description' => __( 'The closest schema.org type, like Plumber, HomeAndConstructionBusiness or Bakery. Default LocalBusiness.', 'nori-for-elementor' ),
+										),
+										'description'   => array(
+											'type'      => 'string',
+											'maxLength' => 500,
+											'description' => __( 'Two or three plain sentences: what the business does, where, since when, and what sets it apart.', 'nori-for-elementor' ),
+										),
+										'phone'         => array( 'type' => 'string', 'maxLength' => 25, 'description' => __( 'Like +1-407-555-0100.', 'nori-for-elementor' ) ),
+										'email'         => array( 'type' => 'string', 'maxLength' => 200 ),
+										'founding_year' => array( 'type' => 'integer' ),
+										'address'       => array(
+											'type'                 => 'object',
+											'properties'           => array(
+												'street'      => array( 'type' => 'string' ),
+												'city'        => array( 'type' => 'string' ),
+												'region'      => array( 'type' => 'string', 'description' => __( 'State or region, like FL.', 'nori-for-elementor' ) ),
+												'postal_code' => array( 'type' => 'string' ),
+												'country'     => array( 'type' => 'string', 'description' => __( 'Two-letter code, like US.', 'nori-for-elementor' ) ),
+											),
+											'additionalProperties' => false,
+										),
+										'area_served'   => array(
+											'type'        => 'array',
+											'items'       => array( 'type' => 'string' ),
+											'maxItems'    => 50,
+											'description' => __( 'Cities and neighborhoods served, for a business that goes to its customers.', 'nori-for-elementor' ),
+										),
+										'opening_hours' => array(
+											'type'        => 'array',
+											'items'       => array( 'type' => 'string' ),
+											'description' => __( 'Like "Mo-Fr 08:00-17:00" and "Sa 09:00-12:00".', 'nori-for-elementor' ),
+										),
+										'credential'    => array(
+											'type'        => 'string',
+											'maxLength'   => 200,
+											'description' => __( 'A license or certification, like "Florida Certified Pool Contractor, License No. 1458116".', 'nori-for-elementor' ),
+										),
+										'same_as'       => array(
+											'type'        => 'array',
+											'items'       => array( 'type' => 'string' ),
+											'description' => __( 'https addresses of the business\'s own profiles: Google Business Profile, Facebook, Yelp, BBB.', 'nori-for-elementor' ),
+										),
+									),
+									'additionalProperties' => false,
+								),
+								'llms_txt'      => array(
+									'type'        => 'boolean',
+									'description' => __( 'Have Yoast SEO publish /llms.txt, a plain summary of the site for AI assistants.', 'nori-for-elementor' ),
 								),
 							),
 							'additionalProperties' => false,

@@ -5,7 +5,7 @@ Tags: elementor, atomic, global classes, animations, design system
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.24.5
+Stable tag: 0.25.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -129,6 +129,9 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 6. Button effects, each its own module with a live preview.
 
 == Changelog ==
+
+= 0.25.0 =
+* New: MCP capabilities: nori/set-seo takes business details (business type, phone, founding year, license, areas served, hours, address and profiles) and shows them to search engines as LocalBusiness structured data on Yoast SEO's Organization, and can switch on Yoast's llms.txt for AI search tools.
 
 = 0.24.5 =
 * Improved: Tested with Elementor 4.4 and WordPress 7.2.

@@ -267,12 +267,174 @@ class Site_Tools {
 		return class_exists( '\WPSEO_Meta' ) && class_exists( '\WPSEO_Options' );
 	}
 
+	/** The business details nori/set-seo adds to Yoast's Organization schema. */
+	const BUSINESS_OPTION = 'nori_fe_business';
+
+	/** schema.org LocalBusiness types a small-business site can be. */
+	public static function business_types() {
+		return array( 'LocalBusiness', 'HomeAndConstructionBusiness', 'GeneralContractor', 'Electrician', 'HVACBusiness', 'HousePainter', 'Locksmith', 'MovingCompany', 'Plumber', 'RoofingContractor', 'ProfessionalService', 'AccountingService', 'LegalService', 'AutomotiveBusiness', 'AutoRepair', 'HealthAndBeautyBusiness', 'BeautySalon', 'HairSalon', 'DaySpa', 'MedicalBusiness', 'Dentist', 'ChildCare', 'DryCleaningOrLaundry','EmergencyService', 'EntertainmentBusiness', 'SportsActivityLocation', 'ExerciseGym', 'FoodEstablishment', 'Bakery', 'CafeOrCoffeeShop', 'Restaurant', 'LodgingBusiness', 'RealEstateAgent', 'Store', 'TravelAgency', 'AnimalShelter', 'EmploymentAgency', 'FinancialService', 'InternetCafe', 'Library', 'RadioStation', 'RecyclingCenter', 'SelfStorage', 'ShoppingCenter', 'TouristInformationCenter' );
+	}
+
+	/** Front end: Yoast prints the schema, Nori only adds the business details to it. */
+	public function register_hooks() {
+		add_filter( 'wpseo_schema_organization', array( $this, 'business_schema' ) );
+	}
+
+	/**
+	 * Yoast's Organization piece, made a LocalBusiness with the details given to nori/set-seo:
+	 * description, phone, email, address, areas served, founding year, opening hours, a license
+	 * or other credential and profile links. Only what was given; nothing is guessed.
+	 *
+	 * @param mixed $data Yoast's Organization schema piece.
+	 * @return mixed
+	 */
+	public function business_schema( $data ) {
+		$b = get_option( self::BUSINESS_OPTION );
+		if ( ! is_array( $data ) || ! is_array( $b ) || empty( $b ) ) {
+			return $data;
+		}
+		$types         = array_values( array_unique( array_merge( (array) ( $data['@type'] ?? 'Organization' ), array( $b['type'] ?? 'LocalBusiness' ) ) ) );
+		$data['@type'] = $types;
+		$map           = array(
+			'description'   => 'description',
+			'phone'         => 'telephone',
+			'email'         => 'email',
+			'founding_year' => 'foundingDate',
+		);
+		foreach ( $map as $from => $to ) {
+			if ( isset( $b[ $from ] ) && '' !== (string) $b[ $from ] ) {
+				$data[ $to ] = (string) $b[ $from ];
+			}
+		}
+		if ( ! empty( $b['address'] ) ) {
+			$address = array( '@type' => 'PostalAddress' );
+			foreach ( array( 'street' => 'streetAddress', 'city' => 'addressLocality', 'region' => 'addressRegion', 'postal_code' => 'postalCode', 'country' => 'addressCountry' ) as $from => $to ) {
+				if ( ! empty( $b['address'][ $from ] ) ) {
+					$address[ $to ] = (string) $b['address'][ $from ];
+				}
+			}
+			$data['address'] = $address;
+		}
+		if ( ! empty( $b['area_served'] ) ) {
+			$data['areaServed'] = array_map(
+				fn( $name ) => array(
+					'@type' => 'Place',
+					'name'  => (string) $name,
+				),
+				(array) $b['area_served']
+			);
+		}
+		if ( ! empty( $b['opening_hours'] ) ) {
+			$data['openingHours'] = array_values( (array) $b['opening_hours'] );
+		}
+		if ( ! empty( $b['credential'] ) ) {
+			$data['hasCredential'] = array(
+				'@type'              => 'EducationalOccupationalCredential',
+				'credentialCategory' => 'license',
+				'name'               => (string) $b['credential'],
+			);
+		}
+		if ( ! empty( $b['same_as'] ) ) {
+			$data['sameAs'] = array_values( array_unique( array_merge( (array) ( $data['sameAs'] ?? array() ), (array) $b['same_as'] ) ) );
+		}
+		return $data;
+	}
+
+	/**
+	 * Check and clean the business details for nori/set-seo. An empty object clears them.
+	 *
+	 * @return array|WP_Error The clean details.
+	 */
+	private static function clean_business( array $in ) {
+		$bad = fn( $field, $why ) => new WP_Error(
+			'nori_seo_input',
+			/* translators: 1: field name, 2: what it must be. */
+			sprintf( __( 'site.business.%1$s %2$s', 'nori-for-elementor' ), $field, $why )
+		);
+		$out = array();
+		if ( isset( $in['type'] ) ) {
+			if ( ! in_array( $in['type'], self::business_types(), true ) ) {
+				return $bad( 'type', __( 'must be one of the schema.org LocalBusiness types this tool lists.', 'nori-for-elementor' ) );
+			}
+			$out['type'] = $in['type'];
+		}
+		foreach ( array( 'description' => 500, 'credential' => 200 ) as $k => $max ) {
+			if ( isset( $in[ $k ] ) && '' !== trim( (string) $in[ $k ] ) ) {
+				$out[ $k ] = mb_substr( sanitize_text_field( (string) $in[ $k ] ), 0, $max );
+			}
+		}
+		if ( isset( $in['phone'] ) && '' !== trim( (string) $in['phone'] ) ) {
+			$phone = trim( (string) $in['phone'] );
+			if ( ! preg_match( '/^\+?[0-9 ().-]{7,25}$/', $phone ) ) {
+				return $bad( 'phone', __( 'must be a phone number, like +1-407-555-0100.', 'nori-for-elementor' ) );
+			}
+			$out['phone'] = $phone;
+		}
+		if ( isset( $in['email'] ) && '' !== trim( (string) $in['email'] ) ) {
+			if ( ! is_email( trim( (string) $in['email'] ) ) ) {
+				return $bad( 'email', __( 'must be an email address.', 'nori-for-elementor' ) );
+			}
+			$out['email'] = sanitize_email( (string) $in['email'] );
+		}
+		if ( isset( $in['founding_year'] ) ) {
+			$year = (int) $in['founding_year'];
+			if ( $year < 1700 || $year > (int) gmdate( 'Y' ) ) {
+				return $bad( 'founding_year', __( 'must be a year, like 2003.', 'nori-for-elementor' ) );
+			}
+			$out['founding_year'] = (string) $year;
+		}
+		if ( isset( $in['address'] ) && is_array( $in['address'] ) ) {
+			$address = array();
+			foreach ( array( 'street', 'city', 'region', 'postal_code' ) as $k ) {
+				if ( isset( $in['address'][ $k ] ) && '' !== trim( (string) $in['address'][ $k ] ) ) {
+					$address[ $k ] = mb_substr( sanitize_text_field( (string) $in['address'][ $k ] ), 0, 200 );
+				}
+			}
+			if ( isset( $in['address']['country'] ) && '' !== (string) $in['address']['country'] ) {
+				if ( ! preg_match( '/^[A-Za-z]{2}$/', (string) $in['address']['country'] ) ) {
+					return $bad( 'address.country', __( 'must be a two-letter country code, like US.', 'nori-for-elementor' ) );
+				}
+				$address['country'] = strtoupper( (string) $in['address']['country'] );
+			}
+			if ( $address ) {
+				$out['address'] = $address;
+			}
+		}
+		if ( isset( $in['area_served'] ) ) {
+			$areas = array_values( array_filter( array_map( fn( $a ) => mb_substr( sanitize_text_field( (string) $a ), 0, 100 ), array_filter( (array) $in['area_served'], 'is_scalar' ) ) ) );
+			if ( $areas ) {
+				$out['area_served'] = array_slice( array_unique( $areas ), 0, 50 );
+			}
+		}
+		if ( isset( $in['opening_hours'] ) ) {
+			$day = '(Mo|Tu|We|Th|Fr|Sa|Su)';
+			foreach ( (array) $in['opening_hours'] as $h ) {
+				if ( ! is_string( $h ) || ! preg_match( "/^$day(-$day)?(,$day(-$day)?)* ([01][0-9]|2[0-4]):[0-5][0-9]-([01][0-9]|2[0-4]):[0-5][0-9]$/", $h ) ) {
+					return $bad( 'opening_hours', __( 'must be like "Mo-Fr 08:00-17:00" or "Sa 09:00-12:00".', 'nori-for-elementor' ) );
+				}
+				$out['opening_hours'][] = $h;
+			}
+		}
+		if ( isset( $in['same_as'] ) ) {
+			foreach ( (array) $in['same_as'] as $url ) {
+				if ( ! is_string( $url ) || 'https' !== wp_parse_url( $url, PHP_URL_SCHEME ) || ! wp_http_validate_url( $url ) ) {
+					return $bad( 'same_as', __( 'must be https addresses of the business\'s profiles (Google Business Profile, Facebook, Yelp…).', 'nori-for-elementor' ) );
+				}
+				$out['same_as'][] = esc_url_raw( $url );
+			}
+		}
+		if ( $out && ! isset( $out['type'] ) ) {
+			$out['type'] = 'LocalBusiness';
+		}
+		return $out;
+	}
+
 	/**
 	 * Set search and sharing details through Yoast SEO: per page the SEO title, meta description,
 	 * social image and focus keyphrase; for the site the organization, its logo and the default
 	 * social image. Nothing is printed by Nori: Yoast outputs the tags.
 	 *
-	 * @param array $site  { organization?, logo?, default_image? }
+	 * @param array $site  { organization?, logo?, default_image?, business?, llms_txt? }
 	 * @param array $pages [ { id, title?, description?, image?, focus_keyphrase? } ]
 	 * @return array|WP_Error
 	 */
@@ -298,8 +460,48 @@ class Site_Tools {
 				return new WP_Error( 'nori_seo_input', sprintf( __( 'pages[%d].image must be the id of an image in the media library.', 'nori-for-elementor' ), $i ) );
 			}
 		}
+		$business = null;
+		if ( isset( $site['business'] ) ) {
+			$business = self::clean_business( (array) $site['business'] );
+			if ( is_wp_error( $business ) ) {
+				return $business;
+			}
+		}
+		$llms_supported = null !== \WPSEO_Options::get( 'enable_llms_txt', null );
 
 		$out_site = array();
+		$notes    = array();
+		if ( null !== $business ) {
+			if ( $business ) {
+				update_option( self::BUSINESS_OPTION, $business, true );
+				// Also in Yoast's own Organization details, where the owner can see them.
+				$yoast = array(
+					'org-description'   => $business['description'] ?? '',
+					'org-phone'         => $business['phone'] ?? '',
+					'org-email'         => $business['email'] ?? '',
+					'org-founding-date' => $business['founding_year'] ?? '',
+				);
+				foreach ( $yoast as $k => $v ) {
+					if ( null !== \WPSEO_Options::get( $k, null ) ) {
+						\WPSEO_Options::set( $k, $v );
+					}
+				}
+				if ( empty( $business['address'] ) && empty( $business['area_served'] ) ) {
+					$notes[] = __( 'Local search works best with an address or the areas the business serves (site.business.address or area_served).', 'nori-for-elementor' );
+				}
+			} else {
+				delete_option( self::BUSINESS_OPTION );
+			}
+			$out_site['business'] = (object) $business;
+		}
+		if ( isset( $site['llms_txt'] ) ) {
+			if ( $llms_supported ) {
+				\WPSEO_Options::set( 'enable_llms_txt', (bool) $site['llms_txt'] );
+				$out_site['llms_txt'] = (bool) $site['llms_txt'];
+			} else {
+				$notes[] = __( 'This Yoast SEO version can\'t make an llms.txt file: update Yoast SEO, then try again.', 'nori-for-elementor' );
+			}
+		}
 		if ( isset( $site['organization'] ) && '' !== trim( (string) $site['organization'] ) ) {
 			\WPSEO_Options::set( 'company_or_person', 'company' );
 			\WPSEO_Options::set( 'company_name', sanitize_text_field( (string) $site['organization'] ) );
@@ -361,7 +563,6 @@ class Site_Tools {
 			);
 		}
 
-		$notes = array();
 		if ( '0' === (string) get_option( 'blog_public' ) ) {
 			$notes[] = __( 'Search engines are asked not to index this site (Settings > Reading). That\'s usual on a staging site; switch it off when the site goes live.', 'nori-for-elementor' );
 		}

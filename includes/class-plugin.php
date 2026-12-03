@@ -114,6 +114,7 @@ class Plugin {
 		$this->templates  = new Templates( $this->library, $this->classes, $this->variables );
 		$this->site_parts = new Site_Parts( $this->templates );
 		$this->site_tools = new Site_Tools();
+		$this->site_tools->register_hooks();
 		$this->site_parts->register_hooks();
 
 		$this->modules->register_hooks();
