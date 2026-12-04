@@ -5,7 +5,7 @@ Tags: elementor, atomic, global classes, animations, design system
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.25.1
+Stable tag: 0.26.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,7 +31,7 @@ See every class, module and page template, with live demos, at [noriforelement.c
 
 * Four styles to pick from: Studio (quiet and editorial, with large type, lots of white space and hairline rules), Bento (friendly and bold, with rounded tiles in mixed sizes and whole tiles in your accent color), Billboard (poster-sized type and full-width video, with your name across the page and the video playing inside the letters) and Lens (refined and full width, with headlines that rise in word by word and a video that opens to the full screen as you scroll).
 * Twenty ready-made pages, five in each style: Home, Services, About, Our work and Contact, shown as a grid of screenshots. One click makes a draft page with sample text.
-* Pages are built from thirteen sections (hero, services, about, steps, numbers, reviews, team, gallery, questions, call to action, contact and more), made of ordinary Atomic elements and Nori classes, so you can change anything in Elementor. Colors and type follow your brand preset and type scale, in light and dark mode.
+* Pages are built from fifteen sections (hero, services, about, steps, pricing, numbers, logos, reviews, team, gallery, questions, call to action, contact and more), made of ordinary Atomic elements and Nori classes, so you can change anything in Elementor. Colors and type follow your brand preset and type scale, in light and dark mode.
 * A site header and footer for the whole site, in any style: in Elementor Pro's Theme Builder when you have Pro, or as Elementor templates Nori shows on every page with the Hello Elementor theme. Edit them once and every page changes.
 
 **Built for MCP**
@@ -130,6 +130,15 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 
 == Changelog ==
 
+= 0.26.0 =
+* New: Two new sections in all four styles: Pricing (a card per plan with its price, an optional badge that highlights one plan, fine print and a button) and Logos (a row of certification, award or partner logos, each with an optional link).
+* New: Billboard service rows can link to a page (the arrow shows only on linked rows), and the first Billboard review can have a short pull quote shown large, with the full review under it.
+* New: The contact section can show a note and a schedule button with the opening hours or instead of them, for classes and appointments whose times change.
+* New: MCP capabilities: nori/add-image also takes short MP4 and WebM videos for the video slots; nori/site-status reports Yoast SEO; nori/set-seo refreshes llms.txt right away.
+* New: 19 more icons for gyms, salons, pet care, trades, food and events.
+* Improved: On new sites, poster and refined text (phone numbers, stats, service names, reviews) uses the heading font. Sites updating from an earlier version keep their look until fonts are set again.
+* Fixed: Billboard about and every contact section no longer show an image placeholder on the live page when no image is given; the text takes the room.
+
 = 0.25.1 =
 * Fixed: MCP capabilities never fill an email slot with WordPress's admin email (on a copied site that was whoever set it up, not the business): give the business's email, or the slot stays empty.
 * Fixed: Review avatars skip "and", "&" and "+", so "Tom and Shelley" shows TS.
@@ -178,17 +187,5 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 * Improved: Each module says how it behaves next to the others: which ones are either-or, which wait their turn, which step aside in one spot, which team up, and which were checked together with no clash. Shown on each module in Nori, listed by nori/list-modules for AI assistants, and on the website.
 * Improved: Background videos pause while the Lightbox is open, and Split Reveal leaves video text headings whole.
 * Fixed: Fit Text on a heading in a column that hugs its content made the page scroll sideways instead of shrinking the text.
-
-= 0.21.0 =
-* New: Two new template styles, Billboard and Lens, each with five pages (Home, Services, About, Our work and Contact) and its own header and footer. Billboard puts your name across the page with video inside the letters, huge service names and bold color blocks. Lens has headlines that rise in word by word, a video that opens to the full screen as you scroll, and rounded panels.
-* New: Background Video module for Elementor's own Background Video element: a tint in your band color (even, darker at the bottom or on the left), tidy play and pause buttons, videos pause when they're off screen, hold still for visitors who prefer less motion, and can be skipped on phones. With video-text-np the video plays inside a heading's letters.
-* New: Fit Text, Split Reveal and Scroll Expand modules: poster-sized headlines that fill the width, headlines that rise in word by word, and a framed panel that opens to the full width as it scrolls.
-* New: Billboard and Lens pages start with a short abstract video loop that ships with Nori. Pick your own video in Elementor, or give its address to the AI over MCP.
-* Improved: Making a page from a template switches on the modules its sections need.
-* Improved: Each style suggests a heading and body font pair, which nori/list-templates shares with AI assistants for sites without their own fonts.
-
-= 0.20.1 =
-* Improved: On phones the header's button moves into the phone menu (it's at the bottom of the open menu), so the header bar has room for long business names.
-* Improved: The readme describes Nori's MCP server and its tools, and the template screenshots on the Templates screen are up to date.
 
 Older versions: https://noriforelement.com/changelog.html

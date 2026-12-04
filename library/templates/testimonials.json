@@ -37,6 +37,10 @@
     },
     "detail": {
      "type": "text"
+    },
+    "pull_quote": {
+     "type": "text",
+     "help": "Billboard: a short exact excerpt of the first review (under about 100 characters) shown in huge type, with the full review under it. Without one the whole first review is huge."
     }
    },
    "sample": [
@@ -61,7 +65,7 @@
    "label": "Video",
    "type": "video",
    "sample": "sample",
-   "help": "Billboard and Lens: a short looping video (MP4, no sound needed). Studio and Bento don't use it."
+   "help": "Billboard and Lens: a short looping video, no sound needed: the id of an MP4 or WebM added with nori-add-image, an https address of an MP4, or sample. Studio and Bento don't use it."
   }
  },
  "variants": {
@@ -759,6 +763,42 @@
         },
         {
          "el": "e-paragraph",
+         "text": "“{items.0.pull_quote}”",
+         "classes": [
+          "type-h1",
+          "headline-poster"
+         ],
+         "css": {
+          "desktop": {
+           "color": "var(on-accent)",
+           "margin": "0px",
+           "max-width": "1300px"
+          },
+          "mobile": {
+           "font-size": "30px"
+          }
+         },
+         "label": "Featured review",
+         "if": "items.0.pull_quote"
+        },
+        {
+         "el": "e-paragraph",
+         "text": "“{items.0.quote}”",
+         "classes": [
+          "type-lead"
+         ],
+         "css": {
+          "desktop": {
+           "color": "var(on-accent)",
+           "margin": "0px",
+           "max-width": "760px"
+          }
+         },
+         "label": "Full review",
+         "if": "items.0.pull_quote"
+        },
+        {
+         "el": "e-paragraph",
          "text": "“{items.0.quote}”",
          "classes": [
           "type-h1",
@@ -774,7 +814,8 @@
            "font-size": "30px"
           }
          },
-         "label": "Featured review"
+         "label": "Featured review",
+         "unless": "items.0.pull_quote"
         },
         {
          "el": "e-flexbox",

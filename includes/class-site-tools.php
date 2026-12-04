@@ -22,11 +22,18 @@ class Site_Tools {
 
 	const MAX_IMAGE_BYTES = 10485760;
 
+	/** Videos (MP4 or WebM) for the Billboard and Lens video slots: short loops, so 25 MB is plenty. */
+	const MAX_VIDEO_BYTES = 26214400;
+
+	/** ISO media brands that are MP4 video (not HEIC, AVIF or QuickTime, which share the format). */
+	const MP4_BRANDS = array( 'isom', 'iso2', 'iso4', 'iso5', 'iso6', 'mp41', 'mp42', 'avc1', 'M4V ', 'dash' );
+
 	/** The software nori/site-status reports on. */
 	public static function software() {
 		return array(
 			'elementor'          => array( 'plugin', 'elementor/elementor.php', 'Elementor' ),
 			'elementor-pro'      => array( 'plugin', 'elementor-pro/elementor-pro.php', 'Elementor Pro' ),
+			'wordpress-seo'      => array( 'plugin', 'wordpress-seo/wp-seo.php', 'Yoast SEO' ),
 			'hello-elementor'    => array( 'theme', 'hello-elementor', 'Hello Elementor' ),
 			'nori-for-elementor' => array( 'plugin', plugin_basename( NORI_FE_FILE ), 'Nori for Elementor' ),
 		);
@@ -65,14 +72,17 @@ class Site_Tools {
 			if ( false === $data || '' === $data ) {
 				return new WP_Error( 'nori_image_input', __( 'data isn\'t valid base64.', 'nori-for-elementor' ) );
 			}
-			if ( strlen( $data ) > self::MAX_IMAGE_BYTES ) {
-				return new WP_Error( 'nori_image_size', __( 'The image is over 10 MB.', 'nori-for-elementor' ) );
+			if ( strlen( $data ) > self::MAX_VIDEO_BYTES ) {
+				return new WP_Error( 'nori_media_size', __( 'The file is over 25 MB.', 'nori-for-elementor' ) );
 			}
 		}
 		$source = '' !== $url ? 'url:' . $url : 'sha1:' . sha1( $data );
 
 		$id     = $this->image_from_source( $source );
 		$reused = (bool) $id;
+		if ( $reused && '' !== $use_as && self::is_video( $id ) ) {
+			return self::video_use_as_error();
+		}
 		if ( ! $id ) {
 			if ( '' !== $url ) {
 				$tmp = download_url( $url, 30 );
@@ -84,10 +94,7 @@ class Site_Tools {
 				$tmp = wp_tempnam( 'nori-image' );
 				file_put_contents( $tmp, $data ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 			}
-			if ( filesize( $tmp ) > self::MAX_IMAGE_BYTES ) {
-				wp_delete_file( $tmp );
-				return new WP_Error( 'nori_image_size', __( 'The image is over 10 MB.', 'nori-for-elementor' ) );
-			}
+			$size = (int) filesize( $tmp );
 			$info = @getimagesize( $tmp ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 			$exts = array(
 				'image/jpeg' => 'jpg',
@@ -96,16 +103,29 @@ class Site_Tools {
 				'image/webp' => 'webp',
 				'image/avif' => 'avif',
 			);
-			if ( ! $info || ! isset( $exts[ $info['mime'] ] ) ) {
+			$image_ext = $info && isset( $exts[ $info['mime'] ] ) ? $exts[ $info['mime'] ] : '';
+			$ext       = '' !== $image_ext ? $image_ext : self::video_extension( $tmp );
+			$video     = '' === $image_ext && '' !== $ext;
+			$error     = null;
+			if ( '' === $ext ) {
+				$error = new WP_Error( 'nori_image_type', __( 'That isn\'t a JPEG, PNG, WebP, AVIF or GIF image, or an MP4 or WebM video. (SVG isn\'t accepted: give a PNG or WebP of the logo instead.)', 'nori-for-elementor' ) );
+			} elseif ( ! $video && $size > self::MAX_IMAGE_BYTES ) {
+				$error = new WP_Error( 'nori_image_size', __( 'The image is over 10 MB.', 'nori-for-elementor' ) );
+			} elseif ( $video && $size > self::MAX_VIDEO_BYTES ) {
+				$error = new WP_Error( 'nori_video_size', __( 'The video is over 25 MB.', 'nori-for-elementor' ) );
+			} elseif ( $video && '' !== $use_as ) {
+				$error = self::video_use_as_error();
+			}
+			if ( $error ) {
 				wp_delete_file( $tmp );
-				return new WP_Error( 'nori_image_type', __( 'That isn\'t a JPEG, PNG, WebP, AVIF or GIF image. (SVG isn\'t accepted: give a PNG or WebP of the logo instead.)', 'nori-for-elementor' ) );
+				return $error;
 			}
 			$name = sanitize_file_name( (string) $filename );
 			if ( '' === $name && '' !== $url ) {
 				$name = sanitize_file_name( wp_basename( (string) wp_parse_url( $url, PHP_URL_PATH ) ) );
 			}
 			$name = preg_replace( '/\.[A-Za-z0-9]+$/', '', $name );
-			$name = ( '' !== $name ? $name : 'image' ) . '.' . $exts[ $info['mime'] ];
+			$name = ( '' !== $name ? $name : ( $video ? 'video' : 'image' ) ) . '.' . $ext;
 
 			$id = media_handle_sideload(
 				array(
@@ -134,7 +154,8 @@ class Site_Tools {
 			);
 		}
 
-		$meta  = wp_get_attachment_metadata( $id );
+		$is_video = self::is_video( $id );
+		$meta     = wp_get_attachment_metadata( $id );
 		$w     = (int) ( $meta['width'] ?? 0 );
 		$h     = (int) ( $meta['height'] ?? 0 );
 		$notes = array();
@@ -153,6 +174,7 @@ class Site_Tools {
 
 		return array(
 			'id'      => (int) $id,
+			'type'    => $is_video ? 'video' : 'image',
 			'url'     => (string) wp_get_attachment_url( $id ),
 			'width'   => $w,
 			'height'  => $h,
@@ -161,6 +183,23 @@ class Site_Tools {
 			'used_as' => (string) $use_as,
 			'notes'   => $notes,
 		);
+	}
+
+	private static function is_video( $id ) {
+		return 0 === strpos( (string) get_post_mime_type( $id ), 'video/' );
+	}
+
+	private static function video_use_as_error() {
+		return new WP_Error( 'nori_video_use_as', __( 'A video can\'t be the logo or the site icon.', 'nori-for-elementor' ) );
+	}
+
+	/** 'mp4' or 'webm' when the file is one of those videos (read from its first bytes), else ''. */
+	private static function video_extension( $file ) {
+		$head = (string) file_get_contents( $file, false, null, 0, 64 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		if ( strlen( $head ) >= 12 && 'ftyp' === substr( $head, 4, 4 ) && in_array( substr( $head, 8, 4 ), self::MP4_BRANDS, true ) ) {
+			return 'mp4';
+		}
+		return "\x1A\x45\xDF\xA3" === substr( $head, 0, 4 ) && false !== strpos( $head, 'webm' ) ? 'webm' : '';
 	}
 
 	private function image_from_source( $source ) {
@@ -174,7 +213,7 @@ class Site_Tools {
 				'meta_value'     => $source, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 			)
 		);
-		return $found && wp_attachment_is_image( $found[0] ) ? (int) $found[0] : 0;
+		return $found && ( wp_attachment_is_image( $found[0] ) || self::is_video( $found[0] ) ) ? (int) $found[0] : 0;
 	}
 
 	/* ------------------------------------------------------------------
@@ -182,6 +221,13 @@ class Site_Tools {
 	 * --------------------------------------------------------------- */
 
 	const HEADINGS = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' );
+
+	/**
+	 * '1' when --nori-heading-font is printed, so poster and refined text use the heading font. On for
+	 * new installs and once fonts are set with nori/set-typography; sites that had Nori before keep
+	 * the look they have on update.
+	 */
+	const HEADING_FONT_OPTION = 'nori_fe_heading_font';
 
 	private static function kit() {
 		if ( ! class_exists( '\Elementor\Plugin' ) || empty( \Elementor\Plugin::$instance->kits_manager ) ) {
@@ -240,6 +286,7 @@ class Site_Tools {
 				$s[ $h . '_typography_font_family' ] = $heading;
 			}
 			$changed[] = 'headings';
+			update_option( self::HEADING_FONT_OPTION, '1' );
 		}
 		$follow = array(
 			'primary'   => $heading,
@@ -275,9 +322,41 @@ class Site_Tools {
 		return array( 'LocalBusiness', 'HomeAndConstructionBusiness', 'GeneralContractor', 'Electrician', 'HVACBusiness', 'HousePainter', 'Locksmith', 'MovingCompany', 'Plumber', 'RoofingContractor', 'ProfessionalService', 'AccountingService', 'LegalService', 'AutomotiveBusiness', 'AutoRepair', 'HealthAndBeautyBusiness', 'BeautySalon', 'HairSalon', 'DaySpa', 'MedicalBusiness', 'Dentist', 'ChildCare', 'DryCleaningOrLaundry','EmergencyService', 'EntertainmentBusiness', 'SportsActivityLocation', 'ExerciseGym', 'FoodEstablishment', 'Bakery', 'CafeOrCoffeeShop', 'Restaurant', 'LodgingBusiness', 'RealEstateAgent', 'Store', 'TravelAgency', 'AnimalShelter', 'EmploymentAgency', 'FinancialService', 'InternetCafe', 'Library', 'RadioStation', 'RecyclingCenter', 'SelfStorage', 'ShoppingCenter', 'TouristInformationCenter' );
 	}
 
-	/** Front end: Yoast prints the schema, Nori only adds the business details to it. */
+	/**
+	 * Front end: Yoast prints the schema, Nori only adds the business details to it; and the heading
+	 * font is shared as a CSS variable for the classes that use it.
+	 */
 	public function register_hooks() {
 		add_filter( 'wpseo_schema_organization', array( $this, 'business_schema' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_heading_font' ) );
+	}
+
+	/**
+	 * Gives poster and refined text (Nori's headline-poster-np and headline-refined-np classes: a phone
+	 * number, a review, a stat) the H1 font from Elementor's Site Settings, like the headings. Printed
+	 * only when it's on (HEADING_FONT_OPTION) and there is an H1 font; the classes themselves carry no
+	 * font, so a site without it sees no change. :where() keeps it below any font set on the class or
+	 * the element in Elementor. Also as --nori-heading-font, for anyone's own CSS.
+	 */
+	public function enqueue_heading_font() {
+		if ( '1' !== get_option( self::HEADING_FONT_OPTION ) || ! class_exists( '\Elementor\Plugin' ) || empty( \Elementor\Plugin::$instance->kits_manager ) ) {
+			return;
+		}
+		$kits = \Elementor\Plugin::$instance->kits_manager;
+		$font = self::css_font_list( str_replace( ',', '', (string) $kits->get_current_settings( 'h1_typography_font_family' ) ) );
+		if ( '' === $font ) {
+			return;
+		}
+		$generic = self::css_font_list( (string) $kits->get_current_settings( 'default_generic_fonts' ) );
+		$value   = '"' . $font . '", ' . ( '' !== $generic ? $generic : 'sans-serif' );
+		wp_register_style( 'nori-fe-fonts', false, array(), NORI_FE_VERSION );
+		wp_enqueue_style( 'nori-fe-fonts' );
+		wp_add_inline_style( 'nori-fe-fonts', ':root{--nori-heading-font:' . $value . ';}:where(.headline-poster-np,.headline-refined-np){font-family:var(--nori-heading-font);}' );
+	}
+
+	/** A font name or comma list of generic families, kept to letters, digits, spaces, hyphens and commas. */
+	private static function css_font_list( $value ) {
+		return trim( preg_replace( '/[^A-Za-z0-9 ,_-]/', '', $value ) );
 	}
 
 	/**
@@ -563,6 +642,12 @@ class Site_Tools {
 			);
 		}
 
+		if ( $llms_supported && true === \WPSEO_Options::get( 'enable_llms_txt', false ) ) {
+			$refresh = self::refresh_llms_txt();
+			if ( '' !== $refresh ) {
+				$out_site['llms_txt_refresh'] = $refresh;
+			}
+		}
 		if ( '0' === (string) get_option( 'blog_public' ) ) {
 			$notes[] = __( 'Search engines are asked not to index this site (Settings > Reading). That\'s usual on a staging site; switch it off when the site goes live.', 'nori-for-elementor' );
 		}
@@ -574,6 +659,27 @@ class Site_Tools {
 			'pages' => $out_pages,
 			'notes' => $notes,
 		);
+	}
+
+	/** Yoast SEO's job that writes llms.txt (weekly, run by WordPress's scheduler). */
+	const LLMS_TXT_JOB = 'wpseo_llms_txt_population';
+
+	/**
+	 * Yoast SEO rewrites llms.txt once a week, so pages just added or renamed would wait up to a week.
+	 * Queues one extra run of Yoast's own job now; its weekly schedule stays as it is. Only when Yoast
+	 * runs that job. Returns 'now', 'queued' (the site's cron runs it on its own schedule) or ''.
+	 */
+	private static function refresh_llms_txt() {
+		if ( ! has_action( self::LLMS_TXT_JOB ) ) {
+			return '';
+		}
+		// A run queued in the last 10 minutes is reused (WordPress won't add a duplicate).
+		wp_schedule_single_event( time(), self::LLMS_TXT_JOB );
+		if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
+			return 'queued';
+		}
+		spawn_cron();
+		return 'now';
 	}
 
 	/* ------------------------------------------------------------------

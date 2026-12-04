@@ -441,7 +441,8 @@ class Templates {
 		$this->switch_on_modules( array_keys( $class_keys ) );
 
 		$this->errors = array();
-		$elements     = $this->render_nodes( $tree, array( 'content' => $values ) );
+		// "_samples" lets a template show a placeholder in sample content and leave it out otherwise.
+		$elements     = $this->render_nodes( $tree, array( 'content' => $values, '_samples' => ( $args['samples'] ?? true ) ? '1' : '' ) );
 		if ( $elements && ! empty( $t['anchor'] ) && empty( $args['no_anchor'] ) ) {
 			$this->set_anchor( $elements[0], (string) ( $args['anchor'] ?? $t['anchor'] ) );
 		}
@@ -457,6 +458,12 @@ class Templates {
 		);
 	}
 
+	/** What an "each" repeats: one node, or a list of them (for example a linked and a plain version, each with "if"). */
+	private static function each_nodes( array $each ) {
+		$nodes = (array) ( $each['node'] ?? array() );
+		return isset( $nodes[0] ) ? $nodes : array( $nodes );
+	}
+
 	/** Every global class and var() variable a tree uses. */
 	private function collect( array $nodes, array &$classes, array &$vars ) {
 		foreach ( $nodes as $node ) {
@@ -464,7 +471,7 @@ class Templates {
 				continue;
 			}
 			if ( isset( $node['each'] ) ) {
-				$this->collect( array( $node['node'] ?? array() ), $classes, $vars );
+				$this->collect( self::each_nodes( $node ), $classes, $vars );
 				continue;
 			}
 			foreach ( (array) ( $node['classes'] ?? array() ) as $c ) {
@@ -563,14 +570,14 @@ class Templates {
 					if ( isset( $node['fill'] ) ) {
 						$inner = array_merge( $inner, self::fill_spans( (array) $node['fill'], $pos++, count( $list ) ) );
 					}
-					$out             = array_merge( $out, $this->render_nodes( array( $node['node'] ?? array() ), $inner ) );
+					$out             = array_merge( $out, $this->render_nodes( self::each_nodes( $node ), $inner ) );
 				}
 				continue;
 			}
-			if ( isset( $node['if'] ) && $this->blank( $this->lookup( (string) $node['if'], $scope ) ) ) {
+			if ( isset( $node['if'] ) && ! $this->any_set( (array) $node['if'], $scope ) ) {
 				continue;
 			}
-			if ( isset( $node['unless'] ) && ! $this->blank( $this->lookup( (string) $node['unless'], $scope ) ) ) {
+			if ( isset( $node['unless'] ) && $this->any_set( (array) $node['unless'], $scope ) ) {
 				continue;
 			}
 			$el = $this->render_node( $node, $scope );
@@ -828,6 +835,16 @@ class Templates {
 			$css[ $k ] = is_array( $v ) ? $this->fill_css( $v, $scope ) : ( is_string( $v ) && false !== strpos( $v, '{' ) ? $this->fill( $v, $scope ) : $v );
 		}
 		return $css;
+	}
+
+	/** Whether any of these paths has a value ("if" and "unless" take one path or a list: any of them counts). */
+	private function any_set( array $paths, array $scope ) {
+		foreach ( $paths as $path ) {
+			if ( ! $this->blank( $this->lookup( (string) $path, $scope ) ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**

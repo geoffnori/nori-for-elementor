@@ -554,7 +554,7 @@
               "text": "{item.name}",
               "classes": [
                "type-h5",
-               "all-caps"
+               "headline-poster"
               ],
               "css": {
                "desktop": {

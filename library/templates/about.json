@@ -49,7 +49,8 @@
   },
   "image": {
    "label": "Image",
-   "type": "image"
+   "type": "image",
+   "help": "Studio and Bento show a placeholder to replace in Elementor when it's empty. Billboard and Lens leave the photo out (Billboard keeps the placeholder in sample content)."
   },
   "cta": {
    "label": "Button",
@@ -614,7 +615,11 @@
               "mobile": {
                "height": "260px"
               }
-             }
+             },
+             "if": [
+              "image",
+              "_samples"
+             ]
             },
             {
              "el": "e-paragraph",

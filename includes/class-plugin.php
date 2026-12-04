@@ -139,6 +139,11 @@ class Plugin {
 		if ( self::atomic_available() && ! current_user_can( 'elementor_global_classes_update_class' ) ) {
 			return; // Try again once Elementor has granted the class capability.
 		}
+		// Poster text in the heading font: on for new installs. Sites updating from an older
+		// Nori keep the look they have until fonts are set with nori/set-typography.
+		if ( false === get_option( Site_Tools::HEADING_FONT_OPTION ) ) {
+			add_option( Site_Tools::HEADING_FONT_OPTION, false === get_option( 'nori_fe_version' ) ? '1' : '0' ); // Read on every page: autoloaded.
+		}
 		$this->sync_enabled_modules();
 		update_option( 'nori_fe_version', NORI_FE_VERSION, false );
 	}

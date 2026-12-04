@@ -23,6 +23,7 @@ delete_option( 'nori_fe_variable_names' );
 delete_option( 'nori_fe_links_migrated' );
 delete_option( 'nori_fe_dark_colors' );
 delete_option( 'nori_fe_spam_log' );
+delete_option( 'nori_fe_heading_font' );
 delete_option( 'nori_fe_business' ); // Business details for the search schema (Yoast's own settings stay).
 delete_transient( 'nori_fe_gzip_sizes' );
 delete_site_transient( 'nori_fe_latest' ); // Left by versions before 0.23.0, which checked the website for updates.

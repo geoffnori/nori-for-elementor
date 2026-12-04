@@ -550,7 +550,7 @@
               "text": "{item.title}",
               "classes": [
                "type-h4",
-               "all-caps"
+               "headline-poster"
               ],
               "css": {
                "desktop": {

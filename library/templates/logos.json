@@ -1,0 +1,464 @@
+{
+ "key": "logos",
+ "label": "Logos",
+ "group": "proof",
+ "order": 55,
+ "anchor": "partners",
+ "description": "A row of logos: certifications, awards, partners or brands you carry. Use only ones the business has.",
+ "slots": {
+  "heading": {
+   "label": "Heading",
+   "type": "text",
+   "sample": "Certified and trusted"
+  },
+  "logos": {
+   "label": "Logos",
+   "type": "list",
+   "required": true,
+   "min": 1,
+   "max": 12,
+   "fields": {
+    "image": {
+     "type": "image",
+     "help": "A PNG or SVG-like logo with a transparent background works best."
+    },
+    "name": {
+     "type": "text",
+     "help": "Who it is (used as the label in Elementor; set the image's alt text when uploading with nori-add-image)."
+    },
+    "url": {
+     "type": "url",
+     "help": "Their page, like the certificate or the listing. Optional."
+    }
+   },
+   "sample": [
+    {
+     "name": "Certification"
+    },
+    {
+     "name": "Award"
+    },
+    {
+     "name": "Partner"
+    },
+    {
+     "name": "Association"
+    }
+   ],
+   "help": "Real logos only: images of badges the business has earned or brands it works with."
+  }
+ },
+ "variants": {
+  "studio": {
+   "label": "Studio: a quiet row of logos",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Logos",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-paragraph",
+         "text": "{heading}",
+         "classes": [
+          "type-overline"
+         ],
+         "css": {
+          "desktop": {
+           "color": "var(muted)",
+           "margin": "0px"
+          }
+         },
+         "if": "heading"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Logos",
+         "children": [
+          {
+           "each": "logos",
+           "as": "item",
+           "node": {
+            "el": "e-image",
+            "image": "{item.image}",
+            "label": "{item.name}",
+            "css": {
+             "desktop": {
+              "width": "auto",
+              "object-fit": "contain",
+              "height": "56px",
+              "max-width": "180px"
+             },
+             "mobile": {
+              "height": "40px",
+              "max-width": "120px"
+             }
+            },
+            "link": "{item.url}"
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "flex-wrap": "wrap",
+           "align-items": "center",
+           "justify-content": "flex-start"
+          },
+          "mobile": {
+           "gap": "24px"
+          }
+         },
+         "classes": [
+          "gap-l"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-m",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-m"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "bento": {
+   "label": "Bento: logos in one tile",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Logos",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Logos",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{heading}",
+           "classes": [
+            "type-overline"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           },
+           "if": "heading"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Logos",
+           "children": [
+            {
+             "each": "logos",
+             "as": "item",
+             "node": {
+              "el": "e-image",
+              "image": "{item.image}",
+              "label": "{item.name}",
+              "css": {
+               "desktop": {
+                "width": "auto",
+                "object-fit": "contain",
+                "height": "56px",
+                "max-width": "180px"
+               },
+               "mobile": {
+                "height": "40px",
+                "max-width": "120px"
+               }
+              },
+              "link": "{item.url}"
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "flex-wrap": "wrap",
+             "align-items": "center",
+             "justify-content": "flex-start"
+            },
+            "mobile": {
+             "gap": "24px"
+            }
+           },
+           "classes": [
+            "gap-l"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "background": "var(background)",
+           "align-items": "stretch"
+          },
+          "mobile": {
+           "padding": "22px",
+           "border-radius": "18px"
+          }
+         },
+         "classes": [
+          "card-border-radius",
+          "gap-m",
+          "padding-m"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-s",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(surface)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-s"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "billboard": {
+   "label": "Billboard: a spread row of logos",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Logos",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-paragraph",
+         "text": "{heading}",
+         "classes": [
+          "type-overline"
+         ],
+         "css": {
+          "desktop": {
+           "color": "var(muted)",
+           "margin": "0px"
+          }
+         },
+         "if": "heading"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Logos",
+         "children": [
+          {
+           "each": "logos",
+           "as": "item",
+           "node": {
+            "el": "e-image",
+            "image": "{item.image}",
+            "label": "{item.name}",
+            "css": {
+             "desktop": {
+              "width": "auto",
+              "object-fit": "contain",
+              "height": "56px",
+              "max-width": "180px"
+             },
+             "mobile": {
+              "height": "40px",
+              "max-width": "120px"
+             }
+            },
+            "link": "{item.url}"
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "flex-wrap": "wrap",
+           "align-items": "center",
+           "justify-content": "space-between"
+          },
+          "mobile": {
+           "gap": "24px"
+          }
+         },
+         "classes": [
+          "gap-l"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1600",
+        "gap-m",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-m"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "lens": {
+   "label": "Lens: a centered row of logos",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Logos",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-paragraph",
+         "text": "{heading}",
+         "classes": [
+          "type-overline"
+         ],
+         "css": {
+          "desktop": {
+           "color": "var(muted)",
+           "margin": "0px",
+           "text-align": "center"
+          }
+         },
+         "if": "heading"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Logos",
+         "children": [
+          {
+           "each": "logos",
+           "as": "item",
+           "node": {
+            "el": "e-image",
+            "image": "{item.image}",
+            "label": "{item.name}",
+            "css": {
+             "desktop": {
+              "width": "auto",
+              "object-fit": "contain",
+              "height": "56px",
+              "max-width": "180px"
+             },
+             "mobile": {
+              "height": "40px",
+              "max-width": "120px"
+             }
+            },
+            "link": "{item.url}"
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "flex-wrap": "wrap",
+           "align-items": "center",
+           "justify-content": "center"
+          },
+          "mobile": {
+           "gap": "24px"
+          }
+         },
+         "classes": [
+          "gap-l"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1400",
+        "gap-m",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-m"
+     ],
+     "tag": "section"
+    }
+   ]
+  }
+ }
+}

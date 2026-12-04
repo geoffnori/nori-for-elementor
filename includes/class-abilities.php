@@ -425,7 +425,7 @@ class Abilities {
 			'nori/site-status',
 			array(
 				'label'               => __( 'Check what the site runs on', 'nori-for-elementor' ),
-				'description'         => __( 'Read only: says which versions of WordPress, PHP, Elementor, Elementor Pro, the Hello Elementor theme and Nori the site runs, whether each is installed and active, and whether Elementor\'s Atomic editor is on. Run it first. If something is missing, tell the site owner.', 'nori-for-elementor' ),
+				'description'         => __( 'Read only: says which versions of WordPress, PHP, Elementor, Elementor Pro, Yoast SEO, the Hello Elementor theme and Nori the site runs, whether each is installed and active, and whether Elementor\'s Atomic editor is on. Run it first. If something is missing, tell the site owner.', 'nori-for-elementor' ),
 				'category'            => self::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -459,7 +459,7 @@ class Abilities {
 			'nori/add-image',
 			array(
 				'label'               => __( 'Add an image to the media library', 'nori-for-elementor' ),
-				'description'         => __( 'Adds an image (JPEG, PNG, WebP, AVIF or GIF, up to 10 MB) to the media library from an https address or base64 data, with alt text, and returns its id for image slots in nori/create-page and for the logo in nori/site-setup. use_as logo makes it the site logo; site_icon makes it the browser tab icon (a square of at least 512×512). The same address or data gives back the image added before.', 'nori-for-elementor' ),
+				'description'         => __( 'Adds an image (JPEG, PNG, WebP, AVIF or GIF, up to 10 MB) or a short video (MP4 or WebM, up to 25 MB) to the media library from an https address or base64 data, with alt text, and returns its id for image and video slots in nori/create-page and for the logo in nori/site-setup. use_as logo makes it the site logo; site_icon makes it the browser tab icon (a square of at least 512×512). The same address or data gives back the image added before.', 'nori-for-elementor' ),
 				'category'            => self::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -497,6 +497,7 @@ class Abilities {
 					'type'       => 'object',
 					'properties' => array(
 						'id'      => array( 'type' => 'integer' ),
+						'type'    => array( 'type' => 'string' ),
 						'url'     => array( 'type' => 'string' ),
 						'width'   => array( 'type' => 'integer' ),
 						'height'  => array( 'type' => 'integer' ),
@@ -857,7 +858,7 @@ class Abilities {
 
 	/** What an AI connecting to Nori's MCP server is told first. */
 	public static function instructions() {
-		return __( 'Nori builds Elementor pages from ready-made templates and sets up the site\'s design system. Work in this order. 0. nori-site-status (read only; if Elementor Pro, the Hello Elementor theme or Elementor\'s Atomic editor is missing, tell the owner). 1. nori-list-templates (the four styles, Studio, Bento, Billboard and Lens, the page templates in each, sections and their content slots, brand presets, site types, what the site knows) and, if motion or effects come up, nori-list-modules. Pick one style for the whole site: Studio is quiet and editorial, Bento is friendly and bold, Billboard is poster-sized type with full-width video (the business name fills the width with video inside the letters, so it suits short names), Lens is refined and full width with video moments. Billboard and Lens have video slots: pass the value sample (an abstract loop that ships with Nori; with samples false a video slot you leave out stays empty) unless the owner gives you the https address of their own MP4. 2. nori-add-image for the owner\'s logo with use_as logo and use_as site_icon (the favicon), and an image for every image slot: the owner\'s photos, or images you generate that show the work or the place, never people posing as the business\'s staff or customers. Never leave a placeholder image; leave out a section that needs photos you can\'t provide (like team). 3. nori-site-setup with starter true, the site title and tagline, the logo id, and header_footer with that style and the business\'s menu, phone and footer details. 4. nori-apply-brand for the colors and the kind of site (light, dark, with or without a switch); when the owner\'s style guide gives exact colors (page background, cards, borders, muted text), pass them in colors, and nori-set-typography for the style guide\'s fonts and type scale; with no fonts from the owner, use the style\'s suggested pair from nori-list-templates (styles.<style>.fonts: heading_font, body_font, heading_weight, ratio). 5. nori-create-page for each page, using that style\'s page templates (like studio-home) or sections in that style, filling the slots with the business\'s own words. 6. nori-site-setup with front_page set to the home page. 7. nori-set-seo for every page (SEO title, meta description, a 1200×630 sharing image) and the site (organization, logo, default sharing image). 8. nori-set-modules for any effects the owner wants. Pages are drafts unless the site owner asked to publish. Use only facts the owner gave you: no made-up reviews, ratings, numbers or names; leave a slot\'s sample in place rather than invent one, and tell the owner what still needs their real details. Everything is normal Elementor Atomic elements with Nori classes, so the owner can edit it all in Elementor; to change a page after it exists, read it with nori-get-pages and change it with nori-update-page (never delete and recreate a page: that loses its address and SEO); for fine visual tweaks, Elementor\'s own MCP tools if they are connected.', 'nori-for-elementor' );
+		return __( 'Nori builds Elementor pages from ready-made templates and sets up the site\'s design system. Work in this order. 0. nori-site-status (read only; if Elementor Pro, Yoast SEO, the Hello Elementor theme or Elementor\'s Atomic editor is missing, tell the owner). 1. nori-list-templates (the four styles, Studio, Bento, Billboard and Lens, the page templates in each, sections and their content slots, brand presets, site types, what the site knows) and, if motion or effects come up, nori-list-modules. Pick one style for the whole site: Studio is quiet and editorial, Bento is friendly and bold, Billboard is poster-sized type with full-width video (the business name fills the width with video inside the letters, so it suits short names), Lens is refined and full width with video moments. Billboard and Lens have video slots: pass the value sample (an abstract loop that ships with Nori; with samples false a video slot you leave out stays empty) unless the owner has their own clip: add it with nori-add-image (MP4 or WebM) and pass its id, or pass the https address of their MP4. 2. nori-add-image for the owner\'s logo with use_as logo and use_as site_icon (the favicon), and an image for every image slot: the owner\'s photos, or images you generate that show the work or the place, never people posing as the business\'s staff or customers. Never leave a placeholder image; leave out a section that needs photos you can\'t provide (like team). 3. nori-site-setup with starter true, the site title and tagline, the logo id, and header_footer with that style and the business\'s menu, phone and footer details. 4. nori-apply-brand for the colors and the kind of site (light, dark, with or without a switch); when the owner\'s style guide gives exact colors (page background, cards, borders, muted text), pass them in colors, and nori-set-typography for the style guide\'s fonts and type scale; with no fonts from the owner, use the style\'s suggested pair from nori-list-templates (styles.<style>.fonts: heading_font, body_font, heading_weight, ratio). 5. nori-create-page for each page, using that style\'s page templates (like studio-home) or sections in that style, filling the slots with the business\'s own words. 6. nori-site-setup with front_page set to the home page. 7. nori-set-seo for every page (SEO title, meta description, a 1200×630 sharing image) and the site (organization, logo, default sharing image). 8. nori-set-modules for any effects the owner wants. Pages are drafts unless the site owner asked to publish. Use only facts the owner gave you: no made-up reviews, ratings, numbers or names; leave a slot\'s sample in place rather than invent one, and tell the owner what still needs their real details. Everything is normal Elementor Atomic elements with Nori classes, so the owner can edit it all in Elementor; to change a page after it exists, read it with nori-get-pages and change it with nori-update-page (never delete and recreate a page: that loses its address and SEO); for fine visual tweaks, Elementor\'s own MCP tools if they are connected.', 'nori-for-elementor' );
 	}
 
 	/* ------------------------------------------------------------------
@@ -957,6 +958,9 @@ class Abilities {
 	/** Sections that only make sense with the owner's real content: left out when it isn't given. */
 	const NEEDS_REAL = array( 'testimonials' => 'items' );
 
+	/** Billboard's first review is shown in huge type: longer than this, nori/create-page suggests a pull_quote. */
+	const LONG_FEATURED_QUOTE = 140;
+
 	/**
 	 * The sections a create or update call asks for (template + content, or sections), with the site's
 	 * details filled in and sections that need real content left out when it isn't given.
@@ -1008,10 +1012,19 @@ class Abilities {
 				continue;
 			}
 			// Bento lays reviews out three to a row: 4 or 5 leave a short last row.
-			$n = 'testimonials' === $s['key'] ? count( (array) ( $s['content']['items'] ?? array() ) ) : 0;
-			if ( $n > 3 && $n % 3 && 'bento' === ( empty( $s['variant'] ) ? Templates::site_style() : $s['variant'] ) ) {
+			$items   = 'testimonials' === $s['key'] ? array_values( (array) ( $s['content']['items'] ?? array() ) ) : array();
+			$n       = count( $items );
+			$variant = empty( $s['variant'] ) ? Templates::site_style() : $s['variant'];
+			if ( $n > 3 && $n % 3 && 'bento' === $variant ) {
 				/* translators: %d: number of reviews. */
 				$notes[] = sprintf( __( 'The Testimonials section has %d reviews, three to a row, so the last row is short: 3 or 6 fill the rows.', 'nori-for-elementor' ), $n );
+			}
+			// Billboard shows the first review in huge type: a long one becomes a wall of text.
+			$first = $n && is_array( $items[0] ) ? $items[0] : array();
+			$len   = is_scalar( $first['quote'] ?? null ) ? mb_strlen( trim( (string) $first['quote'] ) ) : 0;
+			if ( 'billboard' === $variant && $len > self::LONG_FEATURED_QUOTE && empty( $first['pull_quote'] ) ) {
+				/* translators: %d: number of characters. */
+				$notes[] = sprintf( __( 'The Testimonials section shows the first review in huge type, and it has %d characters: give it a pull_quote (a short exact excerpt from it) to show big, with the full review under it.', 'nori-for-elementor' ), $len );
 			}
 			$out[] = $s;
 		}
@@ -1562,6 +1575,9 @@ class Abilities {
 		}
 		if ( ! $sw['hello-elementor']['active'] ) {
 			$notes[] = __( 'The Hello Elementor theme isn\'t the active theme. Nori\'s header, footer and pages are made for it; ask the owner before switching themes.', 'nori-for-elementor' );
+		}
+		if ( ! $sw['wordpress-seo']['active'] ) {
+			$notes[] = __( 'Yoast SEO isn\'t active. nori/set-seo (titles, descriptions, sharing images, local business details, llms.txt) needs it: ask the owner to install Yoast SEO (free).', 'nori-for-elementor' );
 		}
 		if ( ! $out['atomic'] ) {
 			$notes[] = __( 'Elementor\'s Atomic editor is off. Nori\'s templates need it: Elementor > Settings > Features.', 'nori-for-elementor' );
