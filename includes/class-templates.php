@@ -60,6 +60,15 @@ class Templates {
 	/** @var string[] Problems found while building. */
 	private $errors = array();
 
+	/** @var array<string, true> Classes on elements the build in progress actually made (not ones left out by "if"). */
+	private $rendered_classes = array();
+
+	/** @var string[] Things to tell the user about the build in progress (a slot left out, a booking link shown as a button only). */
+	private $notes = array();
+
+	/** Mindbody's widget script, the one its Branded Web snippet loads. */
+	const MINDBODY_SCRIPT = 'https://brandedweb.mindbodyonline.com/embed/widget.js';
+
 	public function __construct( Library $library, Classes_Sync $classes, Variables_Sync $variables ) {
 		$this->library   = $library;
 		$this->classes   = $classes;
@@ -290,6 +299,22 @@ class Templates {
 			}
 			$out[ $skey ] = $value;
 		}
+		// A slot that only works with a module (a dark-mode logo) or with another slot is left out
+		// without it, so using the slot never switches a module on by surprise.
+		foreach ( (array) ( $t['slots'] ?? array() ) as $skey => $slot ) {
+			if ( $this->blank( $out[ $skey ] ?? null ) ) {
+				continue;
+			}
+			if ( ! empty( $slot['module'] ) && ! Plugin::instance()->modules->is_enabled( (string) $slot['module'] ) ) {
+				$out[ $skey ]  = null;
+				/* translators: 1: slot name, 2: module name. */
+				$this->notes[] = sprintf( __( '%1$s was left out: it needs the %2$s module, which is off. Switch it on (Dark Mode: nori/apply-brand with a site type that has a switch), then make this again (the header: nori/site-setup header_footer with replace).', 'nori-for-elementor' ), $skey, (string) $slot['module'] );
+			} elseif ( ! empty( $slot['needs'] ) && $this->blank( $out[ (string) $slot['needs'] ] ?? null ) ) {
+				$out[ $skey ]  = null;
+				/* translators: 1: slot name, 2: the slot it needs. */
+				$this->notes[] = sprintf( __( '%1$s was left out: it needs %2$s too.', 'nori-for-elementor' ), $skey, (string) $slot['needs'] );
+			}
+		}
 		if ( $missing ) {
 			/* translators: %s: list of slot names. */
 			return new WP_Error( 'nori_template_missing', sprintf( __( 'This template needs: %s.', 'nori-for-elementor' ), implode( ', ', $missing ) ), array( 'missing' => $missing ) );
@@ -419,7 +444,8 @@ class Templates {
 			}
 			$variant = (string) array_key_first( $t['variants'] );
 		}
-		$values = $this->content( $key, $content, $args['samples'] ?? true );
+		$this->notes = array();
+		$values      = $this->content( $key, $content, $args['samples'] ?? true );
 		if ( is_wp_error( $values ) ) {
 			return $values;
 		}
@@ -429,20 +455,41 @@ class Templates {
 		$anim = Plugin::instance()->modules->is_enabled( 'slide-fade-blur' ) ? 'slide-fade-blur' : 'exit-fade-up';
 		$tree = json_decode( str_replace( '"scroll-anim"', '"' . $anim . '"', (string) wp_json_encode( $tree ) ), true );
 
-		// Classes and variables first, so references point at real Elementor ids.
+		// "_samples" lets a template show a placeholder in sample content and leave it out otherwise.
+		$scope = array(
+			'content'      => $values,
+			'_samples'     => ( $args['samples'] ?? true ) ? '1' : '',
+			// The booking section's button when no cta is given.
+			'_book_online' => __( 'Book online', 'nori-for-elementor' ),
+		);
+
+		// Classes and variables first, so references point at real Elementor ids. A first pass finds
+		// the classes on the parts that will show: a part left out by "if" adds no class to the site.
 		$class_keys = array();
 		$var_keys   = array();
 		$this->collect( $tree, $class_keys, $var_keys );
-		$prepared = $this->prepare( array_keys( $class_keys ), array_keys( $var_keys ) );
+		$unknown = array_diff( array_keys( $class_keys ), array_keys( $this->library->classes() ) );
+		if ( $unknown ) {
+			/* translators: %s: list of class names. */
+			return new WP_Error( 'nori_template_class', sprintf( __( 'Unknown Nori classes in this template: %s.', 'nori-for-elementor' ), implode( ', ', $unknown ) ) );
+		}
+		$notes                  = $this->notes;
+		$this->rendered_classes = array();
+		$this->class_ids        = array();
+		$this->converter        = new Style_Converter( Style_Schema::get(), $this->variables->reference_map() );
+		$this->render_nodes( $tree, $scope );
+		$this->notes = $notes;
+		$class_keys  = array_intersect_key( $class_keys, $this->rendered_classes );
+		$prepared    = $this->prepare( array_keys( $class_keys ), array_keys( $var_keys ) );
 		if ( is_wp_error( $prepared ) ) {
 			return $prepared;
 		}
 
-		$this->switch_on_modules( array_keys( $class_keys ) );
-
-		$this->errors = array();
-		// "_samples" lets a template show a placeholder in sample content and leave it out otherwise.
-		$elements     = $this->render_nodes( $tree, array( 'content' => $values, '_samples' => ( $args['samples'] ?? true ) ? '1' : '' ) );
+		$this->errors           = array();
+		$this->rendered_classes = array();
+		$elements               = $this->render_nodes( $tree, $scope );
+		// Only modules whose classes ended up on the page: a part left out by "if" switches nothing on.
+		$this->switch_on_modules( array_keys( $this->rendered_classes ) );
 		if ( $elements && ! empty( $t['anchor'] ) && empty( $args['no_anchor'] ) ) {
 			$this->set_anchor( $elements[0], (string) ( $args['anchor'] ?? $t['anchor'] ) );
 		}
@@ -454,7 +501,7 @@ class Templates {
 			'elements' => $elements,
 			'variant'  => $variant,
 			'classes'  => array_keys( $class_keys ),
-			'warnings' => $prepared,
+			'warnings' => array_merge( $prepared, $this->notes ),
 		);
 	}
 
@@ -682,6 +729,41 @@ class Templates {
 			);
 		}
 
+		// A booking calendar: Elementor's HTML widget in a flexbox, with code Nori writes itself from
+		// a Google Calendar or Calendly address or a Mindbody widget id (never code from the content).
+		if ( 'booking' === $type ) {
+			$url   = $this->fill( $node['url'] ?? '', $scope );
+			$mb_id = $this->fill( $node['mindbody_id'] ?? '', $scope );
+			if ( ! $this->blank( $mb_id ) && $this->blank( $url ) && $this->blank( $this->fill( $node['cta'] ?? '', $scope ) ) ) {
+				$this->notes[] = __( 'This booking section has no button: give cta, a link to your Mindbody booking page, so visitors can book when the schedule can\'t load (blocked scripts, or a page saved without embedded code).', 'nori-for-elementor' );
+			}
+			$html = $this->booking_html( $url, $mb_id, $this->fill( $node['mindbody_type'] ?? '', $scope ) );
+			if ( '' === $html ) {
+				return null;
+			}
+			$box = $this->render_node(
+				array(
+					'el'      => 'e-flexbox',
+					'label'   => $node['label'] ?? __( 'Booking', 'nori-for-elementor' ),
+					'classes' => $node['classes'] ?? array(),
+					'css'     => $node['css'] ?? array(),
+				),
+				$scope
+			);
+			if ( $box ) {
+				$box['elements'] = array(
+					array(
+						'id'         => self::new_id(),
+						'elType'     => 'widget',
+						'widgetType' => 'html',
+						'settings'   => array( 'html' => $html ),
+						'elements'   => array(),
+					),
+				);
+			}
+			return $box;
+		}
+
 		if ( ! in_array( $type, self::ELEMENTS, true ) ) {
 			/* translators: %s: element type. */
 			$this->errors[] = sprintf( __( 'Unknown element %s.', 'nori-for-elementor' ), $type );
@@ -762,6 +844,7 @@ class Templates {
 		// Global classes, plus one local style for this element's own layout.
 		$class_ids = array();
 		foreach ( (array) ( $node['classes'] ?? array() ) as $c ) {
+			$this->rendered_classes[ (string) $c ] = true;
 			if ( isset( $this->class_ids[ $c ] ) ) {
 				$class_ids[] = $this->class_ids[ $c ];
 			}
@@ -806,6 +889,63 @@ class Templates {
 			$el['editor_settings'] = array( 'title' => (string) $this->fill( $node['label'], $scope ) );
 		}
 		return $el;
+	}
+
+	/**
+	 * The embed code for a booking calendar, or '' (with a note) when there's nothing Nori can show:
+	 * a Google Calendar appointment schedule (calendar.google.com/calendar/appointments/schedules/…)
+	 * or a Calendly page in a frame, or a Mindbody widget by its id. Needs the unfiltered_html
+	 * capability, like Elementor's HTML widget itself; without it the section keeps its button.
+	 *
+	 * @param mixed $url     Booking page address.
+	 * @param mixed $mb_id   Mindbody widget id.
+	 * @param mixed $mb_type Mindbody widget type (Schedules when empty).
+	 */
+	public function booking_html( $url, $mb_id = '', $mb_type = '' ) {
+		$url   = is_scalar( $url ) ? trim( (string) $url ) : '';
+		$mb_id = is_scalar( $mb_id ) ? trim( (string) $mb_id ) : '';
+		if ( '' === $url && '' === $mb_id ) {
+			return '';
+		}
+		if ( ! current_user_can( 'unfiltered_html' ) ) {
+			$this->notes[] = __( 'The booking calendar was left out: your account can\'t add embedded code to pages (an administrator can).', 'nori-for-elementor' ) . ' ' . $this->booking_fallback();
+			return '';
+		}
+		$title = esc_attr__( 'Booking calendar', 'nori-for-elementor' );
+		if ( '' !== $mb_id ) {
+			$mb_type = is_scalar( $mb_type ) && preg_match( '/^[A-Za-z]{3,30}$/', (string) $mb_type ) ? (string) $mb_type : 'Schedules';
+			if ( ! preg_match( '/^[A-Za-z0-9]{4,40}$/', $mb_id ) ) {
+				$this->notes[] = __( 'The Mindbody widget id should be letters and numbers only, like the data-widget-id in the code Mindbody gives you.', 'nori-for-elementor' ) . ' ' . $this->booking_fallback();
+				return '';
+			}
+			// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Page content the user asked for: Mindbody's own embed snippet.
+			return '<div class="mindbody-widget" data-widget-type="' . esc_attr( $mb_type ) . '" data-widget-id="' . esc_attr( $mb_id ) . '"></div><script src="' . esc_url( self::MINDBODY_SCRIPT ) . '" async></script>';
+		}
+		$parts = wp_parse_url( $url );
+		$host  = strtolower( (string) ( $parts['host'] ?? '' ) );
+		$path  = (string) ( $parts['path'] ?? '' );
+		$src   = '';
+		if ( 'https' !== strtolower( (string) ( $parts['scheme'] ?? '' ) ) || isset( $parts['user'] ) || isset( $parts['port'] ) ) {
+			$host = '';
+		}
+		if ( 'calendar.google.com' === $host && preg_match( '#^/calendar(?:/u/[0-9]+)?/appointments/schedules/([A-Za-z0-9_-]+)/?$#', $path, $m ) ) {
+			$src = 'https://calendar.google.com/calendar/appointments/schedules/' . $m[1] . '?gv=true';
+		} elseif ( in_array( $host, array( 'calendly.com', 'www.calendly.com' ), true ) && preg_match( '#^/[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+){0,2}/?$#', $path ) ) {
+			$src = 'https://calendly.com' . rtrim( $path, '/' );
+		} elseif ( 'calendar.app.google' === $host ) {
+			$this->notes[] = __( 'Google\'s short booking links (calendar.app.google) can\'t be shown inside a page: open the link and use the calendar.google.com/calendar/appointments/schedules/… address it goes to.', 'nori-for-elementor' ) . ' ' . $this->booking_fallback();
+			return '';
+		} else {
+			$this->notes[] = __( 'Nori shows Google Calendar appointment schedules (calendar.google.com/calendar/appointments/schedules/…), Calendly pages and Mindbody widgets inside the page, not this link.', 'nori-for-elementor' ) . ' ' . $this->booking_fallback();
+			return '';
+		}
+		// Taller on narrow screens, where the calendar stacks above the times: about 1000px on a phone, 780px on a laptop.
+		return '<iframe src="' . esc_url( $src ) . '" title="' . $title . '" loading="lazy" style="border:0;width:100%;height:clamp(720px, calc(1100px - 25vw), 1000px);display:block"></iframe>';
+	}
+
+	/** What visitors get instead of a calendar, for the notes. */
+	private function booking_fallback() {
+		return __( 'Visitors book with the section\'s button instead: cta, or a Book online button to booking_url when cta is empty (Mindbody has no link of its own: give cta).', 'nori-for-elementor' );
 	}
 
 	/** Replace {slot} and {item.field} in a value. A value that is only "{x}" becomes x itself (arrays too). */
@@ -938,7 +1078,10 @@ class Templates {
 	private function validate( array $elements ) {
 		$style_parser = Style_Parser::make( Style_Schema::get() );
 		foreach ( $elements as $el ) {
-			$type  = $el['widgetType'] ?? $el['elType'];
+			$type = $el['widgetType'] ?? $el['elType'];
+			if ( 'html' === $type ) {
+				continue; // A booking calendar: Elementor's classic HTML widget, written by booking_html().
+			}
 			$class = $this->element_class( $type );
 			if ( ! $class ) {
 				/* translators: %s: element type. */

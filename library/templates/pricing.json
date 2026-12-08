@@ -48,6 +48,10 @@
      "type": "link",
      "help": "A button to buy or book this plan. Optional."
     },
+    "cta_secondary": {
+     "type": "link",
+     "help": "A second way to pay or book, like Pay with PayPal. Optional."
+    },
     "featured": {
      "type": "text",
      "help": "A short badge, like Most popular or New clients: the plan is highlighted. Leave empty for the others; use it on one plan."
@@ -269,6 +273,20 @@
                 }
                },
                "if": "item.cta"
+              },
+              {
+               "el": "button",
+               "link": "{item.cta_secondary}",
+               "classes": [
+                "btn-primary"
+               ],
+               "label": "Second button",
+               "css": {
+                "desktop": {
+                 "align-self": "flex-start"
+                }
+               },
+               "if": "item.cta_secondary"
               }
              ],
              "css": {
@@ -389,6 +407,20 @@
                 }
                },
                "if": "item.cta"
+              },
+              {
+               "el": "button",
+               "link": "{item.cta_secondary}",
+               "classes": [
+                "btn-outline"
+               ],
+               "label": "Second button",
+               "css": {
+                "desktop": {
+                 "align-self": "flex-start"
+                }
+               },
+               "if": "item.cta_secondary"
               }
              ],
              "css": {
@@ -708,6 +740,23 @@
                 }
                },
                "if": "item.cta"
+              },
+              {
+               "el": "button",
+               "link": "{item.cta_secondary}",
+               "classes": [
+                "btn-outline",
+                "btn-pill"
+               ],
+               "label": "Second button",
+               "css": {
+                "desktop": {
+                 "align-self": "flex-start",
+                 "border-color": "var(on-accent)",
+                 "color": "var(on-accent)"
+                }
+               },
+               "if": "item.cta_secondary"
               }
              ],
              "css": {
@@ -827,6 +876,21 @@
                 }
                },
                "if": "item.cta"
+              },
+              {
+               "el": "button",
+               "link": "{item.cta_secondary}",
+               "classes": [
+                "btn-outline",
+                "btn-pill"
+               ],
+               "label": "Second button",
+               "css": {
+                "desktop": {
+                 "align-self": "flex-start"
+                }
+               },
+               "if": "item.cta_secondary"
               }
              ],
              "css": {
@@ -867,6 +931,798 @@
           }
          },
          "classes": [
+          "gap-s"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Foot",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{note}",
+           "classes": [
+            "type-small"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "760px"
+            }
+           },
+           "if": "note"
+          },
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-primary",
+            "btn-pill"
+           ],
+           "label": "Button",
+           "icon": "arrow-right",
+           "css": {
+            "desktop": {
+             "align-self": "flex-start"
+            }
+           },
+           "if": "cta"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": {
+            "block-start": "8px",
+            "block-end": "0px",
+            "inline-start": "4px",
+            "inline-end": "4px"
+           },
+           "flex-direction": "column",
+           "align-items": "flex-start"
+          }
+         },
+         "classes": [
+          "gap-s"
+         ],
+         "if": [
+          "note",
+          "cta"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-s",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(surface)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-s"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "studio-list": {
+   "label": "Studio: a compact price list, for many prices",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Pricing",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Heading",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{eyebrow}",
+           "classes": [
+            "type-overline"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           },
+           "if": "eyebrow"
+          },
+          {
+           "el": "e-heading",
+           "text": "{heading}",
+           "classes": [
+            "type-h2"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(primary)"
+            }
+           },
+           "tag": "h2"
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-lead"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "680px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "column",
+           "align-items": "flex-start"
+          }
+         },
+         "classes": [
+          "gap-s"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Plans",
+         "children": [
+          {
+           "each": "plans",
+           "as": "item",
+           "node": {
+            "el": "e-grid",
+            "label": "{item.name}",
+            "children": [
+             {
+              "el": "e-flexbox",
+              "label": "Plan",
+              "children": [
+               {
+                "el": "e-flexbox",
+                "label": "Name",
+                "children": [
+                 {
+                  "el": "e-paragraph",
+                  "text": "{item.name}",
+                  "classes": [
+                   "type-h6"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "color": "var(primary)",
+                    "margin": "0px"
+                   }
+                  }
+                 },
+                 {
+                  "el": "e-paragraph",
+                  "text": "{item.featured}",
+                  "classes": [
+                   "type-overline",
+                   "border-radius-pill"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "color": "var(on-accent)",
+                    "margin": "0px",
+                    "background": "var(accent)",
+                    "padding": {
+                     "block-start": "4px",
+                     "block-end": "4px",
+                     "inline-start": "10px",
+                     "inline-end": "10px"
+                    }
+                   }
+                  },
+                  "if": "item.featured"
+                 }
+                ],
+                "css": {
+                 "desktop": {
+                  "padding": "0px",
+                  "flex-direction": "row",
+                  "flex-wrap": "wrap",
+                  "align-items": "center"
+                 }
+                },
+                "classes": [
+                 "gap-s"
+                ]
+               },
+               {
+                "el": "e-paragraph",
+                "text": "{item.text}",
+                "classes": [
+                 "type-small"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(muted)",
+                  "margin": "0px",
+                  "max-width": "620px"
+                 }
+                },
+                "if": "item.text"
+               },
+               {
+                "el": "e-flexbox",
+                "label": "Buttons",
+                "children": [
+                 {
+                  "el": "button",
+                  "link": "{item.cta}",
+                  "classes": [
+                   "btn-outline",
+                   "btn-sm"
+                  ],
+                  "label": "Button",
+                  "if": "item.cta"
+                 },
+                 {
+                  "el": "button",
+                  "link": "{item.cta_secondary}",
+                  "classes": [
+                   "btn-outline",
+                   "btn-sm"
+                  ],
+                  "label": "Second button",
+                  "if": "item.cta_secondary"
+                 }
+                ],
+                "css": {
+                 "desktop": {
+                  "padding": {
+                   "block-start": "6px",
+                   "block-end": "0px",
+                   "inline-start": "0px",
+                   "inline-end": "0px"
+                  },
+                  "flex-direction": "row",
+                  "flex-wrap": "wrap"
+                 }
+                },
+                "if": [
+                 "item.cta",
+                 "item.cta_secondary"
+                ],
+                "classes": [
+                 "gap-xs"
+                ]
+               }
+              ],
+              "css": {
+               "desktop": {
+                "padding": "0px",
+                "flex-direction": "column",
+                "gap": "6px",
+                "align-items": "flex-start"
+               }
+              }
+             },
+             {
+              "el": "e-flexbox",
+              "label": "Price",
+              "children": [
+               {
+                "el": "e-paragraph",
+                "text": "{item.price}",
+                "classes": [
+                 "type-h4"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(primary)",
+                  "margin": "0px",
+                  "line-height": "1em",
+                  "text-align": "end"
+                 }
+                }
+               },
+               {
+                "el": "e-paragraph",
+                "text": "{item.unit}",
+                "classes": [
+                 "type-small"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(muted)",
+                  "margin": "0px",
+                  "text-align": "end"
+                 }
+                },
+                "if": "item.unit"
+               }
+              ],
+              "css": {
+               "desktop": {
+                "padding": "0px",
+                "flex-direction": "column",
+                "align-items": "flex-end",
+                "gap": "4px",
+                "width": "auto"
+               }
+              }
+             }
+            ],
+            "css": {
+             "desktop": {
+              "padding": {
+               "block-start": "22px",
+               "block-end": "22px",
+               "inline-start": "0px",
+               "inline-end": "0px"
+              },
+              "grid-template-rows": "auto",
+              "grid-template-columns": "minmax(0, 1fr) auto",
+              "align-items": "start"
+             },
+             "mobile": {
+              "grid-template-columns": "minmax(0, 1fr) auto",
+              "gap": "16px",
+              "padding": {
+               "block-start": "18px",
+               "block-end": "18px",
+               "inline-start": "0px",
+               "inline-end": "0px"
+              }
+             }
+            },
+            "classes": [
+             "border-bottom",
+             "gap-m"
+            ]
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "column",
+           "align-items": "stretch"
+          }
+         },
+         "classes": [
+          "border-top"
+         ]
+        },
+        {
+         "el": "e-paragraph",
+         "text": "{note}",
+         "classes": [
+          "type-small"
+         ],
+         "css": {
+          "desktop": {
+           "color": "var(muted)",
+           "margin": "0px",
+           "max-width": "760px"
+          }
+         },
+         "if": "note"
+        },
+        {
+         "el": "button",
+         "link": "{cta}",
+         "classes": [
+          "btn-primary"
+         ],
+         "label": "Button",
+         "icon": "arrow-right",
+         "css": {
+          "desktop": {
+           "align-self": "flex-start"
+          }
+         },
+         "if": "cta"
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "bento-list": {
+   "label": "Bento: a compact price list in one tile",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Pricing",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{eyebrow}",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "eyebrow"
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            }
+           },
+           "classes": [
+            "gap-xs"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": {
+            "block-start": "40px",
+            "block-end": "10px",
+            "inline-start": "0px",
+            "inline-end": "0px"
+           },
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          },
+          "mobile": {
+           "padding": {
+            "block-start": "24px",
+            "block-end": "4px",
+            "inline-start": "0px",
+            "inline-end": "0px"
+           }
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "List",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Plans",
+           "children": [
+            {
+             "each": "plans",
+             "as": "item",
+             "node": {
+              "el": "e-grid",
+              "label": "{item.name}",
+              "children": [
+               {
+                "el": "e-flexbox",
+                "label": "Plan",
+                "children": [
+                 {
+                  "el": "e-flexbox",
+                  "label": "Name",
+                  "children": [
+                   {
+                    "el": "e-paragraph",
+                    "text": "{item.name}",
+                    "classes": [
+                     "type-h6"
+                    ],
+                    "css": {
+                     "desktop": {
+                      "color": "var(primary)",
+                      "margin": "0px"
+                     }
+                    }
+                   },
+                   {
+                    "el": "e-paragraph",
+                    "text": "{item.featured}",
+                    "classes": [
+                     "type-overline",
+                     "border-radius-pill"
+                    ],
+                    "css": {
+                     "desktop": {
+                      "color": "var(on-accent)",
+                      "margin": "0px",
+                      "background": "var(accent)",
+                      "padding": {
+                       "block-start": "4px",
+                       "block-end": "4px",
+                       "inline-start": "10px",
+                       "inline-end": "10px"
+                      }
+                     }
+                    },
+                    "if": "item.featured"
+                   }
+                  ],
+                  "css": {
+                   "desktop": {
+                    "padding": "0px",
+                    "flex-direction": "row",
+                    "flex-wrap": "wrap",
+                    "align-items": "center"
+                   }
+                  },
+                  "classes": [
+                   "gap-s"
+                  ]
+                 },
+                 {
+                  "el": "e-paragraph",
+                  "text": "{item.text}",
+                  "classes": [
+                   "type-small"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "color": "var(muted)",
+                    "margin": "0px",
+                    "max-width": "620px"
+                   }
+                  },
+                  "if": "item.text"
+                 },
+                 {
+                  "el": "e-flexbox",
+                  "label": "Buttons",
+                  "children": [
+                   {
+                    "el": "button",
+                    "link": "{item.cta}",
+                    "classes": [
+                     "btn-outline",
+                     "btn-pill",
+                     "btn-sm"
+                    ],
+                    "label": "Button",
+                    "if": "item.cta"
+                   },
+                   {
+                    "el": "button",
+                    "link": "{item.cta_secondary}",
+                    "classes": [
+                     "btn-outline",
+                     "btn-pill",
+                     "btn-sm"
+                    ],
+                    "label": "Second button",
+                    "if": "item.cta_secondary"
+                   }
+                  ],
+                  "css": {
+                   "desktop": {
+                    "padding": {
+                     "block-start": "6px",
+                     "block-end": "0px",
+                     "inline-start": "0px",
+                     "inline-end": "0px"
+                    },
+                    "flex-direction": "row",
+                    "flex-wrap": "wrap"
+                   }
+                  },
+                  "if": [
+                   "item.cta",
+                   "item.cta_secondary"
+                  ],
+                  "classes": [
+                   "gap-xs"
+                  ]
+                 }
+                ],
+                "css": {
+                 "desktop": {
+                  "padding": "0px",
+                  "flex-direction": "column",
+                  "gap": "6px",
+                  "align-items": "flex-start"
+                 }
+                }
+               },
+               {
+                "el": "e-flexbox",
+                "label": "Price",
+                "children": [
+                 {
+                  "el": "e-paragraph",
+                  "text": "{item.price}",
+                  "classes": [
+                   "type-h4"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "color": "var(primary)",
+                    "margin": "0px",
+                    "line-height": "1em",
+                    "text-align": "end"
+                   }
+                  }
+                 },
+                 {
+                  "el": "e-paragraph",
+                  "text": "{item.unit}",
+                  "classes": [
+                   "type-small"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "color": "var(muted)",
+                    "margin": "0px",
+                    "text-align": "end"
+                   }
+                  },
+                  "if": "item.unit"
+                 }
+                ],
+                "css": {
+                 "desktop": {
+                  "padding": "0px",
+                  "flex-direction": "column",
+                  "align-items": "flex-end",
+                  "gap": "4px",
+                  "width": "auto"
+                 }
+                }
+               }
+              ],
+              "css": {
+               "desktop": {
+                "padding": {
+                 "block-start": "22px",
+                 "block-end": "22px",
+                 "inline-start": "0px",
+                 "inline-end": "0px"
+                },
+                "grid-template-rows": "auto",
+                "grid-template-columns": "minmax(0, 1fr) auto",
+                "align-items": "start"
+               },
+               "mobile": {
+                "grid-template-columns": "minmax(0, 1fr) auto",
+                "gap": "16px",
+                "padding": {
+                 "block-start": "18px",
+                 "block-end": "18px",
+                 "inline-start": "0px",
+                 "inline-end": "0px"
+                }
+               }
+              },
+              "classes": [
+               "border-bottom",
+               "gap-m"
+              ]
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "stretch"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": {
+            "block-start": "12px",
+            "block-end": "12px",
+            "inline-start": "32px",
+            "inline-end": "32px"
+           },
+           "flex-direction": "column",
+           "background": "var(background)",
+           "align-items": "stretch"
+          },
+          "mobile": {
+           "padding": {
+            "block-start": "6px",
+            "block-end": "6px",
+            "inline-start": "22px",
+            "inline-end": "22px"
+           },
+           "border-radius": "18px"
+          }
+         },
+         "classes": [
+          "card-border-radius",
           "gap-s"
          ]
         },
@@ -1164,6 +2020,24 @@
                 }
                },
                "if": "item.cta"
+              },
+              {
+               "el": "button",
+               "link": "{item.cta_secondary}",
+               "classes": [
+                "btn-outline",
+                "btn-lg",
+                "btn-sharp"
+               ],
+               "label": "Second button",
+               "css": {
+                "desktop": {
+                 "align-self": "flex-start",
+                 "border-color": "var(on-accent)",
+                 "color": "var(on-accent)"
+                }
+               },
+               "if": "item.cta_secondary"
               }
              ],
              "css": {
@@ -1299,6 +2173,22 @@
                 }
                },
                "if": "item.cta"
+              },
+              {
+               "el": "button",
+               "link": "{item.cta_secondary}",
+               "classes": [
+                "btn-outline",
+                "btn-lg",
+                "btn-sharp"
+               ],
+               "label": "Second button",
+               "css": {
+                "desktop": {
+                 "align-self": "flex-start"
+                }
+               },
+               "if": "item.cta_secondary"
               }
              ],
              "css": {
@@ -1627,6 +2517,22 @@
                 }
                },
                "if": "item.cta"
+              },
+              {
+               "el": "button",
+               "link": "{item.cta_secondary}",
+               "classes": [
+                "btn-primary",
+                "btn-lg",
+                "btn-pill"
+               ],
+               "label": "Second button",
+               "css": {
+                "desktop": {
+                 "align-self": "flex-start"
+                }
+               },
+               "if": "item.cta_secondary"
               }
              ],
              "css": {
@@ -1746,6 +2652,22 @@
                 }
                },
                "if": "item.cta"
+              },
+              {
+               "el": "button",
+               "link": "{item.cta_secondary}",
+               "classes": [
+                "btn-outline",
+                "btn-lg",
+                "btn-pill"
+               ],
+               "label": "Second button",
+               "css": {
+                "desktop": {
+                 "align-self": "flex-start"
+                }
+               },
+               "if": "item.cta_secondary"
               }
              ],
              "css": {
@@ -1787,6 +2709,797 @@
          },
          "classes": [
           "gap-s"
+         ]
+        },
+        {
+         "el": "e-paragraph",
+         "text": "{note}",
+         "classes": [
+          "type-small"
+         ],
+         "css": {
+          "desktop": {
+           "color": "var(muted)",
+           "margin": "0px",
+           "max-width": "760px"
+          }
+         },
+         "if": "note"
+        },
+        {
+         "el": "button",
+         "link": "{cta}",
+         "classes": [
+          "btn-primary",
+          "btn-lg",
+          "btn-pill"
+         ],
+         "label": "Button",
+         "icon": "arrow-right",
+         "css": {
+          "desktop": {
+           "align-self": "flex-start"
+          }
+         },
+         "if": "cta"
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1400",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "billboard-list": {
+   "label": "Billboard: a compact price list under heavy type",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Pricing",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{eyebrow}",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "eyebrow"
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2",
+              "all-caps"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "900px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Plans",
+         "children": [
+          {
+           "each": "plans",
+           "as": "item",
+           "node": {
+            "el": "e-grid",
+            "label": "{item.name}",
+            "children": [
+             {
+              "el": "e-flexbox",
+              "label": "Plan",
+              "children": [
+               {
+                "el": "e-flexbox",
+                "label": "Name",
+                "children": [
+                 {
+                  "el": "e-paragraph",
+                  "text": "{item.name}",
+                  "classes": [
+                   "type-h5"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "color": "var(primary)",
+                    "margin": "0px"
+                   }
+                  }
+                 },
+                 {
+                  "el": "e-paragraph",
+                  "text": "{item.featured}",
+                  "classes": [
+                   "type-overline"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "color": "var(on-accent)",
+                    "margin": "0px",
+                    "background": "var(accent)",
+                    "border-radius": "0px",
+                    "padding": {
+                     "block-start": "4px",
+                     "block-end": "4px",
+                     "inline-start": "10px",
+                     "inline-end": "10px"
+                    }
+                   }
+                  },
+                  "if": "item.featured"
+                 }
+                ],
+                "css": {
+                 "desktop": {
+                  "padding": "0px",
+                  "flex-direction": "row",
+                  "flex-wrap": "wrap",
+                  "align-items": "center"
+                 }
+                },
+                "classes": [
+                 "gap-s"
+                ]
+               },
+               {
+                "el": "e-paragraph",
+                "text": "{item.text}",
+                "classes": [
+                 "type-small"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(muted)",
+                  "margin": "0px",
+                  "max-width": "620px"
+                 }
+                },
+                "if": "item.text"
+               },
+               {
+                "el": "e-flexbox",
+                "label": "Buttons",
+                "children": [
+                 {
+                  "el": "button",
+                  "link": "{item.cta}",
+                  "classes": [
+                   "btn-outline",
+                   "btn-sm",
+                   "btn-sharp"
+                  ],
+                  "label": "Button",
+                  "if": "item.cta"
+                 },
+                 {
+                  "el": "button",
+                  "link": "{item.cta_secondary}",
+                  "classes": [
+                   "btn-outline",
+                   "btn-sm",
+                   "btn-sharp"
+                  ],
+                  "label": "Second button",
+                  "if": "item.cta_secondary"
+                 }
+                ],
+                "css": {
+                 "desktop": {
+                  "padding": {
+                   "block-start": "6px",
+                   "block-end": "0px",
+                   "inline-start": "0px",
+                   "inline-end": "0px"
+                  },
+                  "flex-direction": "row",
+                  "flex-wrap": "wrap"
+                 }
+                },
+                "if": [
+                 "item.cta",
+                 "item.cta_secondary"
+                ],
+                "classes": [
+                 "gap-xs"
+                ]
+               }
+              ],
+              "css": {
+               "desktop": {
+                "padding": "0px",
+                "flex-direction": "column",
+                "gap": "6px",
+                "align-items": "flex-start"
+               }
+              }
+             },
+             {
+              "el": "e-flexbox",
+              "label": "Price",
+              "children": [
+               {
+                "el": "e-paragraph",
+                "text": "{item.price}",
+                "classes": [
+                 "type-h3",
+                 "headline-poster"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(primary)",
+                  "margin": "0px",
+                  "text-align": "end"
+                 }
+                }
+               },
+               {
+                "el": "e-paragraph",
+                "text": "{item.unit}",
+                "classes": [
+                 "type-small"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(muted)",
+                  "margin": "0px",
+                  "text-align": "end"
+                 }
+                },
+                "if": "item.unit"
+               }
+              ],
+              "css": {
+               "desktop": {
+                "padding": "0px",
+                "flex-direction": "column",
+                "align-items": "flex-end",
+                "gap": "4px",
+                "width": "auto"
+               }
+              }
+             }
+            ],
+            "css": {
+             "desktop": {
+              "padding": {
+               "block-start": "22px",
+               "block-end": "22px",
+               "inline-start": "0px",
+               "inline-end": "0px"
+              },
+              "grid-template-rows": "auto",
+              "grid-template-columns": "minmax(0, 1fr) auto",
+              "align-items": "start"
+             },
+             "mobile": {
+              "grid-template-columns": "minmax(0, 1fr) auto",
+              "gap": "16px",
+              "padding": {
+               "block-start": "18px",
+               "block-end": "18px",
+               "inline-start": "0px",
+               "inline-end": "0px"
+              }
+             }
+            },
+            "classes": [
+             "border-bottom",
+             "gap-m"
+            ]
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "column",
+           "align-items": "stretch"
+          }
+         },
+         "classes": [
+          "border-top"
+         ]
+        },
+        {
+         "el": "e-paragraph",
+         "text": "{note}",
+         "classes": [
+          "type-small"
+         ],
+         "css": {
+          "desktop": {
+           "color": "var(muted)",
+           "margin": "0px",
+           "max-width": "760px"
+          }
+         },
+         "if": "note"
+        },
+        {
+         "el": "button",
+         "link": "{cta}",
+         "classes": [
+          "btn-primary",
+          "btn-lg",
+          "btn-sharp"
+         ],
+         "label": "Button",
+         "icon": "arrow-right",
+         "css": {
+          "desktop": {
+           "align-self": "flex-start"
+          }
+         },
+         "if": "cta"
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1600",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "lens-list": {
+   "label": "Lens: a compact price list on a soft panel",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Pricing",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{eyebrow}",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "eyebrow"
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h1",
+              "headline-refined"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "880px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "text-align": "start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "List",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Plans",
+           "children": [
+            {
+             "each": "plans",
+             "as": "item",
+             "node": {
+              "el": "e-grid",
+              "label": "{item.name}",
+              "children": [
+               {
+                "el": "e-flexbox",
+                "label": "Plan",
+                "children": [
+                 {
+                  "el": "e-flexbox",
+                  "label": "Name",
+                  "children": [
+                   {
+                    "el": "e-paragraph",
+                    "text": "{item.name}",
+                    "classes": [
+                     "type-h5"
+                    ],
+                    "css": {
+                     "desktop": {
+                      "color": "var(primary)",
+                      "margin": "0px"
+                     }
+                    }
+                   },
+                   {
+                    "el": "e-paragraph",
+                    "text": "{item.featured}",
+                    "classes": [
+                     "type-overline",
+                     "border-radius-pill"
+                    ],
+                    "css": {
+                     "desktop": {
+                      "color": "var(on-accent)",
+                      "margin": "0px",
+                      "background": "var(accent)",
+                      "padding": {
+                       "block-start": "4px",
+                       "block-end": "4px",
+                       "inline-start": "10px",
+                       "inline-end": "10px"
+                      }
+                     }
+                    },
+                    "if": "item.featured"
+                   }
+                  ],
+                  "css": {
+                   "desktop": {
+                    "padding": "0px",
+                    "flex-direction": "row",
+                    "flex-wrap": "wrap",
+                    "align-items": "center"
+                   }
+                  },
+                  "classes": [
+                   "gap-s"
+                  ]
+                 },
+                 {
+                  "el": "e-paragraph",
+                  "text": "{item.text}",
+                  "classes": [
+                   "type-small"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "color": "var(muted)",
+                    "margin": "0px",
+                    "max-width": "620px"
+                   }
+                  },
+                  "if": "item.text"
+                 },
+                 {
+                  "el": "e-flexbox",
+                  "label": "Buttons",
+                  "children": [
+                   {
+                    "el": "button",
+                    "link": "{item.cta}",
+                    "classes": [
+                     "btn-outline",
+                     "btn-sm",
+                     "btn-pill"
+                    ],
+                    "label": "Button",
+                    "if": "item.cta"
+                   },
+                   {
+                    "el": "button",
+                    "link": "{item.cta_secondary}",
+                    "classes": [
+                     "btn-outline",
+                     "btn-sm",
+                     "btn-pill"
+                    ],
+                    "label": "Second button",
+                    "if": "item.cta_secondary"
+                   }
+                  ],
+                  "css": {
+                   "desktop": {
+                    "padding": {
+                     "block-start": "6px",
+                     "block-end": "0px",
+                     "inline-start": "0px",
+                     "inline-end": "0px"
+                    },
+                    "flex-direction": "row",
+                    "flex-wrap": "wrap"
+                   }
+                  },
+                  "if": [
+                   "item.cta",
+                   "item.cta_secondary"
+                  ],
+                  "classes": [
+                   "gap-xs"
+                  ]
+                 }
+                ],
+                "css": {
+                 "desktop": {
+                  "padding": "0px",
+                  "flex-direction": "column",
+                  "gap": "6px",
+                  "align-items": "flex-start"
+                 }
+                }
+               },
+               {
+                "el": "e-flexbox",
+                "label": "Price",
+                "children": [
+                 {
+                  "el": "e-paragraph",
+                  "text": "{item.price}",
+                  "classes": [
+                   "type-h3",
+                   "headline-refined"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "color": "var(primary)",
+                    "margin": "0px",
+                    "text-align": "end"
+                   }
+                  }
+                 },
+                 {
+                  "el": "e-paragraph",
+                  "text": "{item.unit}",
+                  "classes": [
+                   "type-small"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "color": "var(muted)",
+                    "margin": "0px",
+                    "text-align": "end"
+                   }
+                  },
+                  "if": "item.unit"
+                 }
+                ],
+                "css": {
+                 "desktop": {
+                  "padding": "0px",
+                  "flex-direction": "column",
+                  "align-items": "flex-end",
+                  "gap": "4px",
+                  "width": "auto"
+                 }
+                }
+               }
+              ],
+              "css": {
+               "desktop": {
+                "padding": {
+                 "block-start": "22px",
+                 "block-end": "22px",
+                 "inline-start": "0px",
+                 "inline-end": "0px"
+                },
+                "grid-template-rows": "auto",
+                "grid-template-columns": "minmax(0, 1fr) auto",
+                "align-items": "start"
+               },
+               "mobile": {
+                "grid-template-columns": "minmax(0, 1fr) auto",
+                "gap": "16px",
+                "padding": {
+                 "block-start": "18px",
+                 "block-end": "18px",
+                 "inline-start": "0px",
+                 "inline-end": "0px"
+                }
+               }
+              },
+              "classes": [
+               "border-bottom",
+               "gap-m"
+              ]
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "stretch"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": {
+            "block-start": "12px",
+            "block-end": "12px",
+            "inline-start": "32px",
+            "inline-end": "32px"
+           },
+           "flex-direction": "column",
+           "background": "var(surface)",
+           "align-items": "stretch"
+          },
+          "mobile": {
+           "padding": {
+            "block-start": "6px",
+            "block-end": "6px",
+            "inline-start": "22px",
+            "inline-end": "22px"
+           },
+           "border-radius": "22px"
+          }
+         },
+         "classes": [
+          "card-border-radius"
          ]
         },
         {

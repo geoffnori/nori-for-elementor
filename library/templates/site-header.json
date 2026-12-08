@@ -61,6 +61,13 @@
     "label": "Book a visit",
     "url": "/contact/"
    }
+  },
+  "logo_dark": {
+   "label": "Logo for dark mode",
+   "type": "image",
+   "module": "dark-mode",
+   "needs": "logo",
+   "help": "A light version of the logo, shown instead of logo while the site is in dark mode. Needs logo and the Dark Mode module (a site type with a switch, set by nori-apply-brand): make the header after that. Left out without them."
   }
  },
  "variants": {
@@ -78,6 +85,7 @@
         {
          "el": "e-image",
          "if": "logo",
+         "unless": "logo_dark",
          "image": "{logo}",
          "link": "/",
          "label": "Logo",
@@ -87,6 +95,64 @@
            "max-height": "40px"
           }
          }
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Logo (light mode)",
+         "children": [
+          {
+           "el": "e-image",
+           "image": "{logo}",
+           "link": "/",
+           "label": "Logo",
+           "css": {
+            "desktop": {
+             "width": "auto",
+             "max-height": "40px"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "width": "auto"
+          }
+         },
+         "classes": [
+          "hide-in-dark"
+         ],
+         "if": "logo_dark"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Logo (dark mode)",
+         "children": [
+          {
+           "el": "e-image",
+           "image": "{logo_dark}",
+           "link": "/",
+           "label": "Logo for dark mode",
+           "css": {
+            "desktop": {
+             "width": "auto",
+             "max-height": "40px"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "width": "auto"
+          }
+         },
+         "classes": [
+          "hide-in-light"
+         ],
+         "if": "logo_dark"
         },
         {
          "el": "e-paragraph",
@@ -405,6 +471,7 @@
         {
          "el": "e-image",
          "if": "logo",
+         "unless": "logo_dark",
          "image": "{logo}",
          "link": "/",
          "label": "Logo",
@@ -414,6 +481,64 @@
            "max-height": "36px"
           }
          }
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Logo (light mode)",
+         "children": [
+          {
+           "el": "e-image",
+           "image": "{logo}",
+           "link": "/",
+           "label": "Logo",
+           "css": {
+            "desktop": {
+             "width": "auto",
+             "max-height": "36px"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "width": "auto"
+          }
+         },
+         "classes": [
+          "hide-in-dark"
+         ],
+         "if": "logo_dark"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Logo (dark mode)",
+         "children": [
+          {
+           "el": "e-image",
+           "image": "{logo_dark}",
+           "link": "/",
+           "label": "Logo for dark mode",
+           "css": {
+            "desktop": {
+             "width": "auto",
+             "max-height": "36px"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "width": "auto"
+          }
+         },
+         "classes": [
+          "hide-in-light"
+         ],
+         "if": "logo_dark"
         },
         {
          "el": "e-paragraph",
@@ -754,6 +879,7 @@
         {
          "el": "e-image",
          "if": "logo",
+         "unless": "logo_dark",
          "image": "{logo}",
          "link": "/",
          "label": "Logo",
@@ -763,6 +889,64 @@
            "max-height": "40px"
           }
          }
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Logo (light mode)",
+         "children": [
+          {
+           "el": "e-image",
+           "image": "{logo}",
+           "link": "/",
+           "label": "Logo",
+           "css": {
+            "desktop": {
+             "width": "auto",
+             "max-height": "40px"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "width": "auto"
+          }
+         },
+         "classes": [
+          "hide-in-dark"
+         ],
+         "if": "logo_dark"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Logo (dark mode)",
+         "children": [
+          {
+           "el": "e-image",
+           "image": "{logo_dark}",
+           "link": "/",
+           "label": "Logo for dark mode",
+           "css": {
+            "desktop": {
+             "width": "auto",
+             "max-height": "40px"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "width": "auto"
+          }
+         },
+         "classes": [
+          "hide-in-light"
+         ],
+         "if": "logo_dark"
         },
         {
          "el": "e-paragraph",
@@ -1082,6 +1266,7 @@
         {
          "el": "e-image",
          "if": "logo",
+         "unless": "logo_dark",
          "image": "{logo}",
          "link": "/",
          "label": "Logo",
@@ -1091,6 +1276,64 @@
            "max-height": "40px"
           }
          }
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Logo (light mode)",
+         "children": [
+          {
+           "el": "e-image",
+           "image": "{logo}",
+           "link": "/",
+           "label": "Logo",
+           "css": {
+            "desktop": {
+             "width": "auto",
+             "max-height": "40px"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "width": "auto"
+          }
+         },
+         "classes": [
+          "hide-in-dark"
+         ],
+         "if": "logo_dark"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Logo (dark mode)",
+         "children": [
+          {
+           "el": "e-image",
+           "image": "{logo_dark}",
+           "link": "/",
+           "label": "Logo for dark mode",
+           "css": {
+            "desktop": {
+             "width": "auto",
+             "max-height": "40px"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "width": "auto"
+          }
+         },
+         "classes": [
+          "hide-in-light"
+         ],
+         "if": "logo_dark"
         },
         {
          "el": "e-paragraph",

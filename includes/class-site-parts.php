@@ -195,6 +195,7 @@ class Site_Parts {
 			if ( is_wp_error( $built ) ) {
 				return $built;
 			}
+			$notes = array_merge( $notes, (array) ( $built['warnings'] ?? array() ) ); // A slot left out, like logo_dark without Dark Mode.
 			if ( $redo ) {
 				wp_trash_post( $status['parts'][ $type ]['id'] );
 				$replaced[] = $type;

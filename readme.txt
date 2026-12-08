@@ -5,7 +5,7 @@ Tags: elementor, atomic, global classes, animations, design system
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.26.0
+Stable tag: 0.27.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,8 +30,8 @@ See every class, module and page template, with live demos, at [noriforelement.c
 **Page templates**
 
 * Four styles to pick from: Studio (quiet and editorial, with large type, lots of white space and hairline rules), Bento (friendly and bold, with rounded tiles in mixed sizes and whole tiles in your accent color), Billboard (poster-sized type and full-width video, with your name across the page and the video playing inside the letters) and Lens (refined and full width, with headlines that rise in word by word and a video that opens to the full screen as you scroll).
-* Twenty ready-made pages, five in each style: Home, Services, About, Our work and Contact, shown as a grid of screenshots. One click makes a draft page with sample text.
-* Pages are built from fifteen sections (hero, services, about, steps, pricing, numbers, logos, reviews, team, gallery, questions, call to action, contact and more), made of ordinary Atomic elements and Nori classes, so you can change anything in Elementor. Colors and type follow your brand preset and type scale, in light and dark mode.
+* Twenty-eight ready-made pages, seven in each style: Home, Services, About, Our work, Pricing, Book and Contact, shown as a grid of screenshots. One click makes a draft page with sample text.
+* Pages are built from sixteen sections (hero, services, about, steps, pricing, booking, numbers, logos, reviews, team, gallery, questions, call to action, contact and more), made of ordinary Atomic elements and Nori classes, so you can change anything in Elementor. Colors and type follow your brand preset and type scale, in light and dark mode.
 * A site header and footer for the whole site, in any style: in Elementor Pro's Theme Builder when you have Pro, or as Elementor templates Nori shows on every page with the Hello Elementor theme. Edit them once and every page changes.
 
 **Built for MCP**
@@ -106,6 +106,10 @@ Nori itself sends nothing to Nori or anyone else, with one exception for MCP cli
 * **YouTube and Vimeo (Lightbox and Video Carousel modules).** Only for videos you add to your pages. The player loads from www.youtube-nocookie.com or player.vimeo.com when a visitor presses play. In the Video Carousel, YouTube poster images load with the page from i.ytimg.com.
   * YouTube: https://www.youtube.com/t/terms · https://policies.google.com/privacy
   * Vimeo: https://vimeo.com/terms · https://vimeo.com/privacy
+* **Google Calendar, Calendly and Mindbody (Booking section).** Only when you add a Booking section and give it your own booking page or Mindbody widget id. The page then shows that booking calendar: visitors' browsers load it from calendar.google.com, calendly.com or brandedweb.mindbodyonline.com (Mindbody's widget script) when they open the page, and what they enter to book goes to that service. Nothing is sent when you build the section.
+  * Google: https://policies.google.com/terms · https://policies.google.com/privacy
+  * Calendly: https://calendly.com/legal/customer-terms-conditions · https://calendly.com/legal/privacy-notice
+  * Mindbody: https://www.mindbodyonline.com/company/legal/terms-of-service · https://www.mindbodyonline.com/company/legal/privacy-policy
 
 == Source Code ==
 
@@ -129,6 +133,18 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 6. Button effects, each its own module with a live preview.
 
 == Changelog ==
+
+= 0.27.0 =
+* New: A Booking section in all four styles shows a Google Calendar appointment schedule, a Calendly page or a Mindbody widget from the link you give, with a button to book for visitors whose browser blocks it. Nori writes the embed itself; for users who can't add unfiltered HTML the section shows only the button.
+* New: Pricing and Book page templates in each style, for 28 ready-made pages in all.
+* New: Pricing can show a compact price list for menus of services and add-ons, and each plan can have a second button.
+* New: Services can show a features grid: an icon, a title and a line of text per feature.
+* New: The header can show a second logo in dark mode (with the Dark Mode module on).
+* New: 13 more icons for tech, office and marketing businesses.
+* Improved: Bento services fill their grid for 3 to 9 services, and Bento about points share their row evenly. Pages you already made keep their look until rebuilt.
+* Improved: Making a page switches on only the modules, and adds only the classes, of the parts that actually show.
+* Improved: When a site stops discouraging search engines, Nori refreshes Yoast SEO's llms.txt so its page links appear right away; nori/set-seo explains why they're missing until then.
+* Fixed: FAQ questions take the full row on phones (the icon box was 200px wide).
 
 = 0.26.0 =
 * New: Two new sections in all four styles: Pricing (a card per plan with its price, an optional badge that highlights one plan, fine print and a button) and Logos (a row of certification, award or partner logos, each with an optional link).
@@ -181,11 +197,5 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 = 0.21.2 =
 * Fixed: Cleaner input handling in Form Spam Protection and the HubSpot Bridge settings, so WordPress's Plugin Check no longer warns about them (no change in behavior).
 * Changed: Translations load the way WordPress does it since 4.6, without an extra load_plugin_textdomain() call.
-
-= 0.21.1 =
-* Improved: Split Reveal is listed under Scroll animation next to Slide-Fade-Blur and Exit-Fade-Up, with its own switch, and works with either: a headline inside a section they animate waits for the section to arrive, then its words rise.
-* Improved: Each module says how it behaves next to the others: which ones are either-or, which wait their turn, which step aside in one spot, which team up, and which were checked together with no clash. Shown on each module in Nori, listed by nori/list-modules for AI assistants, and on the website.
-* Improved: Background videos pause while the Lightbox is open, and Split Reveal leaves video text headings whole.
-* Fixed: Fit Text on a heading in a column that hugs its content made the page scroll sideways instead of shrinking the text.
 
 Older versions: https://noriforelement.com/changelog.html

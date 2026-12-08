@@ -480,12 +480,12 @@
               "flex-direction": "column",
               "background": "var(background)",
               "align-items": "flex-start",
-              "grid-column": "span 3"
+              "grid-column": "{_span}"
              },
              "mobile": {
               "padding": "18px",
               "border-radius": "18px",
-              "grid-column": "span 1"
+              "grid-column": "{_span_m}"
              }
             },
             "classes": [
@@ -493,6 +493,10 @@
              "gap-xs",
              "padding-s"
             ]
+           },
+           "fill": {
+            "cols": 12,
+            "mobile_cols": 2
            }
           }
          ],

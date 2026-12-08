@@ -329,6 +329,50 @@ class Site_Tools {
 	public function register_hooks() {
 		add_filter( 'wpseo_schema_organization', array( $this, 'business_schema' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_heading_font' ) );
+		add_action( 'update_option_blog_public', array( $this, 'llms_txt_on_going_public' ), 10, 2 );
+	}
+
+	/**
+	 * Yoast SEO's llms.txt takes each page's link from its canonical URL, which some Yoast versions
+	 * leave out while search engines are asked not to index the site. When that's switched off (a site
+	 * going live), queue one fresh llms.txt so it reflects the public site now rather than at Yoast's
+	 * next weekly run. Only when llms.txt is on; nothing else changes.
+	 */
+	public function llms_txt_on_going_public( $old, $new ) {
+		if ( '0' !== (string) $old || '0' === (string) $new || ! self::llms_txt_on() ) {
+			return;
+		}
+		self::refresh_llms_txt();
+	}
+
+	/**
+	 * Whether Yoast SEO would list the pages in llms.txt without links: it takes each link from the
+	 * page's canonical URL, and some versions (28.6 on WP Engine) leave that empty while search engines
+	 * are asked not to index the site. Checked on the front page (or any published page), not assumed.
+	 */
+	public static function llms_txt_links_missing() {
+		if ( ! function_exists( 'YoastSEO' ) ) {
+			return false;
+		}
+		$id = (int) get_option( 'page_on_front' );
+		if ( ! $id ) {
+			$any = get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) );
+			$id  = (int) ( $any[0] ?? 0 );
+		}
+		if ( ! $id ) {
+			return false;
+		}
+		try {
+			$meta = YoastSEO()->meta->for_post( $id );
+		} catch ( \Throwable $e ) {
+			return false;
+		}
+		return $meta && '' === (string) $meta->canonical;
+	}
+
+	/** Whether Yoast SEO is active and its llms.txt is switched on. */
+	private static function llms_txt_on() {
+		return class_exists( '\WPSEO_Options' ) && true === \WPSEO_Options::get( 'enable_llms_txt', false );
 	}
 
 	/**
@@ -650,6 +694,9 @@ class Site_Tools {
 		}
 		if ( '0' === (string) get_option( 'blog_public' ) ) {
 			$notes[] = __( 'Search engines are asked not to index this site (Settings > Reading). That\'s usual on a staging site; switch it off when the site goes live.', 'nori-for-elementor' );
+			if ( $llms_supported && self::llms_txt_on() && self::llms_txt_links_missing() ) {
+				$notes[] = __( 'Until then, llms.txt lists the pages without their links: Yoast SEO takes them from each page\'s canonical address, which it leaves out while search engines are asked not to index the site. Nori refreshes llms.txt when that setting is switched off.', 'nori-for-elementor' );
+			}
 		}
 		if ( ! get_option( 'site_icon' ) ) {
 			$notes[] = __( 'The site has no icon (favicon): add one with nori/add-image and use_as site_icon.', 'nori-for-elementor' );

@@ -228,6 +228,11 @@
                  {
                   "el": "e-accordion-item-icon",
                   "label": "Icon",
+                  "css": {
+                   "desktop": {
+                    "width": "auto"
+                   }
+                  },
                   "children": [
                    {
                     "el": "e-svg",
@@ -437,6 +442,11 @@
                    {
                     "el": "e-accordion-item-icon",
                     "label": "Icon",
+                    "css": {
+                     "desktop": {
+                      "width": "auto"
+                     }
+                    },
                     "children": [
                      {
                       "el": "e-svg",
@@ -800,6 +810,11 @@
                    {
                     "el": "e-accordion-item-icon",
                     "label": "Icon",
+                    "css": {
+                     "desktop": {
+                      "width": "auto"
+                     }
+                    },
                     "children": [
                      {
                       "el": "e-svg",
@@ -1067,6 +1082,11 @@
                  {
                   "el": "e-accordion-item-icon",
                   "label": "Icon",
+                  "css": {
+                   "desktop": {
+                    "width": "auto"
+                   }
+                  },
                   "children": [
                    {
                     "el": "e-svg",

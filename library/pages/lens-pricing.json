@@ -1,0 +1,41 @@
+{
+ "key": "lens-pricing",
+ "style": "lens",
+ "label": "Pricing",
+ "order": 44,
+ "description": "Your prices or packages, the fine print, the questions people ask about cost and a call to action.",
+ "title": "Pricing",
+ "sections": [
+  {
+   "key": "hero",
+   "variant": "lens-page",
+   "content": {
+    "eyebrow": "Pricing",
+    "headline": "Clear prices, before we start",
+    "subhead": "Here's what our most common jobs cost. Every visit starts with a written price.",
+    "cta_primary": {
+     "label": "Book a visit",
+     "url": "/contact/"
+    },
+    "cta_secondary": null,
+    "image": null
+   }
+  },
+  {
+   "key": "pricing",
+   "variant": "lens",
+   "content": {
+    "eyebrow": "",
+    "heading": "Our prices"
+   }
+  },
+  {
+   "key": "faq",
+   "variant": "lens"
+  },
+  {
+   "key": "cta-band",
+   "variant": "lens"
+  }
+ ]
+}

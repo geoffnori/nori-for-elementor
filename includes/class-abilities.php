@@ -362,7 +362,7 @@ class Abilities {
 						),
 						'header_footer' => array(
 							'type'                 => 'object',
-							'description'          => __( 'Make the site header and footer. Slot values for each, as in nori/list-templates (sections site-header and site-footer); the business name comes from the site title. Give the business\'s real email, phone, address and hours: left out, they stay empty. Use {} for both to keep the sample menu and button.', 'nori-for-elementor' ),
+							'description'          => __( 'Make the site header and footer. Slot values for each, as in nori/list-templates (sections site-header and site-footer); the business name comes from the site title. Give the business\'s real email, phone, address and hours: left out, they stay empty. Use {} for both to keep the sample menu and button. A light logo for dark mode (header logo_dark) needs Dark Mode on: on a site with a switch, make the header after nori/apply-brand, or again with replace.', 'nori-for-elementor' ),
 							'properties'           => array(
 								'header'  => array( 'type' => 'object' ),
 								'footer'  => array( 'type' => 'object' ),
