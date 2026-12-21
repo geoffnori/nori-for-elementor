@@ -459,6 +459,773 @@
      "tag": "section"
     }
    ]
+  },
+  "punch": {
+   "label": "Punch: logos on an outlined card",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Logos",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Logos",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{heading}",
+           "classes": [
+            "type-overline"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           },
+           "if": "heading"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Logos",
+           "children": [
+            {
+             "each": "logos",
+             "as": "item",
+             "node": {
+              "el": "e-image",
+              "image": "{item.image}",
+              "label": "{item.name}",
+              "css": {
+               "desktop": {
+                "width": "auto",
+                "object-fit": "contain",
+                "height": "56px",
+                "max-width": "180px"
+               },
+               "mobile": {
+                "height": "40px",
+                "max-width": "120px"
+               }
+              },
+              "link": "{item.url}"
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "flex-wrap": "wrap",
+             "align-items": "center",
+             "justify-content": "flex-start"
+            },
+            "mobile": {
+             "gap": "24px"
+            }
+           },
+           "classes": [
+            "gap-l"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "background": "var(background)",
+           "border-width": {
+            "block-start": "2px",
+            "inline-end": "6px",
+            "block-end": "6px",
+            "inline-start": "2px"
+           },
+           "border-style": "solid",
+           "border-color": "var(primary)",
+           "align-items": "stretch",
+           "border-radius": "var(border-radius-s)"
+          },
+          "mobile": {
+           "padding": "22px"
+          }
+         },
+         "classes": [
+          "gap-m",
+          "padding-m"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(surface)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-m"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "bloom": {
+   "label": "Bloom: logos on a soft card",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Logos",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Logos",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{heading}",
+           "classes": [
+            "type-overline"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           },
+           "if": "heading"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Logos",
+           "children": [
+            {
+             "each": "logos",
+             "as": "item",
+             "node": {
+              "el": "e-image",
+              "image": "{item.image}",
+              "label": "{item.name}",
+              "css": {
+               "desktop": {
+                "width": "auto",
+                "object-fit": "contain",
+                "height": "56px",
+                "max-width": "180px"
+               },
+               "mobile": {
+                "height": "40px",
+                "max-width": "120px"
+               }
+              },
+              "link": "{item.url}"
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "flex-wrap": "wrap",
+             "align-items": "center",
+             "justify-content": "flex-start"
+            },
+            "mobile": {
+             "gap": "24px"
+            }
+           },
+           "classes": [
+            "gap-l"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "background": "var(surface)",
+           "align-items": "stretch"
+          },
+          "mobile": {
+           "padding": "24px",
+           "border-radius": "24px"
+          }
+         },
+         "classes": [
+          "card-border-radius",
+          "gap-m",
+          "padding-m"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-m"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "ledger": {
+   "label": "Ledger: logos in an outlined box",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Logos",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Logos",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{heading}",
+           "classes": [
+            "type-overline"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           },
+           "if": "heading"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Logos",
+           "children": [
+            {
+             "each": "logos",
+             "as": "item",
+             "node": {
+              "el": "e-image",
+              "image": "{item.image}",
+              "label": "{item.name}",
+              "css": {
+               "desktop": {
+                "width": "auto",
+                "object-fit": "contain",
+                "height": "56px",
+                "max-width": "180px"
+               },
+               "mobile": {
+                "height": "40px",
+                "max-width": "120px"
+               }
+              },
+              "link": "{item.url}"
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "flex-wrap": "wrap",
+             "align-items": "center",
+             "justify-content": "flex-start"
+            },
+            "mobile": {
+             "gap": "24px"
+            }
+           },
+           "classes": [
+            "gap-l"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "background": "var(background)",
+           "border-width": "2px",
+           "border-style": "solid",
+           "border-color": "var(primary)",
+           "align-items": "stretch"
+          },
+          "mobile": {
+           "padding": "22px"
+          }
+         },
+         "classes": [
+          "gap-m",
+          "padding-m"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": {
+          "block-start": "0px",
+          "block-end": "72px",
+          "inline-start": "0px",
+          "inline-end": "0px"
+         },
+         "flex-direction": "column",
+         "align-items": "stretch",
+         "border-width": {
+          "block-start": "0px",
+          "inline-end": "0px",
+          "block-end": "2px",
+          "inline-start": "0px"
+         },
+         "border-style": "solid",
+         "border-color": "var(primary)"
+        },
+        "mobile": {
+         "padding": {
+          "block-start": "0px",
+          "block-end": "48px",
+          "inline-start": "0px",
+          "inline-end": "0px"
+         }
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      },
+      "mobile": {
+       "padding": {
+        "block-start": "48px",
+        "block-end": "0px",
+        "inline-start": "18px",
+        "inline-end": "18px"
+       }
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-m"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "field": {
+   "label": "Field: logos on a ruled card",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Logos",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Logos",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{heading}",
+           "classes": [
+            "type-overline"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           },
+           "if": "heading"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Logos",
+           "children": [
+            {
+             "each": "logos",
+             "as": "item",
+             "node": {
+              "el": "e-image",
+              "image": "{item.image}",
+              "label": "{item.name}",
+              "css": {
+               "desktop": {
+                "width": "auto",
+                "object-fit": "contain",
+                "height": "56px",
+                "max-width": "180px"
+               },
+               "mobile": {
+                "height": "40px",
+                "max-width": "120px"
+               }
+              },
+              "link": "{item.url}"
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "flex-wrap": "wrap",
+             "align-items": "center",
+             "justify-content": "flex-start"
+            },
+            "mobile": {
+             "gap": "24px"
+            }
+           },
+           "classes": [
+            "gap-l"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "background": "var(background)",
+           "border-width": {
+            "block-start": "2px",
+            "inline-end": "1px",
+            "block-end": "1px",
+            "inline-start": "1px"
+           },
+           "border-style": "solid",
+           "border-color": "var(primary)",
+           "align-items": "stretch",
+           "border-radius": "var(border-radius-xs)"
+          },
+          "mobile": {
+           "padding": "22px"
+          }
+         },
+         "classes": [
+          "gap-m",
+          "padding-m"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-m"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "pinboard": {
+   "label": "Pinboard: logos on a paper card",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Logos",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Logos",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{heading}",
+           "classes": [
+            "type-overline"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           },
+           "if": "heading"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Logos",
+           "children": [
+            {
+             "each": "logos",
+             "as": "item",
+             "node": {
+              "el": "e-image",
+              "image": "{item.image}",
+              "label": "{item.name}",
+              "css": {
+               "desktop": {
+                "width": "auto",
+                "object-fit": "contain",
+                "height": "56px",
+                "max-width": "180px"
+               },
+               "mobile": {
+                "height": "40px",
+                "max-width": "120px"
+               }
+              },
+              "link": "{item.url}"
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "flex-wrap": "wrap",
+             "align-items": "center",
+             "justify-content": "flex-start"
+            },
+            "mobile": {
+             "gap": "24px"
+            }
+           },
+           "classes": [
+            "gap-l"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "background": "var(background)",
+           "box-shadow": [
+            {
+             "hOffset": "0px",
+             "vOffset": "16px",
+             "blur": "28px",
+             "spread": "-16px",
+             "color": "rgba(0, 0, 0, 0.45)"
+            }
+           ],
+           "align-items": "stretch"
+          },
+          "mobile": {
+           "padding": "22px"
+          }
+         },
+         "classes": [
+          "gap-m",
+          "padding-m"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(surface)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-m"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "window": {
+   "label": "Window: logos on a card",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Logos",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Logos",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{heading}",
+           "classes": [
+            "type-overline"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           },
+           "if": "heading"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Logos",
+           "children": [
+            {
+             "each": "logos",
+             "as": "item",
+             "node": {
+              "el": "e-image",
+              "image": "{item.image}",
+              "label": "{item.name}",
+              "css": {
+               "desktop": {
+                "width": "auto",
+                "object-fit": "contain",
+                "height": "56px",
+                "max-width": "180px"
+               },
+               "mobile": {
+                "height": "40px",
+                "max-width": "120px"
+               }
+              },
+              "link": "{item.url}"
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "flex-wrap": "wrap",
+             "align-items": "center",
+             "justify-content": "flex-start"
+            },
+            "mobile": {
+             "gap": "24px"
+            }
+           },
+           "classes": [
+            "gap-l"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "background": "var(background)",
+           "border-width": "1px",
+           "border-style": "solid",
+           "border-color": "var(line)",
+           "align-items": "stretch",
+           "border-radius": "var(border-radius-s)"
+          },
+          "mobile": {
+           "padding": "20px"
+          }
+         },
+         "classes": [
+          "gap-m",
+          "padding-s"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-m"
+     ],
+     "tag": "section"
+    }
+   ]
   }
  }
 }

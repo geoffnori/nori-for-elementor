@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Templates {
 
 	/** Element types a template may use. */
-	const ELEMENTS = array( 'e-flexbox', 'e-div-block', 'e-grid', 'e-heading', 'e-paragraph', 'e-svg', 'e-image', 'e-divider', 'e-accordion', 'e-accordion-item', 'e-accordion-item-header', 'e-accordion-item-title', 'e-accordion-item-icon', 'e-accordion-item-content', 'e-background-video', 'e-background-video-content', 'e-background-video-controls', 'e-background-video-play', 'e-background-video-pause' );
+	const ELEMENTS = array( 'e-flexbox', 'e-div-block', 'e-grid', 'e-heading', 'e-paragraph', 'e-svg', 'e-image', 'e-divider', 'e-accordion', 'e-accordion-item', 'e-accordion-item-header', 'e-accordion-item-title', 'e-accordion-item-icon', 'e-accordion-item-content', 'e-background-video', 'e-background-video-content', 'e-background-video-controls', 'e-background-video-play', 'e-background-video-pause', 'e-tabs', 'e-tabs-menu', 'e-tab', 'e-tabs-content-area', 'e-tab-content' );
 
 	/** The sample loop the page templates' video sections start with (slot value "sample"). */
 	const SAMPLE_VIDEO = 'assets/templates/sample-loop.mp4';
@@ -790,7 +790,11 @@ class Templates {
 				$friendly['link'] = array( 'destination' => $url );
 			}
 		}
-		if ( 'e-svg' === $type ) {
+		if ( 'e-svg' === $type && ! empty( $node['shape'] ) ) {
+			// A drawn mark (a dot, pin, strip of tape or line): its own box is the drawing and the picture
+			// inside is empty. An empty flexbox would show a drop zone in the editor.
+			$friendly['svg'] = array( 'url' => NORI_FE_URL . 'assets/shape.svg' );
+		} elseif ( 'e-svg' === $type ) {
 			$icon = (string) $this->fill( $node['icon'] ?? 'check', $scope );
 			$icon = in_array( $icon, self::icons(), true ) ? $icon : 'check';
 			$friendly['svg'] = array( 'url' => self::icon_url( $icon ) );

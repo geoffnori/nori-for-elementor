@@ -5,7 +5,7 @@ Tags: elementor, atomic, global classes, animations, design system
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.27.0
+Stable tag: 0.28.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,8 +29,8 @@ See every class, module and page template, with live demos, at [noriforelement.c
 
 **Page templates**
 
-* Four styles to pick from: Studio (quiet and editorial, with large type, lots of white space and hairline rules), Bento (friendly and bold, with rounded tiles in mixed sizes and whole tiles in your accent color), Billboard (poster-sized type and full-width video, with your name across the page and the video playing inside the letters) and Lens (refined and full width, with headlines that rise in word by word and a video that opens to the full screen as you scroll).
-* Twenty-eight ready-made pages, seven in each style: Home, Services, About, Our work, Pricing, Book and Contact, shown as a grid of screenshots. One click makes a draft page with sample text.
+* Ten styles to pick from: Studio (quiet and editorial, with large type, lots of white space and hairline rules), Bento (friendly and bold, with rounded tiles in mixed sizes and whole tiles in your accent color), Billboard (poster-sized type and full-width video, with your name across the page and the video playing inside the letters), Lens (refined and full width, with headlines that rise in word by word and a video that opens to the full screen as you scroll), Punch (bold and playful, with thick outlines, a tilted sticker and a ticker of your services), Bloom (soft and warm, with an arch-topped photo, rounded panels and pill buttons), Ledger (tidy and businesslike, with a contact strip, a left rail that labels each section and ruled rows), Field (rugged and outdoorsy, with a dark hero, a pennant badge and a signpost note), Pinboard (handmade and personal, with taped photos, pinned index cards and sticky notes) and Window (modern and app-like, with app windows, quick links and your services as tabs).
+* Seventy ready-made pages, seven in each style: Home, Services, About, Our work, Pricing, Book and Contact, shown as a grid of screenshots. One click makes a draft page with sample text.
 * Pages are built from sixteen sections (hero, services, about, steps, pricing, booking, numbers, logos, reviews, team, gallery, questions, call to action, contact and more), made of ordinary Atomic elements and Nori classes, so you can change anything in Elementor. Colors and type follow your brand preset and type scale, in light and dark mode.
 * A site header and footer for the whole site, in any style: in Elementor Pro's Theme Builder when you have Pro, or as Elementor templates Nori shows on every page with the Hello Elementor theme. Edit them once and every page changes.
 
@@ -126,13 +126,18 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 == Screenshots ==
 
 1. Home: your design system at a glance, with a shortcut into each part.
-2. Page templates in four styles (Studio, Bento, Billboard and Lens), made as drafts you edit in Elementor.
+2. Page templates in ten styles, made as drafts you edit in Elementor.
 3. Colors and dark mode: pick the kind of site and start from a brand preset.
 4. The type scale: 14 type classes from one body size and one ratio.
 5. Every class Nori adds to Elementor, where it's used, and whether you've edited it.
 6. Button effects, each its own module with a live preview.
 
 == Changelog ==
+
+= 0.28.0 =
+* New: Six more page template styles, each with all seven pages and a site header and footer: Punch (bold and playful, thick outlines and a tilted sticker), Bloom (soft and warm, arch-topped photo and rounded panels), Ledger (tidy and businesslike, a left rail and ruled rows), Field (rugged and outdoorsy, a dark hero and a pennant badge), Pinboard (handmade, taped photos and sticky notes) and Window (modern and app-like, app windows and services as tabs). That makes 70 ready-made pages in ten styles.
+* Improved: nori/list-templates takes an optional style, and its full answer is shorter (it no longer lists each page's sections).
+* Improved: Parts of a template that would be empty with only the required content are left out, so the Elementor editor shows no empty boxes. Pages you already made are unchanged.
 
 = 0.27.0 =
 * New: A Booking section in all four styles shows a Google Calendar appointment schedule, a Calendly page or a Mindbody widget from the link you give, with a button to book for visitors whose browser blocks it. Nori writes the embed itself; for users who can't add unfiltered HTML the section shows only the button.
@@ -189,13 +194,5 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 
 = 0.23.0 =
 * Changed: nori/site-status is read only: it reports which versions of WordPress, PHP, Elementor, Elementor Pro, Hello Elementor and Nori the site runs.
-
-= 0.22.0 =
-* New: Two heading classes, headline-poster-np (Billboard's bold, all-caps headings) and headline-refined-np (Lens's lighter headings). Billboard and Lens templates use them instead of setting the look on every heading, so changing one class restyles them all. The type classes still set the sizes.
-* Improved: Page templates take corner radius, gaps and padding from Nori's classes and variables (card-border-radius-np, border-radius-pill-np, the gap and padding classes), so changing one restyles every page made from them. Sizes that sat between two steps now use the nearest step. Pages you already made keep their look.
-
-= 0.21.2 =
-* Fixed: Cleaner input handling in Form Spam Protection and the HubSpot Bridge settings, so WordPress's Plugin Check no longer warns about them (no change in behavior).
-* Changed: Translations load the way WordPress does it since 4.6, without an extra load_plugin_textdomain() call.
 
 Older versions: https://noriforelement.com/changelog.html

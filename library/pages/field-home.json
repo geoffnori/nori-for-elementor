@@ -1,0 +1,41 @@
+{
+ "key": "field-home",
+ "style": "field",
+ "label": "Home",
+ "order": 10,
+ "description": "A full home page: hero, services, about, how it works, a review, questions and a call to action.",
+ "title": "Home",
+ "sections": [
+  {
+   "key": "hero",
+   "variant": "field"
+  },
+  {
+   "key": "services",
+   "variant": "field"
+  },
+  {
+   "key": "about",
+   "variant": "field"
+  },
+  {
+   "key": "steps",
+   "variant": "field"
+  },
+  {
+   "key": "testimonials",
+   "variant": "field"
+  },
+  {
+   "key": "faq",
+   "variant": "field"
+  },
+  {
+   "key": "cta-band",
+   "variant": "field",
+   "content": {
+    "heading": "Need a plumber today?"
+   }
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "key": "bloom-home",
+ "style": "bloom",
+ "label": "Home",
+ "order": 10,
+ "description": "A full home page: hero, services, about, how it works, a review, questions and a call to action.",
+ "title": "Home",
+ "sections": [
+  {
+   "key": "hero",
+   "variant": "bloom"
+  },
+  {
+   "key": "services",
+   "variant": "bloom"
+  },
+  {
+   "key": "about",
+   "variant": "bloom"
+  },
+  {
+   "key": "steps",
+   "variant": "bloom"
+  },
+  {
+   "key": "testimonials",
+   "variant": "bloom"
+  },
+  {
+   "key": "faq",
+   "variant": "bloom"
+  },
+  {
+   "key": "cta-band",
+   "variant": "bloom",
+   "content": {
+    "heading": "Need a plumber today?"
+   }
+  }
+ ]
+}

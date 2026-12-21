@@ -1,0 +1,45 @@
+{
+ "key": "pinboard-services",
+ "style": "pinboard",
+ "label": "Services",
+ "order": 20,
+ "description": "Everything you offer, how it works and the questions people ask.",
+ "title": "Services",
+ "sections": [
+  {
+   "key": "hero",
+   "variant": "pinboard-page",
+   "content": {
+    "eyebrow": "Services",
+    "headline": "What we fix, and how we price it",
+    "subhead": "Every job starts with a written price. Here's what we do most.",
+    "cta_primary": {
+     "label": "Book a visit",
+     "url": "/contact/"
+    },
+    "cta_secondary": null,
+    "image": null
+   }
+  },
+  {
+   "key": "services",
+   "variant": "pinboard",
+   "content": {
+    "heading": "Our services",
+    "eyebrow": ""
+   }
+  },
+  {
+   "key": "steps",
+   "variant": "pinboard"
+  },
+  {
+   "key": "faq",
+   "variant": "pinboard"
+  },
+  {
+   "key": "cta-band",
+   "variant": "pinboard"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "key": "ledger-home",
+ "style": "ledger",
+ "label": "Home",
+ "order": 10,
+ "description": "A full home page: hero, services, about, how it works, a review, questions and a call to action.",
+ "title": "Home",
+ "sections": [
+  {
+   "key": "hero",
+   "variant": "ledger"
+  },
+  {
+   "key": "services",
+   "variant": "ledger"
+  },
+  {
+   "key": "about",
+   "variant": "ledger"
+  },
+  {
+   "key": "steps",
+   "variant": "ledger"
+  },
+  {
+   "key": "testimonials",
+   "variant": "ledger"
+  },
+  {
+   "key": "faq",
+   "variant": "ledger"
+  },
+  {
+   "key": "cta-band",
+   "variant": "ledger",
+   "content": {
+    "heading": "Need a plumber today?"
+   }
+  }
+ ]
+}

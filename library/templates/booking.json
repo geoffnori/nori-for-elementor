@@ -1064,6 +1064,1761 @@
      "tag": "section"
     }
    ]
+  },
+  "punch": {
+   "label": "Punch: the calendar in an outlined frame",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Booking",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-flexbox",
+             "label": "Eyebrow",
+             "children": [
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Mark",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "14px",
+                 "width": "14px",
+                 "background": "var(accent)",
+                 "border-width": "2px",
+                 "border-style": "solid",
+                 "border-color": "var(primary)"
+                }
+               }
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{eyebrow}",
+               "classes": [
+                "type-label"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px"
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "align-items": "center",
+               "width": "auto"
+              }
+             },
+             "if": "eyebrow",
+             "classes": [
+              "gap-xs"
+             ]
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "booking",
+         "url": "{booking_url}",
+         "mindbody_id": "{mindbody_id}",
+         "mindbody_type": "{mindbody_type}",
+         "cta": "{cta}",
+         "label": "Booking calendar",
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "align-items": "stretch",
+           "overflow": "hidden",
+           "background": "var(background)",
+           "border-width": {
+            "block-start": "2px",
+            "inline-end": "6px",
+            "block-end": "6px",
+            "inline-start": "2px"
+           },
+           "border-style": "solid",
+           "border-color": "var(primary)",
+           "border-radius": "var(border-radius-s)"
+          },
+          "mobile": {
+           "padding": "6px"
+          }
+         },
+         "classes": [
+          "padding-xs"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Calendar placeholder",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "Your booking calendar shows here: a Google Calendar appointment page, a Calendly page or a Mindbody widget.",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px",
+             "text-align": "center"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "background": "var(background)",
+           "border-width": {
+            "block-start": "2px",
+            "inline-end": "6px",
+            "block-end": "6px",
+            "inline-start": "2px"
+           },
+           "border-style": "solid",
+           "border-color": "var(primary)",
+           "min-height": "420px",
+           "align-items": "center",
+           "justify-content": "center",
+           "border-radius": "var(border-radius-s)"
+          },
+          "mobile": {
+           "padding": "6px"
+          }
+         },
+         "if": "_samples",
+         "unless": [
+          "booking_url",
+          "mindbody_id"
+         ],
+         "classes": [
+          "padding-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Foot",
+         "children": [
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-primary",
+            "btn-lg"
+           ],
+           "label": "Button",
+           "icon": "arrow-right",
+           "if": "cta"
+          },
+          {
+           "el": "button",
+           "link": {
+            "label": "{_book_online}",
+            "url": "{booking_url}"
+           },
+           "classes": [
+            "btn-primary",
+            "btn-lg"
+           ],
+           "label": "Button",
+           "icon": "arrow-right",
+           "if": "booking_url",
+           "unless": "cta"
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{note}",
+           "classes": [
+            "type-small"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           },
+           "if": "note"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "flex-wrap": "wrap",
+           "align-items": "center",
+           "justify-content": "flex-start"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ],
+         "if": [
+          "cta",
+          "booking_url",
+          "note"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(surface)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "bloom": {
+   "label": "Bloom: the calendar on a soft rounded card",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Booking",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-flexbox",
+             "label": "Eyebrow",
+             "children": [
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Dot",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "10px",
+                 "width": "10px",
+                 "background": "var(accent)"
+                }
+               },
+               "classes": [
+                "border-radius-pill"
+               ]
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{eyebrow}",
+               "classes": [
+                "type-label"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px"
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "align-items": "center",
+               "width": "auto",
+               "align-self": "flex-start"
+              }
+             },
+             "if": "eyebrow",
+             "classes": [
+              "gap-xs"
+             ]
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "booking",
+         "url": "{booking_url}",
+         "mindbody_id": "{mindbody_id}",
+         "mindbody_type": "{mindbody_type}",
+         "cta": "{cta}",
+         "label": "Booking calendar",
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "align-items": "stretch",
+           "background": "var(surface)"
+          },
+          "mobile": {
+           "padding": "6px",
+           "border-radius": "24px"
+          }
+         },
+         "classes": [
+          "card-border-radius",
+          "padding-xs"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Calendar placeholder",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "Your booking calendar shows here: a Google Calendar appointment page, a Calendly page or a Mindbody widget.",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px",
+             "text-align": "center"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "background": "var(surface)",
+           "min-height": "420px",
+           "align-items": "center",
+           "justify-content": "center"
+          },
+          "mobile": {
+           "padding": "6px",
+           "border-radius": "24px"
+          }
+         },
+         "if": "_samples",
+         "unless": [
+          "booking_url",
+          "mindbody_id"
+         ],
+         "classes": [
+          "card-border-radius",
+          "padding-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Foot",
+         "children": [
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-primary",
+            "btn-lg",
+            "btn-pill"
+           ],
+           "label": "Button",
+           "icon": "arrow-right",
+           "if": "cta"
+          },
+          {
+           "el": "button",
+           "link": {
+            "label": "{_book_online}",
+            "url": "{booking_url}"
+           },
+           "classes": [
+            "btn-primary",
+            "btn-lg",
+            "btn-pill"
+           ],
+           "label": "Button",
+           "icon": "arrow-right",
+           "if": "booking_url",
+           "unless": "cta"
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{note}",
+           "classes": [
+            "type-small"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           },
+           "if": "note"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "flex-wrap": "wrap",
+           "align-items": "center",
+           "justify-content": "flex-start"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ],
+         "if": [
+          "cta",
+          "booking_url",
+          "note"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "ledger": {
+   "label": "Ledger: the calendar in an outlined frame",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Booking",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-flexbox",
+             "label": "Eyebrow",
+             "children": [
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Mark",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "11px",
+                 "width": "11px",
+                 "background": "var(accent)"
+                }
+               }
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{eyebrow}",
+               "classes": [
+                "type-label"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px"
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "align-items": "center",
+               "width": "auto"
+              }
+             },
+             "if": "eyebrow",
+             "classes": [
+              "gap-xs"
+             ]
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "booking",
+         "url": "{booking_url}",
+         "mindbody_id": "{mindbody_id}",
+         "mindbody_type": "{mindbody_type}",
+         "cta": "{cta}",
+         "label": "Booking calendar",
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "align-items": "stretch",
+           "overflow": "hidden",
+           "background": "var(background)",
+           "border-width": "2px",
+           "border-style": "solid",
+           "border-color": "var(primary)"
+          },
+          "mobile": {
+           "padding": "6px"
+          }
+         },
+         "classes": [
+          "padding-xs"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Calendar placeholder",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "Your booking calendar shows here: a Google Calendar appointment page, a Calendly page or a Mindbody widget.",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px",
+             "text-align": "center"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "background": "var(background)",
+           "border-width": "2px",
+           "border-style": "solid",
+           "border-color": "var(primary)",
+           "min-height": "420px",
+           "align-items": "center",
+           "justify-content": "center"
+          },
+          "mobile": {
+           "padding": "6px"
+          }
+         },
+         "if": "_samples",
+         "unless": [
+          "booking_url",
+          "mindbody_id"
+         ],
+         "classes": [
+          "padding-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Foot",
+         "children": [
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-primary",
+            "btn-lg",
+            "btn-sharp"
+           ],
+           "label": "Button",
+           "icon": "arrow-right",
+           "if": "cta"
+          },
+          {
+           "el": "button",
+           "link": {
+            "label": "{_book_online}",
+            "url": "{booking_url}"
+           },
+           "classes": [
+            "btn-primary",
+            "btn-lg",
+            "btn-sharp"
+           ],
+           "label": "Button",
+           "icon": "arrow-right",
+           "if": "booking_url",
+           "unless": "cta"
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{note}",
+           "classes": [
+            "type-small"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           },
+           "if": "note"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "flex-wrap": "wrap",
+           "align-items": "center",
+           "justify-content": "flex-start"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ],
+         "if": [
+          "cta",
+          "booking_url",
+          "note"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": {
+          "block-start": "0px",
+          "block-end": "72px",
+          "inline-start": "0px",
+          "inline-end": "0px"
+         },
+         "flex-direction": "column",
+         "align-items": "stretch",
+         "border-width": {
+          "block-start": "0px",
+          "inline-end": "0px",
+          "block-end": "2px",
+          "inline-start": "0px"
+         },
+         "border-style": "solid",
+         "border-color": "var(primary)"
+        },
+        "mobile": {
+         "padding": {
+          "block-start": "0px",
+          "block-end": "48px",
+          "inline-start": "0px",
+          "inline-end": "0px"
+         }
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      },
+      "mobile": {
+       "padding": {
+        "block-start": "48px",
+        "block-end": "0px",
+        "inline-start": "18px",
+        "inline-end": "18px"
+       }
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "field": {
+   "label": "Field: the calendar on a ruled card",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Booking",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-flexbox",
+             "label": "Eyebrow",
+             "children": [
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Mark",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "11px",
+                 "width": "11px",
+                 "background": "var(accent)",
+                 "border-width": "2px",
+                 "border-style": "solid",
+                 "border-color": "var(primary)",
+                 "transform": {
+                  "transform-functions": [
+                   {
+                    "$$type": "transform-rotate",
+                    "x": "0deg",
+                    "y": "0deg",
+                    "z": "45deg"
+                   }
+                  ]
+                 }
+                }
+               }
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{eyebrow}",
+               "classes": [
+                "type-label"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px"
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "align-items": "center",
+               "width": "auto"
+              }
+             },
+             "if": "eyebrow",
+             "classes": [
+              "gap-s"
+             ]
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "booking",
+         "url": "{booking_url}",
+         "mindbody_id": "{mindbody_id}",
+         "mindbody_type": "{mindbody_type}",
+         "cta": "{cta}",
+         "label": "Booking calendar",
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "align-items": "stretch",
+           "overflow": "hidden",
+           "background": "var(background)",
+           "border-width": {
+            "block-start": "2px",
+            "inline-end": "1px",
+            "block-end": "1px",
+            "inline-start": "1px"
+           },
+           "border-style": "solid",
+           "border-color": "var(primary)",
+           "border-radius": "var(border-radius-xs)"
+          },
+          "mobile": {
+           "padding": "6px"
+          }
+         },
+         "classes": [
+          "padding-xs"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Calendar placeholder",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "Your booking calendar shows here: a Google Calendar appointment page, a Calendly page or a Mindbody widget.",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px",
+             "text-align": "center"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "background": "var(background)",
+           "border-width": {
+            "block-start": "2px",
+            "inline-end": "1px",
+            "block-end": "1px",
+            "inline-start": "1px"
+           },
+           "border-style": "solid",
+           "border-color": "var(primary)",
+           "min-height": "420px",
+           "align-items": "center",
+           "justify-content": "center",
+           "border-radius": "var(border-radius-xs)"
+          },
+          "mobile": {
+           "padding": "6px"
+          }
+         },
+         "if": "_samples",
+         "unless": [
+          "booking_url",
+          "mindbody_id"
+         ],
+         "classes": [
+          "padding-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Foot",
+         "children": [
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-primary",
+            "btn-lg"
+           ],
+           "label": "Button",
+           "icon": "arrow-right",
+           "if": "cta"
+          },
+          {
+           "el": "button",
+           "link": {
+            "label": "{_book_online}",
+            "url": "{booking_url}"
+           },
+           "classes": [
+            "btn-primary",
+            "btn-lg"
+           ],
+           "label": "Button",
+           "icon": "arrow-right",
+           "if": "booking_url",
+           "unless": "cta"
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{note}",
+           "classes": [
+            "type-small"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           },
+           "if": "note"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "flex-wrap": "wrap",
+           "align-items": "center",
+           "justify-content": "flex-start"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ],
+         "if": [
+          "cta",
+          "booking_url",
+          "note"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "pinboard": {
+   "label": "Pinboard: the calendar on a paper card",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Booking",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{eyebrow}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "font-family": "Caveat",
+               "font-weight": "700",
+               "font-size": "28px",
+               "line-height": "1.1em",
+               "transform": {
+                "transform-functions": [
+                 {
+                  "$$type": "transform-rotate",
+                  "x": "0deg",
+                  "y": "0deg",
+                  "z": "-2deg"
+                 }
+                ]
+               }
+              }
+             },
+             "if": "eyebrow"
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "booking",
+         "url": "{booking_url}",
+         "mindbody_id": "{mindbody_id}",
+         "mindbody_type": "{mindbody_type}",
+         "cta": "{cta}",
+         "label": "Booking calendar",
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "align-items": "stretch",
+           "overflow": "hidden",
+           "background": "var(background)",
+           "box-shadow": [
+            {
+             "hOffset": "0px",
+             "vOffset": "16px",
+             "blur": "28px",
+             "spread": "-16px",
+             "color": "rgba(0, 0, 0, 0.45)"
+            }
+           ]
+          },
+          "mobile": {
+           "padding": "6px"
+          }
+         },
+         "classes": [
+          "padding-xs"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Calendar placeholder",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "Your booking calendar shows here: a Google Calendar appointment page, a Calendly page or a Mindbody widget.",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px",
+             "text-align": "center"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "background": "var(background)",
+           "box-shadow": [
+            {
+             "hOffset": "0px",
+             "vOffset": "16px",
+             "blur": "28px",
+             "spread": "-16px",
+             "color": "rgba(0, 0, 0, 0.45)"
+            }
+           ],
+           "min-height": "420px",
+           "align-items": "center",
+           "justify-content": "center"
+          },
+          "mobile": {
+           "padding": "6px"
+          }
+         },
+         "if": "_samples",
+         "unless": [
+          "booking_url",
+          "mindbody_id"
+         ],
+         "classes": [
+          "padding-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Foot",
+         "children": [
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-primary",
+            "btn-lg"
+           ],
+           "label": "Button",
+           "icon": "arrow-right",
+           "if": "cta"
+          },
+          {
+           "el": "button",
+           "link": {
+            "label": "{_book_online}",
+            "url": "{booking_url}"
+           },
+           "classes": [
+            "btn-primary",
+            "btn-lg"
+           ],
+           "label": "Button",
+           "icon": "arrow-right",
+           "if": "booking_url",
+           "unless": "cta"
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{note}",
+           "classes": [
+            "type-small"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           },
+           "if": "note"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "flex-wrap": "wrap",
+           "align-items": "center",
+           "justify-content": "flex-start"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ],
+         "if": [
+          "cta",
+          "booking_url",
+          "note"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(surface)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "window": {
+   "label": "Window: the calendar in an app window",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Booking",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{eyebrow}",
+             "classes": [
+              "type-label",
+              "border-radius-pill"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px",
+               "background": "var(surface)",
+               "padding": {
+                "block-start": "4px",
+                "block-end": "4px",
+                "inline-start": "12px",
+                "inline-end": "12px"
+               },
+               "align-self": "flex-start"
+              }
+             },
+             "if": "eyebrow"
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "booking",
+         "url": "{booking_url}",
+         "mindbody_id": "{mindbody_id}",
+         "mindbody_type": "{mindbody_type}",
+         "cta": "{cta}",
+         "label": "Booking calendar",
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "align-items": "stretch",
+           "overflow": "hidden",
+           "background": "var(background)",
+           "border-width": "1px",
+           "border-style": "solid",
+           "border-color": "var(line)",
+           "border-radius": "var(border-radius-s)"
+          },
+          "mobile": {
+           "padding": "6px"
+          }
+         },
+         "classes": [
+          "padding-xs"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Calendar placeholder",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "Your booking calendar shows here: a Google Calendar appointment page, a Calendly page or a Mindbody widget.",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px",
+             "text-align": "center"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "background": "var(background)",
+           "border-width": "1px",
+           "border-style": "solid",
+           "border-color": "var(line)",
+           "min-height": "420px",
+           "align-items": "center",
+           "justify-content": "center",
+           "border-radius": "var(border-radius-s)"
+          },
+          "mobile": {
+           "padding": "6px"
+          }
+         },
+         "if": "_samples",
+         "unless": [
+          "booking_url",
+          "mindbody_id"
+         ],
+         "classes": [
+          "padding-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Foot",
+         "children": [
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-primary",
+            "btn-lg"
+           ],
+           "label": "Button",
+           "icon": "arrow-right",
+           "if": "cta"
+          },
+          {
+           "el": "button",
+           "link": {
+            "label": "{_book_online}",
+            "url": "{booking_url}"
+           },
+           "classes": [
+            "btn-primary",
+            "btn-lg"
+           ],
+           "label": "Button",
+           "icon": "arrow-right",
+           "if": "booking_url",
+           "unless": "cta"
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{note}",
+           "classes": [
+            "type-small"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           },
+           "if": "note"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "flex-wrap": "wrap",
+           "align-items": "center",
+           "justify-content": "flex-start"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ],
+         "if": [
+          "cta",
+          "booking_url",
+          "note"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
   }
  }
 }

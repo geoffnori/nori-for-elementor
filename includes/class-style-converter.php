@@ -133,6 +133,13 @@ class Style_Converter {
 		}
 
 		if ( $type instanceof Union_Prop_Type ) {
+			// A value can name its type where two share a shape: a rotation and a move both take
+			// x, y and z, and the first that fits would win ({"$$type": "transform-rotate", ...}).
+			if ( is_array( $value ) && isset( $value['$$type'] ) && is_string( $value['$$type'] ) ) {
+				$named = $type->get_prop_type( $value['$$type'] );
+				unset( $value['$$type'] );
+				return $named ? $this->convert( $named, $value ) : null;
+			}
 			foreach ( $type->get_prop_types() as $sub_type ) {
 				$converted = $this->convert( $sub_type, $value );
 				if ( null !== $converted ) {

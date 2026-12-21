@@ -1,0 +1,41 @@
+{
+ "key": "punch-home",
+ "style": "punch",
+ "label": "Home",
+ "order": 10,
+ "description": "A full home page: hero, services, about, how it works, a review, questions and a call to action.",
+ "title": "Home",
+ "sections": [
+  {
+   "key": "hero",
+   "variant": "punch"
+  },
+  {
+   "key": "services",
+   "variant": "punch"
+  },
+  {
+   "key": "about",
+   "variant": "punch"
+  },
+  {
+   "key": "steps",
+   "variant": "punch"
+  },
+  {
+   "key": "testimonials",
+   "variant": "punch"
+  },
+  {
+   "key": "faq",
+   "variant": "punch"
+  },
+  {
+   "key": "cta-band",
+   "variant": "punch",
+   "content": {
+    "heading": "Need a plumber today?"
+   }
+  }
+ ]
+}

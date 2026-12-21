@@ -1,0 +1,41 @@
+{
+ "key": "pinboard-home",
+ "style": "pinboard",
+ "label": "Home",
+ "order": 10,
+ "description": "A full home page: hero, services, about, how it works, a review, questions and a call to action.",
+ "title": "Home",
+ "sections": [
+  {
+   "key": "hero",
+   "variant": "pinboard"
+  },
+  {
+   "key": "services",
+   "variant": "pinboard"
+  },
+  {
+   "key": "about",
+   "variant": "pinboard"
+  },
+  {
+   "key": "steps",
+   "variant": "pinboard"
+  },
+  {
+   "key": "testimonials",
+   "variant": "pinboard"
+  },
+  {
+   "key": "faq",
+   "variant": "pinboard"
+  },
+  {
+   "key": "cta-band",
+   "variant": "pinboard",
+   "content": {
+    "heading": "Need a plumber today?"
+   }
+  }
+ ]
+}

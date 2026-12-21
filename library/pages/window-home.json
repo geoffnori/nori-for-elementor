@@ -1,0 +1,41 @@
+{
+ "key": "window-home",
+ "style": "window",
+ "label": "Home",
+ "order": 10,
+ "description": "A full home page: hero, services, about, how it works, a review, questions and a call to action.",
+ "title": "Home",
+ "sections": [
+  {
+   "key": "hero",
+   "variant": "window"
+  },
+  {
+   "key": "services",
+   "variant": "window"
+  },
+  {
+   "key": "about",
+   "variant": "window"
+  },
+  {
+   "key": "steps",
+   "variant": "window"
+  },
+  {
+   "key": "testimonials",
+   "variant": "window"
+  },
+  {
+   "key": "faq",
+   "variant": "window"
+  },
+  {
+   "key": "cta-band",
+   "variant": "window",
+   "content": {
+    "heading": "Need a plumber today?"
+   }
+  }
+ ]
+}

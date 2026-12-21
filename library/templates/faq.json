@@ -571,6 +571,23 @@
              "label": "Button",
              "icon": "arrow-right",
              "if": "cta"
+            },
+            {
+             "el": "e-svg",
+             "shape": true,
+             "label": "Hold",
+             "css": {
+              "desktop": {
+               "display": "block",
+               "height": "0px",
+               "width": "0px"
+              }
+             },
+             "unless": [
+              "eyebrow",
+              "intro",
+              "cta"
+             ]
             }
            ],
            "css": {
@@ -1199,6 +1216,10 @@
          },
          "classes": [
           "gap-s"
+         ],
+         "if": [
+          "intro",
+          "cta"
          ]
         }
        ],
@@ -1225,6 +1246,2352 @@
      "classes": [
       "section-gutter",
       "section-tb-padding-xl"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "punch": {
+   "label": "Punch: outlined question cards beside a dark help card",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "FAQ",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-grid",
+         "label": "Columns",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Questions",
+           "children": [
+            {
+             "el": "e-flexbox",
+             "label": "Eyebrow",
+             "children": [
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Mark",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "14px",
+                 "width": "14px",
+                 "background": "var(accent)",
+                 "border-width": "2px",
+                 "border-style": "solid",
+                 "border-color": "var(primary)"
+                }
+               }
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{eyebrow}",
+               "classes": [
+                "type-label"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px"
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "align-items": "center",
+               "width": "auto"
+              }
+             },
+             "if": "eyebrow",
+             "classes": [
+              "gap-xs"
+             ]
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)"
+              }
+             },
+             "tag": "h2"
+            },
+            {
+             "el": "e-accordion",
+             "label": "Questions",
+             "settings": {
+              "faq_schema": true
+             },
+             "css": {
+              "desktop": {
+               "width": "100%",
+               "padding": "0px",
+               "display": "flex",
+               "flex-direction": "column"
+              }
+             },
+             "children": [
+              {
+               "each": "items",
+               "as": "item",
+               "node": {
+                "el": "e-accordion-item",
+                "label": "{item.question}",
+                "css": {
+                 "desktop": {
+                  "padding": "0px",
+                  "background": "var(background)",
+                  "border-width": {
+                   "block-start": "2px",
+                   "inline-end": "6px",
+                   "block-end": "6px",
+                   "inline-start": "2px"
+                  },
+                  "border-style": "solid",
+                  "border-color": "var(primary)",
+                  "border-radius": "var(border-radius-s)"
+                 }
+                },
+                "children": [
+                 {
+                  "el": "e-accordion-item-header",
+                  "settings": {
+                   "show_icon": true
+                  },
+                  "label": "Header",
+                  "css": {
+                   "desktop": {
+                    "padding": {
+                     "block-start": "18px",
+                     "block-end": "18px",
+                     "inline-start": "22px",
+                     "inline-end": "22px"
+                    },
+                    "cursor": "pointer"
+                   }
+                  },
+                  "children": [
+                   {
+                    "el": "e-accordion-item-title",
+                    "label": "Title",
+                    "css": {
+                     "desktop": {
+                      "width": "100%",
+                      "padding": "0px"
+                     }
+                    },
+                    "children": [
+                     {
+                      "el": "e-paragraph",
+                      "text": "{item.question}",
+                      "classes": [
+                       "type-h6"
+                      ],
+                      "css": {
+                       "desktop": {
+                        "color": "var(primary)",
+                        "margin": "0px"
+                       }
+                      },
+                      "tag": "span"
+                     }
+                    ]
+                   },
+                   {
+                    "el": "e-accordion-item-icon",
+                    "label": "Icon",
+                    "css": {
+                     "desktop": {
+                      "width": "auto"
+                     }
+                    },
+                    "children": [
+                     {
+                      "el": "e-svg",
+                      "icon": "plus",
+                      "css": {
+                       "desktop": {
+                        "width": "22px",
+                        "height": "22px",
+                        "color": "var(primary)"
+                       }
+                      }
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "el": "e-accordion-item-content",
+                  "label": "Content",
+                  "css": {
+                   "desktop": {
+                    "padding": {
+                     "block-start": "0px",
+                     "block-end": "20px",
+                     "inline-start": "22px",
+                     "inline-end": "22px"
+                    }
+                   }
+                  },
+                  "children": [
+                   {
+                    "el": "e-paragraph",
+                    "text": "{item.answer}",
+                    "classes": [
+                     "type-body"
+                    ],
+                    "css": {
+                     "desktop": {
+                      "color": "var(muted)",
+                      "margin": "0px",
+                      "max-width": "640px"
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             ],
+             "classes": [
+              "gap-s"
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "stretch"
+            }
+           },
+           "classes": [
+            "gap-m"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Help",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{intro}",
+             "classes": [
+              "type-h5"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px"
+              }
+             },
+             "if": "intro"
+            },
+            {
+             "el": "button",
+             "link": "{cta}",
+             "classes": [
+              "btn-primary",
+              "btn-lg"
+             ],
+             "label": "Button",
+             "icon": "arrow-right",
+             "css": {
+              "desktop": {
+               "border-width": {
+                "block-start": "2px",
+                "inline-end": "4px",
+                "block-end": "4px",
+                "inline-start": "2px"
+               },
+               "border-style": "solid",
+               "border-color": "var(primary)"
+              }
+             },
+             "if": "cta"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "flex-direction": "column",
+             "background": "var(band)",
+             "align-items": "flex-start",
+             "position": "sticky",
+             "inset-block-start": "32px",
+             "align-self": "start",
+             "border-width": {
+              "block-start": "2px",
+              "inline-end": "7px",
+              "block-end": "7px",
+              "inline-start": "2px"
+             },
+             "border-style": "solid",
+             "border-color": "var(accent)",
+             "border-radius": "var(border-radius-s)"
+            },
+            "mobile": {
+             "position": "relative",
+             "inset-block-start": "0px",
+             "padding": "24px"
+            }
+           },
+           "if": [
+            "intro",
+            "cta"
+           ],
+           "classes": [
+            "gap-m",
+            "padding-m"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "grid-template-rows": "auto",
+           "grid-template-columns": "minmax(0, 1.6fr) minmax(0, 1fr)",
+           "align-items": "start"
+          },
+          "mobile": {
+           "grid-template-columns": "minmax(0, 1fr)"
+          }
+         },
+         "classes": [
+          "gap-l"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(surface)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "bloom": {
+   "label": "Bloom: centered questions on soft rounded cards",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "FAQ",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Column",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-flexbox",
+             "label": "Eyebrow",
+             "children": [
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Dot",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "10px",
+                 "width": "10px",
+                 "background": "var(accent)"
+                }
+               },
+               "classes": [
+                "border-radius-pill"
+               ]
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{eyebrow}",
+               "classes": [
+                "type-label"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px"
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "align-items": "center",
+               "width": "auto",
+               "align-self": "center"
+              }
+             },
+             "if": "eyebrow",
+             "classes": [
+              "gap-xs"
+             ]
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px",
+               "align-items": "center",
+               "text-align": "center"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "center"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-accordion",
+           "label": "Questions",
+           "settings": {
+            "faq_schema": true
+           },
+           "css": {
+            "desktop": {
+             "width": "100%",
+             "padding": "0px",
+             "display": "flex",
+             "flex-direction": "column"
+            }
+           },
+           "children": [
+            {
+             "each": "items",
+             "as": "item",
+             "node": {
+              "el": "e-accordion-item",
+              "label": "{item.question}",
+              "css": {
+               "desktop": {
+                "padding": "0px",
+                "background": "var(surface)"
+               }
+              },
+              "children": [
+               {
+                "el": "e-accordion-item-header",
+                "settings": {
+                 "show_icon": true
+                },
+                "label": "Header",
+                "css": {
+                 "desktop": {
+                  "padding": {
+                   "block-start": "14px",
+                   "block-end": "14px",
+                   "inline-start": "26px",
+                   "inline-end": "26px"
+                  },
+                  "cursor": "pointer"
+                 }
+                },
+                "children": [
+                 {
+                  "el": "e-accordion-item-title",
+                  "label": "Title",
+                  "css": {
+                   "desktop": {
+                    "width": "100%",
+                    "padding": "0px"
+                   }
+                  },
+                  "children": [
+                   {
+                    "el": "e-paragraph",
+                    "text": "{item.question}",
+                    "classes": [
+                     "type-h6"
+                    ],
+                    "css": {
+                     "desktop": {
+                      "color": "var(primary)",
+                      "margin": "0px"
+                     }
+                    },
+                    "tag": "span"
+                   }
+                  ]
+                 },
+                 {
+                  "el": "e-accordion-item-icon",
+                  "label": "Icon",
+                  "css": {
+                   "desktop": {
+                    "width": "auto"
+                   }
+                  },
+                  "children": [
+                   {
+                    "el": "e-svg",
+                    "icon": "plus",
+                    "css": {
+                     "desktop": {
+                      "width": "22px",
+                      "height": "22px",
+                      "color": "var(primary)"
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "el": "e-accordion-item-content",
+                "label": "Content",
+                "css": {
+                 "desktop": {
+                  "padding": {
+                   "block-start": "0px",
+                   "block-end": "22px",
+                   "inline-start": "26px",
+                   "inline-end": "26px"
+                  }
+                 }
+                },
+                "children": [
+                 {
+                  "el": "e-paragraph",
+                  "text": "{item.answer}",
+                  "classes": [
+                   "type-body"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "color": "var(muted)",
+                    "margin": "0px",
+                    "max-width": "640px"
+                   }
+                  }
+                 }
+                ]
+               }
+              ],
+              "classes": [
+               "card-border-radius"
+              ]
+             }
+            }
+           ],
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Help",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{intro}",
+             "classes": [
+              "type-body"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "text-align": "center"
+              }
+             },
+             "if": "intro"
+            },
+            {
+             "el": "button",
+             "link": "{cta}",
+             "classes": [
+              "btn-primary",
+              "btn-lg",
+              "btn-pill"
+             ],
+             "label": "Button",
+             "icon": "arrow-right",
+             "if": "cta"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "flex-wrap": "wrap",
+             "justify-content": "center",
+             "align-items": "center"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ],
+           "if": [
+            "intro",
+            "cta"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "column",
+           "align-items": "stretch",
+           "max-width": "860px",
+           "width": "100%",
+           "margin": {
+            "block-start": "0px",
+            "block-end": "0px",
+            "inline-start": "auto",
+            "inline-end": "auto"
+           }
+          }
+         },
+         "classes": [
+          "gap-l"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "ledger": {
+   "label": "Ledger: ruled questions beside the rail",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "FAQ",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-grid",
+         "label": "Rail and content",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Rail",
+           "children": [
+            {
+             "el": "e-flexbox",
+             "label": "Eyebrow",
+             "children": [
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Mark",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "11px",
+                 "width": "11px",
+                 "background": "var(accent)"
+                }
+               }
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{eyebrow}",
+               "classes": [
+                "type-label"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px"
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "align-items": "center",
+               "width": "auto"
+              }
+             },
+             "if": "eyebrow",
+             "classes": [
+              "gap-xs"
+             ]
+            },
+            {
+             "el": "e-svg",
+             "shape": true,
+             "label": "Hold",
+             "css": {
+              "desktop": {
+               "display": "block",
+               "height": "0px",
+               "width": "0px"
+              }
+             },
+             "unless": "eyebrow"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "position": "sticky",
+             "inset-block-start": "32px",
+             "align-self": "start"
+            },
+            "mobile": {
+             "position": "relative",
+             "inset-block-start": "0px"
+            }
+           },
+           "classes": [
+            "gap-xs"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Content",
+           "children": [
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Questions",
+             "children": [
+              {
+               "el": "e-accordion",
+               "label": "Questions",
+               "settings": {
+                "faq_schema": true
+               },
+               "css": {
+                "desktop": {
+                 "width": "100%",
+                 "padding": "0px"
+                }
+               },
+               "children": [
+                {
+                 "each": "items",
+                 "as": "item",
+                 "node": {
+                  "el": "e-accordion-item",
+                  "label": "{item.question}",
+                  "classes": [
+                   "border-bottom"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "padding": "0px"
+                   }
+                  },
+                  "children": [
+                   {
+                    "el": "e-accordion-item-header",
+                    "settings": {
+                     "show_icon": true
+                    },
+                    "label": "Header",
+                    "css": {
+                     "desktop": {
+                      "padding": {
+                       "block-start": "22px",
+                       "block-end": "22px",
+                       "inline-start": "0px",
+                       "inline-end": "0px"
+                      },
+                      "cursor": "pointer"
+                     }
+                    },
+                    "children": [
+                     {
+                      "el": "e-accordion-item-title",
+                      "label": "Title",
+                      "css": {
+                       "desktop": {
+                        "width": "100%",
+                        "padding": "0px"
+                       }
+                      },
+                      "children": [
+                       {
+                        "el": "e-paragraph",
+                        "text": "{item.question}",
+                        "classes": [
+                         "type-h6"
+                        ],
+                        "css": {
+                         "desktop": {
+                          "color": "var(primary)",
+                          "margin": "0px"
+                         }
+                        },
+                        "tag": "span"
+                       }
+                      ]
+                     },
+                     {
+                      "el": "e-accordion-item-icon",
+                      "label": "Icon",
+                      "css": {
+                       "desktop": {
+                        "width": "auto"
+                       }
+                      },
+                      "children": [
+                       {
+                        "el": "e-svg",
+                        "icon": "plus",
+                        "css": {
+                         "desktop": {
+                          "width": "22px",
+                          "height": "22px",
+                          "color": "var(primary)"
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    ]
+                   },
+                   {
+                    "el": "e-accordion-item-content",
+                    "label": "Content",
+                    "css": {
+                     "desktop": {
+                      "padding": {
+                       "block-start": "0px",
+                       "block-end": "22px",
+                       "inline-start": "0px",
+                       "inline-end": "0px"
+                      }
+                     }
+                    },
+                    "children": [
+                     {
+                      "el": "e-paragraph",
+                      "text": "{item.answer}",
+                      "classes": [
+                       "type-body"
+                      ],
+                      "css": {
+                       "desktop": {
+                        "color": "var(muted)",
+                        "margin": "0px",
+                        "max-width": "640px"
+                       }
+                      }
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "column",
+               "align-items": "stretch",
+               "border-width": {
+                "block-start": "2px",
+                "inline-end": "0px",
+                "block-end": "0px",
+                "inline-start": "0px"
+               },
+               "border-style": "solid",
+               "border-color": "var(primary)"
+              }
+             }
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Help",
+             "children": [
+              {
+               "el": "e-paragraph",
+               "text": "{intro}",
+               "classes": [
+                "type-body"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(muted)",
+                 "margin": "0px"
+                }
+               },
+               "if": "intro"
+              },
+              {
+               "el": "button",
+               "link": "{cta}",
+               "classes": [
+                "btn-primary",
+                "btn-lg",
+                "btn-sharp"
+               ],
+               "label": "Button",
+               "icon": "arrow-right",
+               "if": "cta"
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap",
+               "align-items": "center"
+              }
+             },
+             "classes": [
+              "gap-m"
+             ],
+             "if": [
+              "intro",
+              "cta"
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "stretch"
+            }
+           },
+           "classes": [
+            "gap-m"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "grid-template-rows": "auto",
+           "grid-template-columns": "minmax(0, 1fr) minmax(0, 3fr)",
+           "align-items": "start"
+          },
+          "mobile": {
+           "grid-template-columns": "minmax(0, 1fr)",
+           "gap": "16px"
+          }
+         },
+         "classes": [
+          "gap-l"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "field": {
+   "label": "Field: ruled questions beside a dark help card",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "FAQ",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-grid",
+         "label": "Columns",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Questions",
+           "children": [
+            {
+             "el": "e-flexbox",
+             "label": "Eyebrow",
+             "children": [
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Mark",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "11px",
+                 "width": "11px",
+                 "background": "var(accent)",
+                 "border-width": "2px",
+                 "border-style": "solid",
+                 "border-color": "var(primary)",
+                 "transform": {
+                  "transform-functions": [
+                   {
+                    "$$type": "transform-rotate",
+                    "x": "0deg",
+                    "y": "0deg",
+                    "z": "45deg"
+                   }
+                  ]
+                 }
+                }
+               }
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{eyebrow}",
+               "classes": [
+                "type-label"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px"
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "align-items": "center",
+               "width": "auto"
+              }
+             },
+             "if": "eyebrow",
+             "classes": [
+              "gap-s"
+             ]
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)"
+              }
+             },
+             "tag": "h2"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "List",
+             "children": [
+              {
+               "el": "e-accordion",
+               "label": "Questions",
+               "settings": {
+                "faq_schema": true
+               },
+               "css": {
+                "desktop": {
+                 "width": "100%",
+                 "padding": "0px"
+                }
+               },
+               "children": [
+                {
+                 "each": "items",
+                 "as": "item",
+                 "node": {
+                  "el": "e-accordion-item",
+                  "label": "{item.question}",
+                  "classes": [
+                   "border-bottom"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "padding": "0px"
+                   }
+                  },
+                  "children": [
+                   {
+                    "el": "e-accordion-item-header",
+                    "settings": {
+                     "show_icon": true
+                    },
+                    "label": "Header",
+                    "css": {
+                     "desktop": {
+                      "padding": {
+                       "block-start": "22px",
+                       "block-end": "22px",
+                       "inline-start": "0px",
+                       "inline-end": "0px"
+                      },
+                      "cursor": "pointer"
+                     }
+                    },
+                    "children": [
+                     {
+                      "el": "e-accordion-item-title",
+                      "label": "Title",
+                      "css": {
+                       "desktop": {
+                        "width": "100%",
+                        "padding": "0px"
+                       }
+                      },
+                      "children": [
+                       {
+                        "el": "e-paragraph",
+                        "text": "{item.question}",
+                        "classes": [
+                         "type-h6"
+                        ],
+                        "css": {
+                         "desktop": {
+                          "color": "var(primary)",
+                          "margin": "0px"
+                         }
+                        },
+                        "tag": "span"
+                       }
+                      ]
+                     },
+                     {
+                      "el": "e-accordion-item-icon",
+                      "label": "Icon",
+                      "css": {
+                       "desktop": {
+                        "width": "auto"
+                       }
+                      },
+                      "children": [
+                       {
+                        "el": "e-svg",
+                        "icon": "plus",
+                        "css": {
+                         "desktop": {
+                          "width": "22px",
+                          "height": "22px",
+                          "color": "var(primary)"
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    ]
+                   },
+                   {
+                    "el": "e-accordion-item-content",
+                    "label": "Content",
+                    "css": {
+                     "desktop": {
+                      "padding": {
+                       "block-start": "0px",
+                       "block-end": "22px",
+                       "inline-start": "0px",
+                       "inline-end": "0px"
+                      }
+                     }
+                    },
+                    "children": [
+                     {
+                      "el": "e-paragraph",
+                      "text": "{item.answer}",
+                      "classes": [
+                       "type-body"
+                      ],
+                      "css": {
+                       "desktop": {
+                        "color": "var(muted)",
+                        "margin": "0px",
+                        "max-width": "640px"
+                       }
+                      }
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "column",
+               "align-items": "stretch",
+               "border-width": {
+                "block-start": "2px",
+                "inline-end": "0px",
+                "block-end": "0px",
+                "inline-start": "0px"
+               },
+               "border-style": "solid",
+               "border-color": "var(primary)"
+              }
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "stretch"
+            }
+           },
+           "classes": [
+            "gap-m"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Help",
+           "children": [
+            {
+             "el": "e-heading",
+             "text": "{intro}",
+             "classes": [
+              "type-h5"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)"
+              }
+             },
+             "if": "intro",
+             "tag": "h3"
+            },
+            {
+             "el": "button",
+             "link": "{cta}",
+             "classes": [
+              "btn-primary",
+              "btn-lg"
+             ],
+             "label": "Button",
+             "icon": "arrow-right",
+             "if": "cta"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "flex-direction": "column",
+             "background": "var(band)",
+             "align-items": "flex-start",
+             "position": "sticky",
+             "inset-block-start": "32px",
+             "align-self": "start",
+             "border-radius": "var(border-radius-xs)"
+            },
+            "mobile": {
+             "position": "relative",
+             "inset-block-start": "0px",
+             "padding": "24px"
+            }
+           },
+           "if": [
+            "intro",
+            "cta"
+           ],
+           "classes": [
+            "gap-m",
+            "padding-m"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "grid-template-rows": "auto",
+           "grid-template-columns": "minmax(0, 1.5fr) minmax(0, 1fr)",
+           "align-items": "start"
+          },
+          "mobile": {
+           "grid-template-columns": "minmax(0, 1fr)"
+          }
+         },
+         "classes": [
+          "gap-xl"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "pinboard": {
+   "label": "Pinboard: a notebook page and a sticky note",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "FAQ",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-paragraph",
+         "text": "{eyebrow}",
+         "classes": [
+          "type-lead"
+         ],
+         "css": {
+          "desktop": {
+           "color": "var(muted)",
+           "margin": "0px",
+           "font-family": "Caveat",
+           "font-weight": "700",
+           "font-size": "28px",
+           "line-height": "1.1em",
+           "transform": {
+            "transform-functions": [
+             {
+              "$$type": "transform-rotate",
+              "x": "0deg",
+              "y": "0deg",
+              "z": "-2deg"
+             }
+            ]
+           }
+          }
+         },
+         "if": "eyebrow"
+        },
+        {
+         "el": "e-grid",
+         "label": "Columns",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Notebook",
+           "children": [
+            {
+             "el": "e-svg",
+             "shape": true,
+             "label": "Margin line",
+             "css": {
+              "desktop": {
+               "display": "block",
+               "height": "100%",
+               "position": "absolute",
+               "inset-block-start": "0px",
+               "inset-inline-start": "44px",
+               "width": "2px",
+               "background": "#E5484D",
+               "opacity": "45%"
+              },
+              "mobile": {
+               "inset-inline-start": "30px"
+              }
+             }
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)"
+              }
+             },
+             "tag": "h2"
+            },
+            {
+             "el": "e-accordion",
+             "label": "Questions",
+             "settings": {
+              "faq_schema": true
+             },
+             "css": {
+              "desktop": {
+               "width": "100%",
+               "padding": "0px"
+              }
+             },
+             "children": [
+              {
+               "each": "items",
+               "as": "item",
+               "node": {
+                "el": "e-accordion-item",
+                "label": "{item.question}",
+                "classes": [
+                 "border-bottom"
+                ],
+                "css": {
+                 "desktop": {
+                  "padding": "0px"
+                 }
+                },
+                "children": [
+                 {
+                  "el": "e-accordion-item-header",
+                  "settings": {
+                   "show_icon": true
+                  },
+                  "label": "Header",
+                  "css": {
+                   "desktop": {
+                    "padding": {
+                     "block-start": "22px",
+                     "block-end": "22px",
+                     "inline-start": "0px",
+                     "inline-end": "0px"
+                    },
+                    "cursor": "pointer"
+                   }
+                  },
+                  "children": [
+                   {
+                    "el": "e-accordion-item-title",
+                    "label": "Title",
+                    "css": {
+                     "desktop": {
+                      "width": "100%",
+                      "padding": "0px"
+                     }
+                    },
+                    "children": [
+                     {
+                      "el": "e-paragraph",
+                      "text": "{item.question}",
+                      "classes": [
+                       "type-h6"
+                      ],
+                      "css": {
+                       "desktop": {
+                        "color": "var(primary)",
+                        "margin": "0px"
+                       }
+                      },
+                      "tag": "span"
+                     }
+                    ]
+                   },
+                   {
+                    "el": "e-accordion-item-icon",
+                    "label": "Icon",
+                    "css": {
+                     "desktop": {
+                      "width": "auto"
+                     }
+                    },
+                    "children": [
+                     {
+                      "el": "e-svg",
+                      "icon": "plus",
+                      "css": {
+                       "desktop": {
+                        "width": "22px",
+                        "height": "22px",
+                        "color": "var(primary)"
+                       }
+                      }
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "el": "e-accordion-item-content",
+                  "label": "Content",
+                  "css": {
+                   "desktop": {
+                    "padding": {
+                     "block-start": "0px",
+                     "block-end": "22px",
+                     "inline-start": "0px",
+                     "inline-end": "0px"
+                    }
+                   }
+                  },
+                  "children": [
+                   {
+                    "el": "e-paragraph",
+                    "text": "{item.answer}",
+                    "classes": [
+                     "type-body"
+                    ],
+                    "css": {
+                     "desktop": {
+                      "color": "var(muted)",
+                      "margin": "0px",
+                      "max-width": "640px"
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": {
+              "block-start": "30px",
+              "block-end": "20px",
+              "inline-start": "72px",
+              "inline-end": "30px"
+             },
+             "flex-direction": "column",
+             "background": "var(background)",
+             "position": "relative",
+             "align-items": "stretch",
+             "box-shadow": [
+              {
+               "hOffset": "0px",
+               "vOffset": "16px",
+               "blur": "28px",
+               "spread": "-16px",
+               "color": "rgba(0, 0, 0, 0.45)"
+              }
+             ]
+            },
+            "mobile": {
+             "padding": {
+              "block-start": "24px",
+              "block-end": "14px",
+              "inline-start": "48px",
+              "inline-end": "18px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Sticky note",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{intro}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-accent)",
+               "margin": "0px",
+               "font-family": "Caveat",
+               "font-weight": "700",
+               "font-size": "32px",
+               "line-height": "1.1em"
+              }
+             },
+             "if": "intro"
+            },
+            {
+             "el": "button",
+             "link": "{cta}",
+             "classes": [
+              "btn-secondary",
+              "btn-lg"
+             ],
+             "label": "Button",
+             "icon": "arrow-right",
+             "if": "cta"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "flex-direction": "column",
+             "background": "var(accent)",
+             "align-items": "flex-start",
+             "box-shadow": [
+              {
+               "hOffset": "0px",
+               "vOffset": "16px",
+               "blur": "28px",
+               "spread": "-16px",
+               "color": "rgba(0, 0, 0, 0.45)"
+              }
+             ],
+             "transform": {
+              "transform-functions": [
+               {
+                "$$type": "transform-rotate",
+                "x": "0deg",
+                "y": "0deg",
+                "z": "2.5deg"
+               }
+              ]
+             }
+            }
+           },
+           "if": [
+            "intro",
+            "cta"
+           ],
+           "classes": [
+            "gap-s",
+            "padding-m"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "grid-template-rows": "auto",
+           "grid-template-columns": "minmax(0, 1.5fr) minmax(0, 1fr)",
+           "align-items": "center"
+          },
+          "mobile": {
+           "grid-template-columns": "minmax(0, 1fr)"
+          }
+         },
+         "classes": [
+          "gap-xl"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-m",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(surface)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "window": {
+   "label": "Window: question cards beside a chat window",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "FAQ",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Heading",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{eyebrow}",
+           "classes": [
+            "type-label",
+            "border-radius-pill"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(primary)",
+             "margin": "0px",
+             "background": "var(surface)",
+             "padding": {
+              "block-start": "4px",
+              "block-end": "4px",
+              "inline-start": "12px",
+              "inline-end": "12px"
+             },
+             "align-self": "center"
+            }
+           },
+           "if": "eyebrow"
+          },
+          {
+           "el": "e-heading",
+           "text": "{heading}",
+           "classes": [
+            "type-h2"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(primary)",
+             "max-width": "760px",
+             "align-items": "center",
+             "text-align": "center"
+            }
+           },
+           "tag": "h2"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "column",
+           "align-items": "center"
+          }
+         },
+         "classes": [
+          "gap-s"
+         ]
+        },
+        {
+         "el": "e-grid",
+         "label": "Columns",
+         "children": [
+          {
+           "el": "e-accordion",
+           "label": "Questions",
+           "settings": {
+            "faq_schema": true
+           },
+           "css": {
+            "desktop": {
+             "width": "100%",
+             "padding": "0px",
+             "display": "flex",
+             "flex-direction": "column"
+            }
+           },
+           "children": [
+            {
+             "each": "items",
+             "as": "item",
+             "node": {
+              "el": "e-accordion-item",
+              "label": "{item.question}",
+              "css": {
+               "desktop": {
+                "padding": "0px",
+                "background": "var(background)",
+                "border-width": "1px",
+                "border-style": "solid",
+                "border-color": "var(line)",
+                "border-radius": "var(border-radius-s)"
+               }
+              },
+              "children": [
+               {
+                "el": "e-accordion-item-header",
+                "settings": {
+                 "show_icon": true
+                },
+                "label": "Header",
+                "css": {
+                 "desktop": {
+                  "padding": {
+                   "block-start": "14px",
+                   "block-end": "14px",
+                   "inline-start": "18px",
+                   "inline-end": "18px"
+                  },
+                  "cursor": "pointer"
+                 }
+                },
+                "children": [
+                 {
+                  "el": "e-accordion-item-title",
+                  "label": "Title",
+                  "css": {
+                   "desktop": {
+                    "width": "100%",
+                    "padding": "0px"
+                   }
+                  },
+                  "children": [
+                   {
+                    "el": "e-paragraph",
+                    "text": "{item.question}",
+                    "classes": [
+                     "type-h6"
+                    ],
+                    "css": {
+                     "desktop": {
+                      "color": "var(primary)",
+                      "margin": "0px"
+                     }
+                    },
+                    "tag": "span"
+                   }
+                  ]
+                 },
+                 {
+                  "el": "e-accordion-item-icon",
+                  "label": "Icon",
+                  "css": {
+                   "desktop": {
+                    "width": "auto"
+                   }
+                  },
+                  "children": [
+                   {
+                    "el": "e-svg",
+                    "icon": "plus",
+                    "css": {
+                     "desktop": {
+                      "width": "22px",
+                      "height": "22px",
+                      "color": "var(primary)"
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "el": "e-accordion-item-content",
+                "label": "Content",
+                "css": {
+                 "desktop": {
+                  "padding": {
+                   "block-start": "0px",
+                   "block-end": "18px",
+                   "inline-start": "18px",
+                   "inline-end": "18px"
+                  }
+                 }
+                },
+                "children": [
+                 {
+                  "el": "e-paragraph",
+                  "text": "{item.answer}",
+                  "classes": [
+                   "type-body"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "color": "var(muted)",
+                    "margin": "0px",
+                    "max-width": "640px"
+                   }
+                  }
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           ],
+           "classes": [
+            "gap-xs"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Window",
+           "children": [
+            {
+             "el": "e-flexbox",
+             "label": "Title bar",
+             "children": [
+              {
+               "el": "e-flexbox",
+               "label": "Dots",
+               "children": [
+                {
+                 "el": "e-svg",
+                 "shape": true,
+                 "label": "Dot",
+                 "css": {
+                  "desktop": {
+                   "display": "block",
+                   "height": "11px",
+                   "width": "11px",
+                   "background": "var(line)"
+                  }
+                 },
+                 "classes": [
+                  "border-radius-pill"
+                 ]
+                },
+                {
+                 "el": "e-svg",
+                 "shape": true,
+                 "label": "Dot",
+                 "css": {
+                  "desktop": {
+                   "display": "block",
+                   "height": "11px",
+                   "width": "11px",
+                   "background": "var(line)"
+                  }
+                 },
+                 "classes": [
+                  "border-radius-pill"
+                 ]
+                },
+                {
+                 "el": "e-svg",
+                 "shape": true,
+                 "label": "Dot",
+                 "css": {
+                  "desktop": {
+                   "display": "block",
+                   "height": "11px",
+                   "width": "11px",
+                   "background": "var(line)"
+                  }
+                 },
+                 "classes": [
+                  "border-radius-pill"
+                 ]
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": "0px",
+                 "flex-direction": "row",
+                 "gap": "7px",
+                 "width": "auto"
+                }
+               }
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{eyebrow}",
+               "classes": [
+                "type-small"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(muted)",
+                 "margin": "0px",
+                 "padding": {
+                  "block-start": "0px",
+                  "block-end": "0px",
+                  "inline-start": "10px",
+                  "inline-end": "0px"
+                 }
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": {
+                "block-start": "11px",
+                "block-end": "11px",
+                "inline-start": "16px",
+                "inline-end": "16px"
+               },
+               "flex-direction": "row",
+               "align-items": "center",
+               "background": "var(surface)",
+               "border-width": {
+                "block-start": "0px",
+                "inline-end": "0px",
+                "block-end": "1px",
+                "inline-start": "0px"
+               },
+               "border-style": "solid",
+               "border-color": "var(line)"
+              }
+             }
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Chat",
+             "children": [
+              {
+               "el": "e-flexbox",
+               "label": "Message",
+               "children": [
+                {
+                 "el": "e-flexbox",
+                 "label": "Icon",
+                 "children": [
+                  {
+                   "el": "e-svg",
+                   "icon": "chat",
+                   "css": {
+                    "desktop": {
+                     "width": "18px",
+                     "height": "18px",
+                     "color": "var(primary)"
+                    }
+                   }
+                  }
+                 ],
+                 "css": {
+                  "desktop": {
+                   "padding": "0px",
+                   "flex-direction": "row",
+                   "width": "36px",
+                   "height": "36px",
+                   "background": "var(surface)",
+                   "align-items": "center",
+                   "justify-content": "center",
+                   "flex": {
+                    "flexGrow": 0,
+                    "flexShrink": 0,
+                    "flexBasis": "36px"
+                   }
+                  }
+                 },
+                 "classes": [
+                  "border-radius-pill"
+                 ]
+                },
+                {
+                 "el": "e-paragraph",
+                 "text": "{intro}",
+                 "classes": [
+                  "type-body"
+                 ],
+                 "css": {
+                  "desktop": {
+                   "color": "var(primary)",
+                   "margin": "0px",
+                   "background": "var(surface)",
+                   "padding": {
+                    "block-start": "12px",
+                    "block-end": "12px",
+                    "inline-start": "16px",
+                    "inline-end": "16px"
+                   },
+                   "border-radius": {
+                    "start-start": "18px",
+                    "start-end": "18px",
+                    "end-end": "18px",
+                    "end-start": "6px"
+                   }
+                  }
+                 }
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": "0px",
+                 "flex-direction": "row",
+                 "align-items": "flex-end"
+                }
+               },
+               "if": "intro",
+               "classes": [
+                "gap-xs"
+               ]
+              },
+              {
+               "el": "e-flexbox",
+               "label": "Typing",
+               "children": [
+                {
+                 "el": "e-svg",
+                 "shape": true,
+                 "label": "Dot",
+                 "css": {
+                  "desktop": {
+                   "display": "block",
+                   "height": "7px",
+                   "width": "7px",
+                   "background": "var(muted)"
+                  }
+                 },
+                 "classes": [
+                  "border-radius-pill"
+                 ]
+                },
+                {
+                 "el": "e-svg",
+                 "shape": true,
+                 "label": "Dot",
+                 "css": {
+                  "desktop": {
+                   "display": "block",
+                   "height": "7px",
+                   "width": "7px",
+                   "background": "var(muted)"
+                  }
+                 },
+                 "classes": [
+                  "border-radius-pill"
+                 ]
+                },
+                {
+                 "el": "e-svg",
+                 "shape": true,
+                 "label": "Dot",
+                 "css": {
+                  "desktop": {
+                   "display": "block",
+                   "height": "7px",
+                   "width": "7px",
+                   "background": "var(muted)"
+                  }
+                 },
+                 "classes": [
+                  "border-radius-pill"
+                 ]
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": {
+                  "block-start": "15px",
+                  "block-end": "15px",
+                  "inline-start": "16px",
+                  "inline-end": "16px"
+                 },
+                 "flex-direction": "row",
+                 "gap": "4px",
+                 "width": "auto",
+                 "background": "var(surface)",
+                 "margin": {
+                  "block-start": "0px",
+                  "block-end": "0px",
+                  "inline-start": "46px",
+                  "inline-end": "0px"
+                 },
+                 "border-radius": {
+                  "start-start": "18px",
+                  "start-end": "18px",
+                  "end-end": "18px",
+                  "end-start": "6px"
+                 }
+                }
+               }
+              },
+              {
+               "el": "button",
+               "link": "{cta}",
+               "classes": [
+                "btn-primary",
+                "btn-lg"
+               ],
+               "label": "Button",
+               "icon": "arrow-right",
+               "if": "cta"
+              }
+             ],
+             "css": {
+              "desktop": {
+               "flex-direction": "column",
+               "align-items": "flex-start"
+              }
+             },
+             "classes": [
+              "gap-s",
+              "padding-s"
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "background": "var(background)",
+             "overflow": "hidden",
+             "border-width": "1px",
+             "border-style": "solid",
+             "border-color": "var(line)",
+             "box-shadow": [
+              {
+               "hOffset": "0px",
+               "vOffset": "24px",
+               "blur": "48px",
+               "spread": "-28px",
+               "color": "rgba(20, 20, 40, 0.35)"
+              }
+             ],
+             "border-radius": "var(border-radius-s)"
+            }
+           },
+           "if": [
+            "intro",
+            "cta"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "grid-template-rows": "auto",
+           "grid-template-columns": "minmax(0, 1.4fr) minmax(0, 1fr)",
+           "align-items": "start"
+          },
+          "mobile": {
+           "grid-template-columns": "minmax(0, 1fr)"
+          }
+         },
+         "classes": [
+          "gap-l"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
      ],
      "tag": "section"
     }

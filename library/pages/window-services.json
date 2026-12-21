@@ -1,0 +1,45 @@
+{
+ "key": "window-services",
+ "style": "window",
+ "label": "Services",
+ "order": 20,
+ "description": "Everything you offer, how it works and the questions people ask.",
+ "title": "Services",
+ "sections": [
+  {
+   "key": "hero",
+   "variant": "window-page",
+   "content": {
+    "eyebrow": "Services",
+    "headline": "What we fix, and how we price it",
+    "subhead": "Every job starts with a written price. Here's what we do most.",
+    "cta_primary": {
+     "label": "Book a visit",
+     "url": "/contact/"
+    },
+    "cta_secondary": null,
+    "image": null
+   }
+  },
+  {
+   "key": "services",
+   "variant": "window",
+   "content": {
+    "heading": "Our services",
+    "eyebrow": ""
+   }
+  },
+  {
+   "key": "steps",
+   "variant": "window"
+  },
+  {
+   "key": "faq",
+   "variant": "window"
+  },
+  {
+   "key": "cta-band",
+   "variant": "window"
+  }
+ ]
+}

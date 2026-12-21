@@ -1,7 +1,7 @@
 {
  "studio": {
   "label": "Studio",
-  "description": "Quiet and editorial: large type, lots of white space and hairline rules instead of boxes.",
+  "description": "Quiet and editorial: large type, lots of white space and hairline rules instead of boxes. For architects, designers, photographers, therapists, consultants and premium services that let the work speak.",
   "fonts": {
    "heading_font": "Newsreader",
    "body_font": "Inter",
@@ -12,7 +12,7 @@
  },
  "bento": {
   "label": "Bento",
-  "description": "Friendly and bold: rounded tiles in mixed sizes, with whole tiles in your accent color.",
+  "description": "Friendly and bold: rounded tiles in mixed sizes, with whole tiles in your accent color. For gyms, fitness and dance studios, agencies, apps, coworking and modern local businesses with a lot to show at once.",
   "fonts": {
    "heading_font": "Bricolage Grotesque",
    "body_font": "DM Sans",
@@ -23,7 +23,7 @@
  },
  "billboard": {
   "label": "Billboard",
-  "description": "Poster-sized type and full-width video: your name across the page with video inside the letters, huge service names and bold color blocks.",
+  "description": "Poster-sized type and full-width video: your name across the page with video inside the letters, huge service names and bold color blocks. For bold brands with a short name and good footage: barbers, tattoo studios, bars, gyms, events and creative studios.",
   "fonts": {
    "heading_font": "Big Shoulders Display",
    "body_font": "Archivo",
@@ -34,13 +34,79 @@
  },
  "lens": {
   "label": "Lens",
-  "description": "Refined and full width: headlines that rise in word by word, a video that opens to the full screen as you scroll, rounded panels.",
+  "description": "Refined and full width: headlines that rise in word by word, a video that opens to the full screen as you scroll, rounded panels. For premium, visual businesses with good footage: restaurants, hotels, venues, real estate, med spas and builders.",
   "fonts": {
    "heading_font": "Instrument Serif",
    "body_font": "Hanken Grotesk",
    "heading_weight": "500",
    "ratio": "1.333",
    "alternate": "Manrope + Manrope (headings at 500)"
+  }
+ },
+ "punch": {
+  "label": "Punch",
+  "description": "Bold and playful: thick outlines with a hard edge, a tilted round sticker, a ticker of your services and speech-bubble reviews. For shops, food, kids, events and fun brands that want to stand out.",
+  "fonts": {
+   "heading_font": "Unbounded",
+   "body_font": "Manrope",
+   "heading_weight": "700",
+   "ratio": "1.25",
+   "alternate": "Lexend + Manrope"
+  }
+ },
+ "bloom": {
+  "label": "Bloom",
+  "description": "Soft and warm: an arch-topped photo, a round badge, rounded panels and pill buttons. For salons, spas, wellness, childcare, pets, bakeries, florists and caring local services.",
+  "fonts": {
+   "heading_font": "Nunito",
+   "body_font": "Nunito",
+   "heading_weight": "800",
+   "ratio": "1.25",
+   "alternate": "Quicksand + Nunito Sans"
+  }
+ },
+ "ledger": {
+  "label": "Ledger",
+  "description": "Tidy and businesslike: a contact strip on top, a left rail that labels each section, ruled rows and square corners. For accountants, lawyers, consultants, clinics, insurance, B2B and trades that want to look established.",
+  "fonts": {
+   "heading_font": "Schibsted Grotesk",
+   "body_font": "Schibsted Grotesk",
+   "heading_weight": "800",
+   "ratio": "1.333",
+   "alternate": "Inter Tight + Inter"
+  }
+ },
+ "field": {
+  "label": "Field",
+  "description": "Rugged and outdoorsy: a dark header and hero, a pennant badge, a ruled field-guide grid of services, a signpost note and a hazard-striped call band. For landscapers, tree care, fencing, roofing, outfitters, farms, camps and outdoor trades.",
+  "fonts": {
+   "heading_font": "Bitter",
+   "body_font": "Public Sans",
+   "heading_weight": "800",
+   "ratio": "1.25",
+   "alternate": "Zilla Slab + Work Sans"
+  }
+ },
+ "pinboard": {
+  "label": "Pinboard",
+  "description": "Handmade and personal: taped photos, a sticky note, pinned index cards, a handwritten checklist and sticky-note steps. For tutors, makers, cafés, crafts, small shops, home bakers, nonprofits and one-person businesses with a personal touch.",
+  "fonts": {
+   "heading_font": "Young Serif",
+   "body_font": "Figtree",
+   "heading_weight": "500",
+   "ratio": "1.25",
+   "alternate": "Fraunces + Figtree"
+  }
+ },
+ "window": {
+  "label": "Window",
+  "description": "Modern and app-like: app windows with a title bar, quick-link buttons in the hero, services as tabs, switched-on settings rows, a stepper and notification-style reviews. For plumbers, HVAC, cleaners, IT help, repair shops, clinics and services people book online.",
+  "fonts": {
+   "heading_font": "Onest",
+   "body_font": "Onest",
+   "heading_weight": "700",
+   "ratio": "1.25",
+   "alternate": "Inter Tight + Inter"
   }
  }
 }

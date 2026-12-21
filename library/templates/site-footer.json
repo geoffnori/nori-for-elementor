@@ -754,7 +754,8 @@
            },
            "classes": [
             "gap-s"
-           ]
+           ],
+           "if": "tagline"
           },
           {
            "el": "e-flexbox",
@@ -1331,6 +1332,1928 @@
      "classes": [
       "section-gutter",
       "section-tb-padding-l"
+     ],
+     "tag": "footer"
+    }
+   ]
+  },
+  "punch": {
+   "label": "Punch: a dark band with columns",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Footer",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-grid",
+         "label": "Columns",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "About",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{business_name}",
+             "classes": [
+              "type-h5"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px"
+              }
+             }
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{tagline}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px",
+               "opacity": "75%",
+               "max-width": "320px"
+              }
+             },
+             "if": "tagline"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Menu",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Menu",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px",
+               "opacity": "65%"
+              }
+             }
+            },
+            {
+             "each": "menu",
+             "as": "item",
+             "node": {
+              "el": "e-paragraph",
+              "text": "{item.label}",
+              "classes": [
+               "type-small"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(on-band)",
+                "margin": "0px"
+               }
+              },
+              "link": "{item.url}"
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ],
+           "if": "menu"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Contact",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Contact",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px",
+               "opacity": "65%"
+              }
+             }
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{phone}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px"
+              }
+             },
+             "link": "{phone|tel}",
+             "if": "phone"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{email}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px"
+              }
+             },
+             "link": "{email|mailto}",
+             "if": "email"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{address}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px"
+              }
+             },
+             "if": "address"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            },
+            "mobile": {
+             "grid-column": "1 / -1"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Hours",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Hours",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px",
+               "opacity": "65%"
+              }
+             }
+            },
+            {
+             "each": "hours",
+             "as": "item",
+             "node": {
+              "el": "e-paragraph",
+              "text": "{item.days} {item.time}",
+              "classes": [
+               "type-small"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(on-band)",
+                "margin": "0px"
+               }
+              }
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ],
+           "if": "hours"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "grid-template-rows": "auto",
+           "grid-template-columns": "minmax(0, 1.4fr) repeat(3, minmax(0, 1fr))"
+          },
+          "mobile": {
+           "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+          }
+         },
+         "classes": [
+          "gap-l"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Legal",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{legal_line}",
+           "classes": [
+            "type-caption"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(on-band)",
+             "margin": "0px",
+             "opacity": "65%"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": {
+            "block-start": "20px",
+            "block-end": "0px",
+            "inline-start": "0px",
+            "inline-end": "0px"
+           },
+           "flex-direction": "column",
+           "border-width": {
+            "block-start": "2px",
+            "inline-end": "0px",
+            "block-end": "0px",
+            "inline-start": "0px"
+           },
+           "border-style": "solid",
+           "border-color": "var(on-band)"
+          }
+         }
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(band)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "footer"
+    }
+   ]
+  },
+  "bloom": {
+   "label": "Bloom: a soft footer with rounded top corners",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Footer",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-grid",
+         "label": "Columns",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "About",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{business_name}",
+             "classes": [
+              "type-h5"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             }
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{tagline}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px",
+               "opacity": "75%",
+               "max-width": "320px"
+              }
+             },
+             "if": "tagline"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Menu",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Menu",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "opacity": "100%"
+              }
+             }
+            },
+            {
+             "each": "menu",
+             "as": "item",
+             "node": {
+              "el": "e-paragraph",
+              "text": "{item.label}",
+              "classes": [
+               "type-small"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px"
+               }
+              },
+              "link": "{item.url}"
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ],
+           "if": "menu"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Contact",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Contact",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "opacity": "100%"
+              }
+             }
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{phone}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "link": "{phone|tel}",
+             "if": "phone"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{email}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "link": "{email|mailto}",
+             "if": "email"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{address}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "if": "address"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            },
+            "mobile": {
+             "grid-column": "1 / -1"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Hours",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Hours",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "opacity": "100%"
+              }
+             }
+            },
+            {
+             "each": "hours",
+             "as": "item",
+             "node": {
+              "el": "e-paragraph",
+              "text": "{item.days} {item.time}",
+              "classes": [
+               "type-small"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px"
+               }
+              }
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ],
+           "if": "hours"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "grid-template-rows": "auto",
+           "grid-template-columns": "minmax(0, 1.4fr) repeat(3, minmax(0, 1fr))"
+          },
+          "mobile": {
+           "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+          }
+         },
+         "classes": [
+          "gap-l"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Legal",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{legal_line}",
+           "classes": [
+            "type-caption"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": {
+            "block-start": "20px",
+            "block-end": "0px",
+            "inline-start": "0px",
+            "inline-end": "0px"
+           },
+           "flex-direction": "column"
+          }
+         },
+         "classes": [
+          "border-top"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(surface)",
+       "margin": {
+        "block-start": "40px",
+        "block-end": "0px",
+        "inline-start": "0px",
+        "inline-end": "0px"
+       },
+       "border-radius": {
+        "start-start": "48px",
+        "start-end": "48px",
+        "end-end": "0px",
+        "end-start": "0px"
+       }
+      },
+      "mobile": {
+       "border-radius": {
+        "start-start": "28px",
+        "start-end": "28px",
+        "end-end": "0px",
+        "end-start": "0px"
+       }
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "footer"
+    }
+   ]
+  },
+  "ledger": {
+   "label": "Ledger: ruled columns",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Footer",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-grid",
+         "label": "Columns",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "About",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{business_name}",
+             "classes": [
+              "type-h4"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px",
+               "letter-spacing": "-0.03em"
+              }
+             }
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{tagline}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px",
+               "opacity": "75%",
+               "max-width": "320px"
+              }
+             },
+             "if": "tagline"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Menu",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Menu",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "opacity": "100%"
+              }
+             }
+            },
+            {
+             "each": "menu",
+             "as": "item",
+             "node": {
+              "el": "e-paragraph",
+              "text": "{item.label}",
+              "classes": [
+               "type-small"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px"
+               }
+              },
+              "link": "{item.url}"
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ],
+           "if": "menu"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Contact",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Contact",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "opacity": "100%"
+              }
+             }
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{phone}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "link": "{phone|tel}",
+             "if": "phone"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{email}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "link": "{email|mailto}",
+             "if": "email"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{address}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "if": "address"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            },
+            "mobile": {
+             "grid-column": "1 / -1"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Hours",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Hours",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "opacity": "100%"
+              }
+             }
+            },
+            {
+             "each": "hours",
+             "as": "item",
+             "node": {
+              "el": "e-paragraph",
+              "text": "{item.days} {item.time}",
+              "classes": [
+               "type-small"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px"
+               }
+              }
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ],
+           "if": "hours"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "grid-template-rows": "auto",
+           "grid-template-columns": "minmax(0, 1.4fr) repeat(3, minmax(0, 1fr))"
+          },
+          "mobile": {
+           "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+          }
+         },
+         "classes": [
+          "gap-l"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Legal",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{legal_line}",
+           "classes": [
+            "type-caption"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": {
+            "block-start": "20px",
+            "block-end": "0px",
+            "inline-start": "0px",
+            "inline-end": "0px"
+           },
+           "flex-direction": "column"
+          }
+         },
+         "classes": [
+          "border-top"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)",
+       "border-width": {
+        "block-start": "2px",
+        "inline-end": "0px",
+        "block-end": "0px",
+        "inline-start": "0px"
+       },
+       "border-style": "solid",
+       "border-color": "var(primary)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "footer"
+    }
+   ]
+  },
+  "field": {
+   "label": "Field: a dark band under a dashed accent edge",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Footer",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-grid",
+         "label": "Columns",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "About",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{business_name}",
+             "classes": [
+              "type-h4"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px"
+              }
+             }
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{tagline}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px",
+               "opacity": "75%",
+               "max-width": "320px"
+              }
+             },
+             "if": "tagline"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Menu",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Menu",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px",
+               "opacity": "65%"
+              }
+             }
+            },
+            {
+             "each": "menu",
+             "as": "item",
+             "node": {
+              "el": "e-paragraph",
+              "text": "{item.label}",
+              "classes": [
+               "type-small"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(on-band)",
+                "margin": "0px"
+               }
+              },
+              "link": "{item.url}"
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ],
+           "if": "menu"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Contact",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Contact",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px",
+               "opacity": "65%"
+              }
+             }
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{phone}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px"
+              }
+             },
+             "link": "{phone|tel}",
+             "if": "phone"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{email}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px"
+              }
+             },
+             "link": "{email|mailto}",
+             "if": "email"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{address}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px"
+              }
+             },
+             "if": "address"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            },
+            "mobile": {
+             "grid-column": "1 / -1"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Hours",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Hours",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-band)",
+               "margin": "0px",
+               "opacity": "65%"
+              }
+             }
+            },
+            {
+             "each": "hours",
+             "as": "item",
+             "node": {
+              "el": "e-paragraph",
+              "text": "{item.days} {item.time}",
+              "classes": [
+               "type-small"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(on-band)",
+                "margin": "0px"
+               }
+              }
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ],
+           "if": "hours"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "grid-template-rows": "auto",
+           "grid-template-columns": "minmax(0, 1.4fr) repeat(3, minmax(0, 1fr))"
+          },
+          "mobile": {
+           "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+          }
+         },
+         "classes": [
+          "gap-l"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Legal",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{legal_line}",
+           "classes": [
+            "type-caption"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(on-band)",
+             "margin": "0px",
+             "opacity": "65%"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": {
+            "block-start": "20px",
+            "block-end": "0px",
+            "inline-start": "0px",
+            "inline-end": "0px"
+           },
+           "flex-direction": "column",
+           "border-width": {
+            "block-start": "1px",
+            "inline-end": "0px",
+            "block-end": "0px",
+            "inline-start": "0px"
+           },
+           "border-style": "dashed",
+           "border-color": "var(on-band)"
+          }
+         }
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(band)",
+       "border-width": {
+        "block-start": "10px",
+        "inline-end": "0px",
+        "block-end": "0px",
+        "inline-start": "0px"
+       },
+       "border-style": "dashed",
+       "border-color": "var(accent)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "footer"
+    }
+   ]
+  },
+  "pinboard": {
+   "label": "Pinboard: columns under a dashed line",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Footer",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-grid",
+         "label": "Columns",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "About",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{business_name}",
+             "classes": [
+              "type-h4"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             }
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{tagline}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px",
+               "opacity": "75%",
+               "max-width": "320px"
+              }
+             },
+             "if": "tagline"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Menu",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Menu",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "opacity": "100%"
+              }
+             }
+            },
+            {
+             "each": "menu",
+             "as": "item",
+             "node": {
+              "el": "e-paragraph",
+              "text": "{item.label}",
+              "classes": [
+               "type-small"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px"
+               }
+              },
+              "link": "{item.url}"
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ],
+           "if": "menu"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Contact",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Contact",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "opacity": "100%"
+              }
+             }
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{phone}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "link": "{phone|tel}",
+             "if": "phone"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{email}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "link": "{email|mailto}",
+             "if": "email"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{address}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "if": "address"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            },
+            "mobile": {
+             "grid-column": "1 / -1"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Hours",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Hours",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "opacity": "100%"
+              }
+             }
+            },
+            {
+             "each": "hours",
+             "as": "item",
+             "node": {
+              "el": "e-paragraph",
+              "text": "{item.days} {item.time}",
+              "classes": [
+               "type-small"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px"
+               }
+              }
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ],
+           "if": "hours"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "grid-template-rows": "auto",
+           "grid-template-columns": "minmax(0, 1.4fr) repeat(3, minmax(0, 1fr))"
+          },
+          "mobile": {
+           "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+          }
+         },
+         "classes": [
+          "gap-l"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Legal",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{legal_line}",
+           "classes": [
+            "type-caption"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": {
+            "block-start": "20px",
+            "block-end": "0px",
+            "inline-start": "0px",
+            "inline-end": "0px"
+           },
+           "flex-direction": "column",
+           "border-width": {
+            "block-start": "2px",
+            "inline-end": "0px",
+            "block-end": "0px",
+            "inline-start": "0px"
+           },
+           "border-style": "dashed",
+           "border-color": "var(line)"
+          }
+         }
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": {
+          "block-start": "48px",
+          "block-end": "0px",
+          "inline-start": "0px",
+          "inline-end": "0px"
+         },
+         "flex-direction": "column",
+         "align-items": "stretch",
+         "border-width": {
+          "block-start": "2px",
+          "inline-end": "0px",
+          "block-end": "0px",
+          "inline-start": "0px"
+         },
+         "border-style": "dashed",
+         "border-color": "var(line)"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(surface)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-m"
+     ],
+     "tag": "footer"
+    }
+   ]
+  },
+  "window": {
+   "label": "Window: light columns under a hairline",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Footer",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-grid",
+         "label": "Columns",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "About",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{business_name}",
+             "classes": [
+              "type-h5"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             }
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{tagline}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px",
+               "opacity": "75%",
+               "max-width": "320px"
+              }
+             },
+             "if": "tagline"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Menu",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Menu",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "opacity": "100%"
+              }
+             }
+            },
+            {
+             "each": "menu",
+             "as": "item",
+             "node": {
+              "el": "e-paragraph",
+              "text": "{item.label}",
+              "classes": [
+               "type-small"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px"
+               }
+              },
+              "link": "{item.url}"
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ],
+           "if": "menu"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Contact",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Contact",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "opacity": "100%"
+              }
+             }
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{phone}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "link": "{phone|tel}",
+             "if": "phone"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{email}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "link": "{email|mailto}",
+             "if": "email"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{address}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "if": "address"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            },
+            "mobile": {
+             "grid-column": "1 / -1"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Hours",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Hours",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "opacity": "100%"
+              }
+             }
+            },
+            {
+             "each": "hours",
+             "as": "item",
+             "node": {
+              "el": "e-paragraph",
+              "text": "{item.days} {item.time}",
+              "classes": [
+               "type-small"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px"
+               }
+              }
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ],
+           "if": "hours"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "grid-template-rows": "auto",
+           "grid-template-columns": "minmax(0, 1.4fr) repeat(3, minmax(0, 1fr))"
+          },
+          "mobile": {
+           "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+          }
+         },
+         "classes": [
+          "gap-l"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Legal",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{legal_line}",
+           "classes": [
+            "type-caption"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": {
+            "block-start": "20px",
+            "block-end": "0px",
+            "inline-start": "0px",
+            "inline-end": "0px"
+           },
+           "flex-direction": "column"
+          }
+         },
+         "classes": [
+          "border-top"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l",
+      "border-top"
      ],
      "tag": "footer"
     }

@@ -1,0 +1,40 @@
+{
+ "key": "bloom-book",
+ "style": "bloom",
+ "label": "Book",
+ "order": 46,
+ "description": "Book online: a booking calendar (Google Calendar, Calendly or Mindbody), how a visit works and common questions.",
+ "title": "Book",
+ "sections": [
+  {
+   "key": "hero",
+   "variant": "bloom-page",
+   "content": {
+    "eyebrow": "Book",
+    "headline": "Book a visit online",
+    "subhead": "Pick a time that suits you, or call and we'll find one together.",
+    "cta_primary": {
+     "label": "Call (541) 555-0148",
+     "url": "tel:+15415550148"
+    },
+    "cta_secondary": null,
+    "image": null
+   }
+  },
+  {
+   "key": "booking",
+   "variant": "bloom",
+   "content": {
+    "eyebrow": ""
+   }
+  },
+  {
+   "key": "steps",
+   "variant": "bloom"
+  },
+  {
+   "key": "faq",
+   "variant": "bloom"
+  }
+ ]
+}

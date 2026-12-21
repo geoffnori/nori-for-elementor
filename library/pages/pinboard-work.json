@@ -1,0 +1,42 @@
+{
+ "key": "pinboard-work",
+ "style": "pinboard",
+ "label": "Our work",
+ "order": 40,
+ "description": "A gallery of recent jobs with customer reviews.",
+ "title": "Our work",
+ "sections": [
+  {
+   "key": "hero",
+   "variant": "pinboard-page",
+   "content": {
+    "eyebrow": "Our work",
+    "headline": "Recent jobs, before and after",
+    "subhead": "A few of the projects we've finished lately.",
+    "cta_primary": {
+     "label": "Start your project",
+     "url": "/contact/"
+    },
+    "cta_secondary": null,
+    "image": null
+   }
+  },
+  {
+   "key": "gallery",
+   "variant": "pinboard",
+   "content": {
+    "eyebrow": "",
+    "heading": "Recent projects",
+    "cta": null
+   }
+  },
+  {
+   "key": "testimonials",
+   "variant": "pinboard"
+  },
+  {
+   "key": "cta-band",
+   "variant": "pinboard"
+  }
+ ]
+}

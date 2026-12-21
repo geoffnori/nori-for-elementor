@@ -1,0 +1,42 @@
+{
+ "key": "ledger-work",
+ "style": "ledger",
+ "label": "Our work",
+ "order": 40,
+ "description": "A gallery of recent jobs with customer reviews.",
+ "title": "Our work",
+ "sections": [
+  {
+   "key": "hero",
+   "variant": "ledger-page",
+   "content": {
+    "eyebrow": "Our work",
+    "headline": "Recent jobs, before and after",
+    "subhead": "A few of the projects we've finished lately.",
+    "cta_primary": {
+     "label": "Start your project",
+     "url": "/contact/"
+    },
+    "cta_secondary": null,
+    "image": null
+   }
+  },
+  {
+   "key": "gallery",
+   "variant": "ledger",
+   "content": {
+    "eyebrow": "",
+    "heading": "Recent projects",
+    "cta": null
+   }
+  },
+  {
+   "key": "testimonials",
+   "variant": "ledger"
+  },
+  {
+   "key": "cta-band",
+   "variant": "ledger"
+  }
+ ]
+}
