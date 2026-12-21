@@ -319,6 +319,156 @@
          ],
          "classes": [
           "gap-m"
+         ],
+         "unless": "_dark_switch"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Actions",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{phone}",
+           "classes": [
+            "type-label"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(text)",
+             "margin": "0px"
+            },
+            "mobile": {
+             "display": "none"
+            },
+            "tablet": {
+             "display": "none"
+            }
+           },
+           "link": "{phone|tel}",
+           "label": "Phone",
+           "if": "phone"
+          },
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-secondary",
+            "btn-sm",
+            "btn-pill",
+            "menu-links"
+           ],
+           "label": "Button",
+           "if": "cta"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Dark mode switch",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "moon",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Moon icon",
+             "classes": [
+              "hide-in-dark"
+             ]
+            },
+            {
+             "el": "e-svg",
+             "icon": "sun",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Sun icon",
+             "classes": [
+              "hide-in-light"
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "theme-toggle"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Menu button",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "menu",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Menu icon"
+            },
+            {
+             "el": "e-svg",
+             "icon": "close",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Close icon"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "display": "none",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "menu-toggle"
+           ],
+           "if": "menu"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "align-items": "center",
+           "width": "auto"
+          },
+          "mobile": {
+           "gap": "10px"
+          }
+         },
+         "if": "_dark_switch",
+         "classes": [
+          "gap-m"
          ]
         },
         {
@@ -714,6 +864,156 @@
           "cta",
           "menu"
          ],
+         "classes": [
+          "gap-s"
+         ],
+         "unless": "_dark_switch"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Actions",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{phone}",
+           "classes": [
+            "type-label"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(text)",
+             "margin": "0px"
+            },
+            "mobile": {
+             "display": "none"
+            },
+            "tablet": {
+             "display": "none"
+            }
+           },
+           "link": "{phone|tel}",
+           "label": "Phone",
+           "if": "phone"
+          },
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-secondary",
+            "btn-sm",
+            "btn-pill",
+            "menu-links"
+           ],
+           "label": "Button",
+           "if": "cta"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Dark mode switch",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "moon",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Moon icon",
+             "classes": [
+              "hide-in-dark"
+             ]
+            },
+            {
+             "el": "e-svg",
+             "icon": "sun",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Sun icon",
+             "classes": [
+              "hide-in-light"
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "theme-toggle"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Menu button",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "menu",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Menu icon"
+            },
+            {
+             "el": "e-svg",
+             "icon": "close",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Close icon"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "display": "none",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "menu-toggle"
+           ],
+           "if": "menu"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "align-items": "center",
+           "width": "auto"
+          },
+          "mobile": {
+           "gap": "8px"
+          }
+         },
+         "if": "_dark_switch",
          "classes": [
           "gap-s"
          ]
@@ -1124,6 +1424,156 @@
          ],
          "classes": [
           "gap-m"
+         ],
+         "unless": "_dark_switch"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Actions",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{phone}",
+           "classes": [
+            "type-label"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(text)",
+             "margin": "0px"
+            },
+            "mobile": {
+             "display": "none"
+            },
+            "tablet": {
+             "display": "none"
+            }
+           },
+           "link": "{phone|tel}",
+           "label": "Phone",
+           "if": "phone"
+          },
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-primary",
+            "btn-sm",
+            "btn-sharp",
+            "menu-links"
+           ],
+           "label": "Button",
+           "if": "cta"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Dark mode switch",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "moon",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Moon icon",
+             "classes": [
+              "hide-in-dark"
+             ]
+            },
+            {
+             "el": "e-svg",
+             "icon": "sun",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Sun icon",
+             "classes": [
+              "hide-in-light"
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "theme-toggle"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Menu button",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "menu",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Menu icon"
+            },
+            {
+             "el": "e-svg",
+             "icon": "close",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Close icon"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "display": "none",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "menu-toggle"
+           ],
+           "if": "menu"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "align-items": "center",
+           "width": "auto"
+          },
+          "mobile": {
+           "gap": "10px"
+          }
+         },
+         "if": "_dark_switch",
+         "classes": [
+          "gap-m"
          ]
         },
         {
@@ -1513,6 +1963,156 @@
           "cta",
           "menu"
          ],
+         "classes": [
+          "gap-m"
+         ],
+         "unless": "_dark_switch"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Actions",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{phone}",
+           "classes": [
+            "type-label"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(text)",
+             "margin": "0px"
+            },
+            "mobile": {
+             "display": "none"
+            },
+            "tablet": {
+             "display": "none"
+            }
+           },
+           "link": "{phone|tel}",
+           "label": "Phone",
+           "if": "phone"
+          },
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-secondary",
+            "btn-sm",
+            "btn-pill",
+            "menu-links"
+           ],
+           "label": "Button",
+           "if": "cta"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Dark mode switch",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "moon",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Moon icon",
+             "classes": [
+              "hide-in-dark"
+             ]
+            },
+            {
+             "el": "e-svg",
+             "icon": "sun",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Sun icon",
+             "classes": [
+              "hide-in-light"
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "theme-toggle"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Menu button",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "menu",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Menu icon"
+            },
+            {
+             "el": "e-svg",
+             "icon": "close",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Close icon"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "display": "none",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "menu-toggle"
+           ],
+           "if": "menu"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "align-items": "center",
+           "width": "auto"
+          },
+          "mobile": {
+           "gap": "10px"
+          }
+         },
+         "if": "_dark_switch",
          "classes": [
           "gap-m"
          ]
@@ -1916,6 +2516,167 @@
          ],
          "classes": [
           "gap-s"
+         ],
+         "unless": "_dark_switch"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Actions",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{phone}",
+           "classes": [
+            "type-label"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(text)",
+             "margin": "0px"
+            },
+            "mobile": {
+             "display": "none"
+            },
+            "tablet": {
+             "display": "none"
+            }
+           },
+           "link": "{phone|tel}",
+           "label": "Phone",
+           "if": "phone"
+          },
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-primary",
+            "btn-sm",
+            "menu-links"
+           ],
+           "label": "Button",
+           "css": {
+            "desktop": {
+             "border-width": {
+              "block-start": "2px",
+              "inline-end": "4px",
+              "block-end": "4px",
+              "inline-start": "2px"
+             },
+             "border-style": "solid",
+             "border-color": "var(primary)"
+            }
+           },
+           "if": "cta"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Dark mode switch",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "moon",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Moon icon",
+             "classes": [
+              "hide-in-dark"
+             ]
+            },
+            {
+             "el": "e-svg",
+             "icon": "sun",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Sun icon",
+             "classes": [
+              "hide-in-light"
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "theme-toggle"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Menu button",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "menu",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Menu icon"
+            },
+            {
+             "el": "e-svg",
+             "icon": "close",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Close icon"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "display": "none",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "menu-toggle"
+           ],
+           "if": "menu"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "align-items": "center",
+           "width": "auto"
+          },
+          "mobile": {
+           "gap": "8px"
+          }
+         },
+         "if": "_dark_switch",
+         "classes": [
+          "gap-s"
          ]
         },
         {
@@ -2310,6 +3071,155 @@
           "cta",
           "menu"
          ],
+         "classes": [
+          "gap-s"
+         ],
+         "unless": "_dark_switch"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Actions",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{phone}",
+           "classes": [
+            "type-label"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(text)",
+             "margin": "0px"
+            },
+            "mobile": {
+             "display": "none"
+            },
+            "tablet": {
+             "display": "none"
+            }
+           },
+           "link": "{phone|tel}",
+           "label": "Phone",
+           "if": "phone"
+          },
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-primary",
+            "btn-pill",
+            "menu-links"
+           ],
+           "label": "Button",
+           "if": "cta"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Dark mode switch",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "moon",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Moon icon",
+             "classes": [
+              "hide-in-dark"
+             ]
+            },
+            {
+             "el": "e-svg",
+             "icon": "sun",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Sun icon",
+             "classes": [
+              "hide-in-light"
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "theme-toggle"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Menu button",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "menu",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Menu icon"
+            },
+            {
+             "el": "e-svg",
+             "icon": "close",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Close icon"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "display": "none",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "menu-toggle"
+           ],
+           "if": "menu"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "align-items": "center",
+           "width": "auto"
+          },
+          "mobile": {
+           "gap": "8px"
+          }
+         },
+         "if": "_dark_switch",
          "classes": [
           "gap-s"
          ]
@@ -2802,6 +3712,156 @@
            ],
            "classes": [
             "gap-s"
+           ],
+           "unless": "_dark_switch"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Actions",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{phone}",
+             "classes": [
+              "type-label"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(text)",
+               "margin": "0px"
+              },
+              "mobile": {
+               "display": "none"
+              },
+              "tablet": {
+               "display": "none"
+              }
+             },
+             "link": "{phone|tel}",
+             "label": "Phone",
+             "if": "phone"
+            },
+            {
+             "el": "button",
+             "link": "{cta}",
+             "classes": [
+              "btn-primary",
+              "btn-sm",
+              "btn-sharp",
+              "menu-links"
+             ],
+             "label": "Button",
+             "if": "cta"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Dark mode switch",
+             "children": [
+              {
+               "el": "e-svg",
+               "icon": "moon",
+               "css": {
+                "desktop": {
+                 "width": "22px",
+                 "height": "22px",
+                 "color": "var(primary)"
+                }
+               },
+               "label": "Moon icon",
+               "classes": [
+                "hide-in-dark"
+               ]
+              },
+              {
+               "el": "e-svg",
+               "icon": "sun",
+               "css": {
+                "desktop": {
+                 "width": "22px",
+                 "height": "22px",
+                 "color": "var(primary)"
+                }
+               },
+               "label": "Sun icon",
+               "classes": [
+                "hide-in-light"
+               ]
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "width": "44px",
+               "height": "44px",
+               "align-items": "center",
+               "justify-content": "center"
+              }
+             },
+             "classes": [
+              "theme-toggle"
+             ]
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Menu button",
+             "children": [
+              {
+               "el": "e-svg",
+               "icon": "menu",
+               "css": {
+                "desktop": {
+                 "width": "26px",
+                 "height": "26px",
+                 "color": "var(primary)"
+                }
+               },
+               "label": "Menu icon"
+              },
+              {
+               "el": "e-svg",
+               "icon": "close",
+               "css": {
+                "desktop": {
+                 "width": "26px",
+                 "height": "26px",
+                 "color": "var(primary)"
+                }
+               },
+               "label": "Close icon"
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "display": "none",
+               "width": "44px",
+               "height": "44px",
+               "align-items": "center",
+               "justify-content": "center"
+              }
+             },
+             "classes": [
+              "menu-toggle"
+             ],
+             "if": "menu"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "align-items": "center",
+             "width": "auto"
+            },
+            "mobile": {
+             "gap": "8px"
+            }
+           },
+           "if": "_dark_switch",
+           "classes": [
+            "gap-s"
            ]
           },
           {
@@ -3280,6 +4340,155 @@
          ],
          "classes": [
           "gap-s"
+         ],
+         "unless": "_dark_switch"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Actions",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{phone}",
+           "classes": [
+            "type-label"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(on-band)",
+             "margin": "0px"
+            },
+            "mobile": {
+             "display": "none"
+            },
+            "tablet": {
+             "display": "none"
+            }
+           },
+           "link": "{phone|tel}",
+           "label": "Phone",
+           "if": "phone"
+          },
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-primary",
+            "btn-sm",
+            "menu-links"
+           ],
+           "label": "Button",
+           "if": "cta"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Dark mode switch",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "moon",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(on-band)"
+              }
+             },
+             "label": "Moon icon",
+             "classes": [
+              "hide-in-dark"
+             ]
+            },
+            {
+             "el": "e-svg",
+             "icon": "sun",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(on-band)"
+              }
+             },
+             "label": "Sun icon",
+             "classes": [
+              "hide-in-light"
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "theme-toggle"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Menu button",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "menu",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(on-band)"
+              }
+             },
+             "label": "Menu icon"
+            },
+            {
+             "el": "e-svg",
+             "icon": "close",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(on-band)"
+              }
+             },
+             "label": "Close icon"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "display": "none",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "menu-toggle"
+           ],
+           "if": "menu"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "align-items": "center",
+           "width": "auto"
+          },
+          "mobile": {
+           "gap": "8px"
+          }
+         },
+         "if": "_dark_switch",
+         "classes": [
+          "gap-s"
          ]
         },
         {
@@ -3668,6 +4877,155 @@
          ],
          "classes": [
           "gap-s"
+         ],
+         "unless": "_dark_switch"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Actions",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{phone}",
+           "classes": [
+            "type-label"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(text)",
+             "margin": "0px"
+            },
+            "mobile": {
+             "display": "none"
+            },
+            "tablet": {
+             "display": "none"
+            }
+           },
+           "link": "{phone|tel}",
+           "label": "Phone",
+           "if": "phone"
+          },
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-primary",
+            "btn-sm",
+            "menu-links"
+           ],
+           "label": "Button",
+           "if": "cta"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Dark mode switch",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "moon",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Moon icon",
+             "classes": [
+              "hide-in-dark"
+             ]
+            },
+            {
+             "el": "e-svg",
+             "icon": "sun",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Sun icon",
+             "classes": [
+              "hide-in-light"
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "theme-toggle"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Menu button",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "menu",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Menu icon"
+            },
+            {
+             "el": "e-svg",
+             "icon": "close",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Close icon"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "display": "none",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "menu-toggle"
+           ],
+           "if": "menu"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "align-items": "center",
+           "width": "auto"
+          },
+          "mobile": {
+           "gap": "8px"
+          }
+         },
+         "if": "_dark_switch",
+         "classes": [
+          "gap-s"
          ]
         },
         {
@@ -4053,6 +5411,155 @@
           "cta",
           "menu"
          ],
+         "classes": [
+          "gap-s"
+         ],
+         "unless": "_dark_switch"
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Actions",
+         "children": [
+          {
+           "el": "e-paragraph",
+           "text": "{phone}",
+           "classes": [
+            "type-label"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(text)",
+             "margin": "0px"
+            },
+            "mobile": {
+             "display": "none"
+            },
+            "tablet": {
+             "display": "none"
+            }
+           },
+           "link": "{phone|tel}",
+           "label": "Phone",
+           "if": "phone"
+          },
+          {
+           "el": "button",
+           "link": "{cta}",
+           "classes": [
+            "btn-primary",
+            "btn-sm",
+            "menu-links"
+           ],
+           "label": "Button",
+           "if": "cta"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Dark mode switch",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "moon",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Moon icon",
+             "classes": [
+              "hide-in-dark"
+             ]
+            },
+            {
+             "el": "e-svg",
+             "icon": "sun",
+             "css": {
+              "desktop": {
+               "width": "22px",
+               "height": "22px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Sun icon",
+             "classes": [
+              "hide-in-light"
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "theme-toggle"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Menu button",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "menu",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Menu icon"
+            },
+            {
+             "el": "e-svg",
+             "icon": "close",
+             "css": {
+              "desktop": {
+               "width": "26px",
+               "height": "26px",
+               "color": "var(primary)"
+              }
+             },
+             "label": "Close icon"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "display": "none",
+             "width": "44px",
+             "height": "44px",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "menu-toggle"
+           ],
+           "if": "menu"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "align-items": "center",
+           "width": "auto"
+          },
+          "mobile": {
+           "gap": "8px"
+          }
+         },
+         "if": "_dark_switch",
          "classes": [
           "gap-s"
          ]

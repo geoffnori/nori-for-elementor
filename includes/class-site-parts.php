@@ -36,6 +36,7 @@ class Site_Parts {
 
 	public function register_hooks() {
 		add_action( 'wp', array( $this, 'maybe_take_over_theme' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'hide_unused_switch' ), 20 );
 	}
 
 	/** The names they get in Elementor (Theme Builder or Saved Templates). */
@@ -290,6 +291,34 @@ class Site_Parts {
 		}
 		$id = (int) ( ( (array) get_option( self::OPTION, array() ) )[ $type ] ?? 0 );
 		return $id && 'publish' === get_post_status( $id ) ? $id : 0;
+	}
+
+	/**
+	 * CSS for a header made while Dark Mode was on, once it's off: its light/dark button would do nothing
+	 * and both logos would show. Only inside the header Nori made; the header itself isn't changed, so
+	 * everything is back when Dark Mode is switched on again. '' when there's nothing to hide.
+	 */
+	public function unused_switch_css() {
+		$id = (int) ( ( (array) get_option( self::OPTION, array() ) )['header'] ?? 0 );
+		if ( ! $id || Plugin::instance()->modules->is_enabled( 'dark-mode' ) ) {
+			return '';
+		}
+		$other = 'dark' === Design::base() ? 'hide-in-dark-np' : 'hide-in-light-np';
+		return ".elementor-{$id} .theme-toggle-np,.elementor-{$id} .{$other}{display:none!important}";
+	}
+
+	public function hide_unused_switch() {
+		// In Elementor's editor the button stays visible, so it can be selected or deleted.
+		if ( isset( $_GET['elementor-preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only check of Elementor's preview flag.
+			return;
+		}
+		$css = $this->unused_switch_css();
+		if ( '' === $css ) {
+			return;
+		}
+		wp_register_style( 'nori-fe-header-switch', false, array(), NORI_FE_VERSION );
+		wp_enqueue_style( 'nori-fe-header-switch' );
+		wp_add_inline_style( 'nori-fe-header-switch', $css );
 	}
 
 	public function maybe_take_over_theme() {

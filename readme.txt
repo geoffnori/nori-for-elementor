@@ -5,7 +5,7 @@ Tags: elementor, atomic, global classes, animations, design system
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.28.0
+Stable tag: 0.29.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,8 +31,9 @@ See every class, module and page template, with live demos, at [noriforelement.c
 
 * Ten styles to pick from: Studio (quiet and editorial, with large type, lots of white space and hairline rules), Bento (friendly and bold, with rounded tiles in mixed sizes and whole tiles in your accent color), Billboard (poster-sized type and full-width video, with your name across the page and the video playing inside the letters), Lens (refined and full width, with headlines that rise in word by word and a video that opens to the full screen as you scroll), Punch (bold and playful, with thick outlines, a tilted sticker and a ticker of your services), Bloom (soft and warm, with an arch-topped photo, rounded panels and pill buttons), Ledger (tidy and businesslike, with a contact strip, a left rail that labels each section and ruled rows), Field (rugged and outdoorsy, with a dark hero, a pennant badge and a signpost note), Pinboard (handmade and personal, with taped photos, pinned index cards and sticky notes) and Window (modern and app-like, with app windows, quick links and your services as tabs).
 * Seventy ready-made pages, seven in each style: Home, Services, About, Our work, Pricing, Book and Contact, shown as a grid of screenshots. One click makes a draft page with sample text.
-* Pages are built from sixteen sections (hero, services, about, steps, pricing, booking, numbers, logos, reviews, team, gallery, questions, call to action, contact and more), made of ordinary Atomic elements and Nori classes, so you can change anything in Elementor. Colors and type follow your brand preset and type scale, in light and dark mode.
-* A site header and footer for the whole site, in any style: in Elementor Pro's Theme Builder when you have Pro, or as Elementor templates Nori shows on every page with the Hello Elementor theme. Edit them once and every page changes.
+* Pages are built from seventeen sections (hero, services, about, steps, pricing, booking, numbers, logos, reviews, team, gallery, questions, call to action, contact, contact form and more), made of ordinary Atomic elements and Nori classes, so you can change anything in Elementor. Colors and type follow your brand preset and type scale, in light and dark mode.
+* A site header and footer for the whole site, in any style: in Elementor Pro's Theme Builder when you have Pro, or as Elementor templates Nori shows on every page with the Hello Elementor theme. Edit them once and every page changes. When Dark Mode is on, a header you make has a light/dark button.
+* A contact form section (name, email, phone and message) made of Elementor Pro's own form fields, which emails the address you give it. Without Elementor Pro the section shows an email button instead.
 
 **Built for MCP**
 
@@ -57,7 +58,7 @@ Switch on only what you need. Every module has a live preview and settings in WP
 * Faded Carousel: an endless carousel from any flexbox, with the center slides in full and faded ones peeking in at the sides. Autoplay, drag, swipe and arrow keys. Use it on every screen size, or only on tablet and mobile so desktop keeps your layout
 * Video Carousel: an endless carousel of self-hosted, YouTube or Vimeo videos with arrows and a play button; only the center video plays. Arrow and play button styles, sizes and colors are yours to set, and the colors are Elementor variables too
 * Button: Ripple Fill, Button: Border Glow, Button: Sliding Underline, Button: Gradient Shift (a sliding five-color gradient, filled or as an outline) and Button: Text Roll (text and icon roll up on hover)
-* Dark Mode: a light/dark switch for visitors (theme-toggle-np on any button). Everything that uses Nori's color variables follows, it remembers the choice without cookies, never flashes the light page, and the Elementor editor always stays light. Your own Elementor colors can get a dark version too
+* Dark Mode: a light/dark switch for visitors (built into the headers Nori makes while it's on, or theme-toggle-np on any button). Everything that uses Nori's color variables follows, it remembers the choice without cookies, never flashes the light page, and the Elementor editor always stays light. Your own Elementor colors can get a dark version too
 * Accessibility enhancements (two-tone focus ring, labels for icon-only links)
 * Form Spam Protection: stops spam without a CAPTCHA, on Elementor Pro forms and Atomic forms: an invisible honeypot, a signed one-time pass checked by your server, a too-fast-to-be-human check, optional rate and link limits, a test mode, and a log of what was blocked
 * HubSpot Bridge: send Atomic form entries straight to a HubSpot form. Paste the HubSpot embed code; Nori reads the form's fields, gives you a class for your Atomic form and tells you which fields it needs
@@ -134,6 +135,13 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 
 == Changelog ==
 
+= 0.29.0 =
+* New: Headers in all ten styles have a light/dark button when they're made with the Dark Mode module on. Headers you already have aren't changed: make the header again to add it, or put theme-toggle-np on any button.
+* New: A Contact form section in all ten styles, made of Elementor Pro's own form fields (name, email, phone and message), which emails the address you give it. Without Elementor Pro it shows an email button instead.
+* New: The Contact section's "Call us" button and "Hours" title can have your own words.
+* Fixed: In a header Nori made with a logo for dark mode, both logos showed after Dark Mode was switched off. Now only the right one shows, and the light/dark button is hidden until Dark Mode is on again.
+* Fixed: In new Pinboard pages, the hero's sticky note no longer covers the photo's caption.
+
 = 0.28.0 =
 * New: Six more page template styles, each with all seven pages and a site header and footer: Punch (bold and playful, thick outlines and a tilted sticker), Bloom (soft and warm, arch-topped photo and rounded panels), Ledger (tidy and businesslike, a left rail and ruled rows), Field (rugged and outdoorsy, a dark hero and a pennant badge), Pinboard (handmade, taped photos and sticky notes) and Window (modern and app-like, app windows and services as tabs). That makes 70 ready-made pages in ten styles.
 * Improved: nori/list-templates takes an optional style, and its full answer is shorter (it no longer lists each page's sections).
@@ -182,17 +190,5 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 
 = 0.24.2 =
 * Improved: Clearer readme wording for Nori's MCP abilities.
-
-= 0.24.1 =
-* Fixed: On phones a long email address in the site footer no longer runs into the Hours column: the contact details get the footer's full width, in all four styles.
-
-= 0.24.0 =
-* Improved: MCP capabilities: nori/apply-brand takes colors: a style guide's exact colors (page background, cards, borders, muted text and the rest), which replace the worked-out values, so builds no longer need the Colors screen for exact colors.
-
-= 0.23.1 =
-* Fixed: Clearer description of Nori's abilities in the WordPress Abilities API.
-
-= 0.23.0 =
-* Changed: nori/site-status is read only: it reports which versions of WordPress, PHP, Elementor, Elementor Pro, Hello Elementor and Nori the site runs.
 
 Older versions: https://noriforelement.com/changelog.html

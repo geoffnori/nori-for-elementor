@@ -80,6 +80,16 @@
    "label": "Schedule button",
    "type": "link",
    "help": "A button to a live schedule or booking page, shown with the hours."
+  },
+  "call_label": {
+   "label": "Call button",
+   "type": "text",
+   "help": "The words on the button that calls phone, like Call or text. Call us when empty."
+  },
+  "hours_label": {
+   "label": "Hours title",
+   "type": "text",
+   "help": "The small title over the hours, like When we teach. Hours when empty. Studio, Billboard and Lens show the hours without a title."
   }
  },
  "variants": {
@@ -312,13 +322,26 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-secondary"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
                "classes": [
                 "btn-secondary"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -497,13 +520,26 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-secondary"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
                "classes": [
                 "btn-secondary"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -857,6 +893,19 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-pill"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -864,7 +913,8 @@
                 "btn-primary",
                 "btn-pill"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -925,6 +975,20 @@
            "children": [
             {
              "el": "e-paragraph",
+             "text": "{hours_label}",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(on-accent)",
+               "margin": "0px"
+              }
+             },
+             "if": "hours_label"
+            },
+            {
+             "el": "e-paragraph",
              "text": "Hours",
              "classes": [
               "type-overline"
@@ -934,7 +998,8 @@
                "color": "var(on-accent)",
                "margin": "0px"
               }
-             }
+             },
+             "unless": "hours_label"
             },
             {
              "each": "hours",
@@ -1355,6 +1420,20 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg",
+                "btn-sharp"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -1363,7 +1442,8 @@
                 "btn-lg",
                 "btn-sharp"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -1531,6 +1611,20 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg",
+                "btn-sharp"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -1539,7 +1633,8 @@
                 "btn-lg",
                 "btn-sharp"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -1968,6 +2063,20 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg",
+                "btn-pill"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -1976,7 +2085,8 @@
                 "btn-lg",
                 "btn-pill"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -2149,6 +2259,20 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg",
+                "btn-pill"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -2157,7 +2281,8 @@
                 "btn-lg",
                 "btn-pill"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -2669,6 +2794,31 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg"
+               ],
+               "label": "Call",
+               "css": {
+                "desktop": {
+                 "border-width": {
+                  "block-start": "2px",
+                  "inline-end": "4px",
+                  "block-end": "4px",
+                  "inline-start": "2px"
+                 },
+                 "border-style": "solid",
+                 "border-color": "var(primary)"
+                }
+               },
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -2688,7 +2838,8 @@
                  "border-style": "solid",
                  "border-color": "var(primary)"
                 }
-               }
+               },
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -2856,6 +3007,31 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg"
+               ],
+               "label": "Call",
+               "css": {
+                "desktop": {
+                 "border-width": {
+                  "block-start": "2px",
+                  "inline-end": "4px",
+                  "block-end": "4px",
+                  "inline-start": "2px"
+                 },
+                 "border-style": "solid",
+                 "border-color": "var(primary)"
+                }
+               },
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -2875,7 +3051,8 @@
                  "border-style": "solid",
                  "border-color": "var(primary)"
                 }
-               }
+               },
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -2955,6 +3132,21 @@
              "children": [
               {
                "el": "e-paragraph",
+               "text": "{hours_label}",
+               "classes": [
+                "type-overline"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(on-accent)",
+                 "margin": "0px",
+                 "opacity": "70%"
+                }
+               },
+               "if": "hours_label"
+              },
+              {
+               "el": "e-paragraph",
                "text": "Hours",
                "classes": [
                 "type-overline"
@@ -2965,7 +3157,8 @@
                  "margin": "0px",
                  "opacity": "70%"
                 }
-               }
+               },
+               "unless": "hours_label"
               },
               {
                "el": "e-flexbox",
@@ -3440,6 +3633,20 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg",
+                "btn-pill"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -3448,7 +3655,8 @@
                 "btn-lg",
                 "btn-pill"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -3592,6 +3800,20 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg",
+                "btn-pill"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -3600,7 +3822,8 @@
                 "btn-lg",
                 "btn-pill"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -3661,6 +3884,21 @@
              "children": [
               {
                "el": "e-paragraph",
+               "text": "{hours_label}",
+               "classes": [
+                "type-overline"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(on-accent)",
+                 "margin": "0px",
+                 "opacity": "70%"
+                }
+               },
+               "if": "hours_label"
+              },
+              {
+               "el": "e-paragraph",
                "text": "Hours",
                "classes": [
                 "type-overline"
@@ -3671,7 +3909,8 @@
                  "margin": "0px",
                  "opacity": "70%"
                 }
-               }
+               },
+               "unless": "hours_label"
               },
               {
                "el": "e-flexbox",
@@ -4136,6 +4375,20 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg",
+                "btn-sharp"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -4144,7 +4397,8 @@
                 "btn-lg",
                 "btn-sharp"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -4285,6 +4539,20 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg",
+                "btn-sharp"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -4293,7 +4561,8 @@
                 "btn-lg",
                 "btn-sharp"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -4355,6 +4624,21 @@
              "children": [
               {
                "el": "e-paragraph",
+               "text": "{hours_label}",
+               "classes": [
+                "type-overline"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(on-band)",
+                 "margin": "0px",
+                 "opacity": "70%"
+                }
+               },
+               "if": "hours_label"
+              },
+              {
+               "el": "e-paragraph",
                "text": "Hours",
                "classes": [
                 "type-overline"
@@ -4365,7 +4649,8 @@
                  "margin": "0px",
                  "opacity": "70%"
                 }
-               }
+               },
+               "unless": "hours_label"
               },
               {
                "el": "e-flexbox",
@@ -4872,6 +5157,19 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -4879,7 +5177,8 @@
                 "btn-primary",
                 "btn-lg"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -5026,6 +5325,19 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -5033,7 +5345,8 @@
                 "btn-primary",
                 "btn-lg"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -5100,6 +5413,21 @@
              "children": [
               {
                "el": "e-paragraph",
+               "text": "{hours_label}",
+               "classes": [
+                "type-overline"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(on-band)",
+                 "margin": "0px",
+                 "opacity": "70%"
+                }
+               },
+               "if": "hours_label"
+              },
+              {
+               "el": "e-paragraph",
                "text": "Hours",
                "classes": [
                 "type-overline"
@@ -5110,7 +5438,8 @@
                  "margin": "0px",
                  "opacity": "70%"
                 }
-               }
+               },
+               "unless": "hours_label"
               },
               {
                "el": "e-flexbox",
@@ -5564,6 +5893,19 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -5571,7 +5913,8 @@
                 "btn-primary",
                 "btn-lg"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -5731,6 +6074,19 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -5738,7 +6094,8 @@
                 "btn-primary",
                 "btn-lg"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -5805,6 +6162,21 @@
              "children": [
               {
                "el": "e-paragraph",
+               "text": "{hours_label}",
+               "classes": [
+                "type-overline"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(on-accent)",
+                 "margin": "0px",
+                 "opacity": "70%"
+                }
+               },
+               "if": "hours_label"
+              },
+              {
+               "el": "e-paragraph",
                "text": "Hours",
                "classes": [
                 "type-overline"
@@ -5815,7 +6187,8 @@
                  "margin": "0px",
                  "opacity": "70%"
                 }
-               }
+               },
+               "unless": "hours_label"
               },
               {
                "el": "e-flexbox",
@@ -6264,6 +6637,19 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -6271,7 +6657,8 @@
                 "btn-primary",
                 "btn-lg"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -6413,6 +6800,19 @@
               {
                "el": "button",
                "link": {
+                "label": "{call_label}",
+                "url": "{phone|tel}"
+               },
+               "classes": [
+                "btn-primary",
+                "btn-lg"
+               ],
+               "label": "Call",
+               "if": "call_label"
+              },
+              {
+               "el": "button",
+               "link": {
                 "label": "Call us",
                 "url": "{phone|tel}"
                },
@@ -6420,7 +6820,8 @@
                 "btn-primary",
                 "btn-lg"
                ],
-               "label": "Call"
+               "label": "Call",
+               "unless": "call_label"
               },
               {
                "el": "button",
@@ -6482,6 +6883,21 @@
              "children": [
               {
                "el": "e-paragraph",
+               "text": "{hours_label}",
+               "classes": [
+                "type-overline"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px",
+                 "opacity": "70%"
+                }
+               },
+               "if": "hours_label"
+              },
+              {
+               "el": "e-paragraph",
                "text": "Hours",
                "classes": [
                 "type-overline"
@@ -6492,7 +6908,8 @@
                  "margin": "0px",
                  "opacity": "70%"
                 }
-               }
+               },
+               "unless": "hours_label"
               },
               {
                "el": "e-flexbox",

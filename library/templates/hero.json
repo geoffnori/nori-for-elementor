@@ -4675,7 +4675,135 @@
                 ]
                }
               }
-             }
+             },
+             "unless": "highlight_title"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Photo",
+             "children": [
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Tape",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "30px",
+                 "position": "absolute",
+                 "width": "110px",
+                 "background": "var(accent)",
+                 "opacity": "80%",
+                 "z-index": "2",
+                 "inset-block-start": "-14px",
+                 "inset-inline-start": "50%",
+                 "margin": {
+                  "block-start": "0px",
+                  "block-end": "0px",
+                  "inline-start": "-55px",
+                  "inline-end": "0px"
+                 },
+                 "transform": {
+                  "transform-functions": [
+                   {
+                    "$$type": "transform-rotate",
+                    "x": "0deg",
+                    "y": "0deg",
+                    "z": "-4deg"
+                   }
+                  ]
+                 }
+                }
+               }
+              },
+              {
+               "el": "e-image",
+               "image": "{image}",
+               "label": "Image",
+               "css": {
+                "desktop": {
+                 "width": "100%",
+                 "object-fit": "cover",
+                 "height": "440px"
+                },
+                "mobile": {
+                 "height": "260px"
+                }
+               }
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{trust_line}",
+               "classes": [
+                "type-lead"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": {
+                  "block-start": "0px",
+                  "block-end": "0px",
+                  "inline-start": "186px",
+                  "inline-end": "0px"
+                 },
+                 "font-family": "Caveat",
+                 "font-weight": "700",
+                 "font-size": "26px",
+                 "line-height": "1.1em",
+                 "text-align": "center",
+                 "padding": {
+                  "block-start": "8px",
+                  "block-end": "2px",
+                  "inline-start": "0px",
+                  "inline-end": "0px"
+                 }
+                },
+                "mobile": {
+                 "margin": {
+                  "block-start": "0px",
+                  "block-end": "0px",
+                  "inline-start": "142px",
+                  "inline-end": "0px"
+                 }
+                }
+               },
+               "if": "trust_line"
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": {
+                "block-start": "12px",
+                "block-end": "12px",
+                "inline-start": "12px",
+                "inline-end": "12px"
+               },
+               "flex-direction": "column",
+               "background": "var(background)",
+               "position": "relative",
+               "gap": "0px",
+               "box-shadow": [
+                {
+                 "hOffset": "0px",
+                 "vOffset": "16px",
+                 "blur": "28px",
+                 "spread": "-16px",
+                 "color": "rgba(0, 0, 0, 0.45)"
+                }
+               ],
+               "transform": {
+                "transform-functions": [
+                 {
+                  "$$type": "transform-rotate",
+                  "x": "0deg",
+                  "y": "0deg",
+                  "z": "3deg"
+                 }
+                ]
+               }
+              }
+             },
+             "if": "highlight_title"
             },
             {
              "el": "e-flexbox",

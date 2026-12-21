@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Templates {
 
 	/** Element types a template may use. */
-	const ELEMENTS = array( 'e-flexbox', 'e-div-block', 'e-grid', 'e-heading', 'e-paragraph', 'e-svg', 'e-image', 'e-divider', 'e-accordion', 'e-accordion-item', 'e-accordion-item-header', 'e-accordion-item-title', 'e-accordion-item-icon', 'e-accordion-item-content', 'e-background-video', 'e-background-video-content', 'e-background-video-controls', 'e-background-video-play', 'e-background-video-pause', 'e-tabs', 'e-tabs-menu', 'e-tab', 'e-tabs-content-area', 'e-tab-content' );
+	const ELEMENTS = array( 'e-flexbox', 'e-div-block', 'e-grid', 'e-heading', 'e-paragraph', 'e-svg', 'e-image', 'e-divider', 'e-accordion', 'e-accordion-item', 'e-accordion-item-header', 'e-accordion-item-title', 'e-accordion-item-icon', 'e-accordion-item-content', 'e-background-video', 'e-background-video-content', 'e-background-video-controls', 'e-background-video-play', 'e-background-video-pause', 'e-tabs', 'e-tabs-menu', 'e-tab', 'e-tabs-content-area', 'e-tab-content', 'e-form', 'e-form-label', 'e-form-input', 'e-form-textarea', 'e-form-submit-button', 'e-form-success-message', 'e-form-error-message' );
 
 	/** The sample loop the page templates' video sections start with (slot value "sample"). */
 	const SAMPLE_VIDEO = 'assets/templates/sample-loop.mp4';
@@ -37,6 +37,8 @@ class Templates {
 	const TEXT_PROP = array(
 		'e-heading'   => 'title',
 		'e-paragraph' => 'paragraph',
+		'e-form-label' => 'text',
+		'e-form-submit-button' => 'text',
 	);
 
 	/** @var Library */
@@ -461,7 +463,14 @@ class Templates {
 			'_samples'     => ( $args['samples'] ?? true ) ? '1' : '',
 			// The booking section's button when no cta is given.
 			'_book_online' => __( 'Book online', 'nori-for-elementor' ),
+			// The header's light/dark button: only on a site whose visitors can switch, so making a header never switches Dark Mode on.
+			'_dark_switch' => Plugin::instance()->modules->is_enabled( 'dark-mode' ) ? '1' : '',
 		);
+
+		if ( false !== strpos( (string) wp_json_encode( $tree ), '"e-form"' ) ) {
+			$scope['_uid']  = substr( self::new_id(), 0, 5 );
+			$scope['_form'] = $this->form_ready( $values['email'] ?? '' ) ? '1' : '';
+		}
 
 		// Classes and variables first, so references point at real Elementor ids. A first pass finds
 		// the classes on the parts that will show: a part left out by "if" adds no class to the site.
@@ -503,6 +512,33 @@ class Templates {
 			'classes'  => array_keys( $class_keys ),
 			'warnings' => array_merge( $prepared, $this->notes ),
 		);
+	}
+
+	/**
+	 * Whether a message form can be made: Elementor Pro's Atomic form fields are there (its forms work
+	 * without a license too) and there's a real address to send to. Elementor falls back to WordPress's
+	 * admin email without one, so a form is never made that way. Says why in the notes when not.
+	 */
+	private function form_ready( $email ) {
+		foreach ( array( 'e-form', 'e-form-label', 'e-form-input', 'e-form-textarea', 'e-form-submit-button', 'e-form-success-message', 'e-form-error-message' ) as $type ) {
+			$class = $this->element_class( $type );
+			// Without Pro, Elementor registers a stand-in for e-form that only advertises it.
+			if ( ! $class || ( 'e-form' === $type && ! isset( $class::get_props_schema()['email'] ) ) ) {
+				$this->notes[] = __( 'The contact form needs Elementor Pro 4 (its Atomic form elements), so this section has an email button instead. With Elementor Pro active, make the section again.', 'nori-for-elementor' );
+				return false;
+			}
+		}
+		if ( ! is_email( (string) $email ) ) {
+			$this->notes[] = __( 'The contact form was left out: email must be one full address, like hello@yourbusiness.com. The section has an email button instead.', 'nori-for-elementor' );
+			return false;
+		}
+		if ( preg_match( '/@example\.(com|org|net)$/i', (string) $email ) ) {
+			$this->notes[] = __( 'The contact form sends to a sample address (example.com), so nobody gets the messages. Put the business\'s own address in the form\'s Email settings, or give email.', 'nori-for-elementor' );
+		} else {
+			/* translators: %s: email address. */
+			$this->notes[] = sprintf( __( 'The contact form emails each message to %s. Send a test message once the page is published, and switch on Form Spam Protection to keep bots out.', 'nori-for-elementor' ), $email );
+		}
+		return true;
 	}
 
 	/** What an "each" repeats: one node, or a list of them (for example a linked and a plain version, each with "if"). */
@@ -1059,7 +1095,7 @@ class Templates {
 	}
 
 	private function is_widget( $type ) {
-		return in_array( $type, array( 'e-heading', 'e-paragraph', 'e-svg', 'e-image', 'e-divider' ), true );
+		return in_array( $type, array( 'e-heading', 'e-paragraph', 'e-svg', 'e-image', 'e-divider', 'e-form-label', 'e-form-input', 'e-form-textarea', 'e-form-submit-button' ), true );
 	}
 
 	/** @return string|null The Elementor class for an element type. */
