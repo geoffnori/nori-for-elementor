@@ -377,6 +377,9 @@ class Transfer {
 
 		// The type scale, before classes, so type classes are added (or updated) on the imported scale.
 		if ( $plan['type_scale'] ) {
+			if ( Plugin::atomic_available() ) {
+				$this->plugin->classes->relink_type_classes(); // While the saved scale is still the one they're on.
+			}
 			update_option( Design::TYPE_OPTION, $data['design']['type_scale'] );
 			$this->plugin->library->reload_classes();
 			if ( Plugin::atomic_available() ) {

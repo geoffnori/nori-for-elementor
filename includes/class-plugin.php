@@ -162,6 +162,7 @@ class Plugin {
 		if ( self::atomic_available() ) {
 			$this->classes->apply_renames();
 			$this->classes->remove_retired();
+			$this->classes->relink_type_classes();
 			$this->classes->upgrade_untouched();
 			$this->classes->detach_deleted_variables();
 			$this->classes->apply_order();

@@ -97,7 +97,11 @@
          "css": {
           "desktop": {
            "width": "auto",
-           "max-height": "40px"
+           "max-height": "40px",
+           "max-width": "330px"
+          },
+          "mobile": {
+           "max-width": "190px"
           }
          }
         },
@@ -113,7 +117,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }
@@ -142,7 +150,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }
@@ -638,7 +650,11 @@
          "css": {
           "desktop": {
            "width": "auto",
-           "max-height": "36px"
+           "max-height": "36px",
+           "max-width": "330px"
+          },
+          "mobile": {
+           "max-width": "190px"
           }
          }
         },
@@ -654,7 +670,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "36px"
+             "max-height": "36px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }
@@ -683,7 +703,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "36px"
+             "max-height": "36px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }
@@ -1201,7 +1225,11 @@
          "css": {
           "desktop": {
            "width": "auto",
-           "max-height": "40px"
+           "max-height": "40px",
+           "max-width": "330px"
+          },
+          "mobile": {
+           "max-width": "190px"
           }
          }
         },
@@ -1217,7 +1245,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }
@@ -1246,7 +1278,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }
@@ -1743,7 +1779,11 @@
          "css": {
           "desktop": {
            "width": "auto",
-           "max-height": "40px"
+           "max-height": "40px",
+           "max-width": "330px"
+          },
+          "mobile": {
+           "max-width": "190px"
           }
          }
         },
@@ -1759,7 +1799,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }
@@ -1788,7 +1832,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }
@@ -2283,7 +2331,11 @@
          "css": {
           "desktop": {
            "width": "auto",
-           "max-height": "40px"
+           "max-height": "40px",
+           "max-width": "330px"
+          },
+          "mobile": {
+           "max-width": "190px"
           }
          }
         },
@@ -2299,7 +2351,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }
@@ -2328,7 +2384,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }
@@ -2852,7 +2912,11 @@
          "css": {
           "desktop": {
            "width": "auto",
-           "max-height": "40px"
+           "max-height": "40px",
+           "max-width": "330px"
+          },
+          "mobile": {
+           "max-width": "190px"
           }
          }
         },
@@ -2868,7 +2932,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }
@@ -2897,7 +2965,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }
@@ -3490,7 +3562,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           },
@@ -3506,7 +3582,11 @@
              "css": {
               "desktop": {
                "width": "auto",
-               "max-height": "40px"
+               "max-height": "40px",
+               "max-width": "330px"
+              },
+              "mobile": {
+               "max-width": "190px"
               }
              }
             }
@@ -3535,7 +3615,11 @@
              "css": {
               "desktop": {
                "width": "auto",
-               "max-height": "40px"
+               "max-height": "40px",
+               "max-width": "330px"
+              },
+              "mobile": {
+               "max-width": "190px"
               }
              }
             }
@@ -4099,7 +4183,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           },
@@ -4115,7 +4203,11 @@
              "css": {
               "desktop": {
                "width": "auto",
-               "max-height": "40px"
+               "max-height": "40px",
+               "max-width": "330px"
+              },
+              "mobile": {
+               "max-width": "190px"
               }
              }
             }
@@ -4144,7 +4236,11 @@
              "css": {
               "desktop": {
                "width": "auto",
-               "max-height": "40px"
+               "max-height": "40px",
+               "max-width": "330px"
+              },
+              "mobile": {
+               "max-width": "190px"
               }
              }
             }
@@ -4657,7 +4753,11 @@
          "css": {
           "desktop": {
            "width": "auto",
-           "max-height": "40px"
+           "max-height": "40px",
+           "max-width": "330px"
+          },
+          "mobile": {
+           "max-width": "190px"
           }
          }
         },
@@ -4673,7 +4773,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }
@@ -4702,7 +4806,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }
@@ -5193,7 +5301,11 @@
          "css": {
           "desktop": {
            "width": "auto",
-           "max-height": "40px"
+           "max-height": "40px",
+           "max-width": "330px"
+          },
+          "mobile": {
+           "max-width": "190px"
           }
          }
         },
@@ -5209,7 +5321,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }
@@ -5238,7 +5354,11 @@
            "css": {
             "desktop": {
              "width": "auto",
-             "max-height": "40px"
+             "max-height": "40px",
+             "max-width": "330px"
+            },
+            "mobile": {
+             "max-width": "190px"
             }
            }
           }

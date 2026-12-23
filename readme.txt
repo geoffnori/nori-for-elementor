@@ -5,7 +5,7 @@ Tags: elementor, atomic, global classes, animations, design system
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.29.0
+Stable tag: 0.30.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -135,6 +135,14 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 
 == Changelog ==
 
+= 0.30.0 =
+* New: In Studio's Services list and the short features sections, a service with its own link is clickable as a whole and shows an arrow. Studio services without a link no longer show one.
+* New: The nori-apply-brand MCP tool takes second_colors, so you can choose the dark mode colors yourself, like a deep navy instead of near-black.
+* New: Heading weight 400 in the type scale, for display fonts that come in one weight.
+* Improved: In new headers, a wide logo is kept to 330px (190px on phones), so it no longer pushes the phone number and buttons onto a second row on most screens. It keeps its proportions, and headers you already have aren't changed.
+* Fixed: Reviews sections in Studio, Billboard and Lens show all six reviews. They left out any after the fourth.
+* Fixed: After deleting and reinstalling Nori, changing the type scale updates your type classes again. Classes you edited in Elementor are still left alone.
+
 = 0.29.0 =
 * New: Headers in all ten styles have a light/dark button when they're made with the Dark Mode module on. Headers you already have aren't changed: make the header again to add it, or put theme-toggle-np on any button.
 * New: A Contact form section in all ten styles, made of Elementor Pro's own form fields (name, email, phone and message), which emails the address you give it. Without Elementor Pro it shows an email button instead.
@@ -172,23 +180,5 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 * Fixed: MCP capabilities never fill an email slot with WordPress's admin email (on a copied site that was whoever set it up, not the business): give the business's email, or the slot stays empty.
 * Fixed: Review avatars skip "and", "&" and "+", so "Tom and Shelley" shows TS.
 * Improved: MCP capabilities: nori/create-page notes when Bento reviews leave a short last row (3 or 6 fill the rows).
-
-= 0.25.0 =
-* New: MCP capabilities: nori/set-seo takes business details (business type, phone, founding year, license, areas served, hours, address and profiles) and shows them to search engines as LocalBusiness structured data on Yoast SEO's Organization, and can switch on Yoast's llms.txt for AI search tools.
-
-= 0.24.5 =
-* Improved: Tested with Elementor 4.4 and WordPress 7.2.
-
-= 0.24.4 =
-* Improved: The readme and admin app link Nori's public source repository.
-
-= 0.24.3 =
-* Fixed: Sturdier MCP abilities: site setup, the modules list and page anchors handle a missing Elementor piece without an error.
-* Changed: The HubSpot Bridge's status in WP Admin shows test entries sent while logged in; visitors' entries still go to HubSpot as before.
-* Changed: Setting the site logo sets WordPress's custom logo only.
-* Improved: The readme links the source code and Lenis's source.
-
-= 0.24.2 =
-* Improved: Clearer readme wording for Nori's MCP abilities.
 
 Older versions: https://noriforelement.com/changelog.html

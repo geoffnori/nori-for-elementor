@@ -622,6 +622,96 @@ class Classes_Sync {
 		}
 	}
 
+	/**
+	 * After Nori was deleted and installed again, its type classes are still in Elementor but Nori's
+	 * record of them, and the type scale they're on, are gone: they'd all look edited, and a new scale
+	 * would skip them. Find the scale most of them are on, and link the ones that match it exactly.
+	 * Never changes a class; anything that doesn't match counts as the owner's edit, as before.
+	 *
+	 * @return string[] Keys that were linked.
+	 */
+	public function relink_type_classes() {
+		$scales   = Design::type_styles();
+		$recorded = false;
+		$unknown  = array();
+		foreach ( array_keys( $scales ) as $key ) {
+			$record = State::get( 'classes', $key );
+			if ( ! empty( $record['default_fp'] ) ) {
+				$recorded = true;
+			} else {
+				$unknown[] = $key;
+			}
+		}
+		if ( ! $unknown ) {
+			return array();
+		}
+		$status = $this->status();
+		if ( is_wp_error( $status ) ) {
+			return array();
+		}
+		$ids = array();
+		foreach ( $unknown as $key ) {
+			if ( ! empty( $status[ $key ]['id'] ) ) {
+				$ids[ $key ] = $status[ $key ]['id'];
+			}
+		}
+		$stored = $ids ? $this->api->get_classes( array_values( $ids ) ) : array();
+		if ( ! $stored || is_wp_error( $stored ) ) {
+			return array();
+		}
+		$fps = array();
+		foreach ( $ids as $key => $id ) {
+			if ( ! empty( $stored[ $id ] ) ) {
+				$fps[ $key ] = State::fingerprint( $stored[ $id ]['variants'] ?? array() );
+			}
+		}
+
+		// Classes Nori does have a record of are on the saved scale, so only that one counts then.
+		$current    = Design::type_settings();
+		$candidates = array( $current );
+		if ( ! $recorded ) {
+			foreach ( range( 12, 24 ) as $base ) {
+				foreach ( array_keys( Design::RATIOS ) as $ratio ) {
+					foreach ( Design::WEIGHTS as $weight ) {
+						$candidates[] = array( 'base' => $base, 'ratio' => (string) $ratio, 'weight' => $weight );
+					}
+				}
+			}
+		}
+		$best    = array();
+		$scale   = $current;
+		$default = array(); // Fingerprints of defaults already worked out: many scales share a class's styles.
+		foreach ( $candidates as $candidate ) {
+			$match  = array();
+			$styles = Design::type_styles( $candidate );
+			foreach ( $fps as $key => $fp ) {
+				$hash = md5( (string) wp_json_encode( $styles[ $key ] ) );
+				if ( ! isset( $default[ $hash ] ) ) {
+					$default[ $hash ] = State::fingerprint( $this->default_variants( array( 'styles' => $styles[ $key ] ) ) );
+				}
+				if ( $default[ $hash ] === $fp ) {
+					$match[ $key ] = $fp;
+				}
+			}
+			if ( count( $match ) > count( $best ) ) {
+				$best  = $match;
+				$scale = $candidate;
+			}
+		}
+		// One or two matches could be chance (body text set to 18px by hand is another scale's body class).
+		if ( ! $recorded && ( count( $best ) < 3 || count( $best ) * 2 <= count( $fps ) ) ) {
+			return array();
+		}
+		if ( $best && $scale !== $current ) {
+			update_option( Design::TYPE_OPTION, $scale );
+			$this->library->reload_classes();
+		}
+		foreach ( $best as $key => $fp ) {
+			State::set( 'classes', $key, array( 'id' => $ids[ $key ], 'default_fp' => $fp, 'library_fp' => $fp, 'version' => NORI_FE_VERSION ) );
+		}
+		return array_keys( $best );
+	}
+
 	/** Variants that carry no styles at all count as nothing. */
 	private function without_empty( array $variants ) {
 		return array_values(

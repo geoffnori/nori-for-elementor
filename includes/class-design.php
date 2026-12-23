@@ -62,7 +62,7 @@ class Design {
 		'1.333' => 'Perfect fourth (1.333): bold headings',
 	);
 
-	const WEIGHTS = array( '500', '600', '700', '800' );
+	const WEIGHTS = array( '400', '500', '600', '700', '800' );
 
 	/**
 	 * key, step on the scale, line height, letter spacing (em), weight ("h" = heading weight), transform.

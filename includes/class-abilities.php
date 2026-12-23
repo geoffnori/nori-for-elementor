@@ -220,7 +220,7 @@ class Abilities {
 			'nori/apply-brand',
 			array(
 				'label'               => __( 'Set the brand colors and site type', 'nori-for-elementor' ),
-				'description'         => __( 'Sets the eleven Nori color variables in Elementor from a brand preset, or from the business\'s own brand color (and optionally a dark ink color), with any exact colors from a style guide in colors, and sets what kind of site it is: light, light with a dark switch, dark, or dark with a light switch. The second version of each color (dark, or light on a dark site) is set too, and Dark Mode is switched on or off to match. Pages update right away, since every Nori class uses these variables.', 'nori-for-elementor' ),
+				'description'         => __( 'Sets the eleven Nori color variables in Elementor from a brand preset, or from the business\'s own brand color (and optionally a dark ink color), with any exact colors from a style guide in colors (and second_colors for the other side of a switch), and sets what kind of site it is: light, light with a dark switch, dark, or dark with a light switch. The second version of each color (dark, or light on a dark site) is set too, and Dark Mode is switched on or off to match. Pages update right away, since every Nori class uses these variables.', 'nori-for-elementor' ),
 				'category'            => self::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -247,7 +247,13 @@ class Abilities {
 						),
 						'colors'    => array(
 							'type'                 => 'object',
-							'description'          => __( 'Exact colors from the owner\'s style guide, as #RRGGBB, by Nori color: primary (headings), secondary, text, accent, on-accent (text on the accent), background (the page), surface (cards and tiles), line (borders), muted (quieter text), band (dark strips like the footer) and on-band. They replace the worked-out values for the site\'s own colors (the second set for a switch is still worked out). Give only the ones the style guide names.', 'nori-for-elementor' ),
+							'description'          => __( 'Exact colors from the owner\'s style guide, as #RRGGBB, by Nori color: primary (headings), secondary, text, accent, on-accent (text on the accent), background (the page), surface (cards and tiles), line (borders), muted (quieter text), band (dark strips like the footer) and on-band. They replace the worked-out values for the site\'s own colors (for the other side of a light/dark switch, see second_colors). Give only the ones the style guide names.', 'nori-for-elementor' ),
+							'properties'           => array_fill_keys( Design::COLOR_KEYS, array( 'type' => 'string', 'pattern' => '^#[0-9A-Fa-f]{6}$' ) ),
+							'additionalProperties' => false,
+						),
+						'second_colors' => array(
+							'type'                 => 'object',
+							'description'          => __( 'Exact colors for the other side of the light/dark switch, by the same names as colors: the dark mode colors on a light site, the light ones on a dark site. Anything left out is worked out from the brand color. Use it when the worked-out dark background doesn\'t suit the brand, like a deep navy instead of near-black. Check that text and muted read well on background and surface.', 'nori-for-elementor' ),
 							'properties'           => array_fill_keys( Design::COLOR_KEYS, array( 'type' => 'string', 'pattern' => '^#[0-9A-Fa-f]{6}$' ) ),
 							'additionalProperties' => false,
 						),
@@ -862,7 +868,7 @@ class Abilities {
 
 	/** What an AI connecting to Nori's MCP server is told first. */
 	public static function instructions() {
-		return __( 'Nori builds Elementor pages from ready-made templates and sets up the site\'s design system. Work in this order. 0. nori-site-status (read only; if Elementor Pro, Yoast SEO, the Hello Elementor theme or Elementor\'s Atomic editor is missing, tell the owner). 1. nori-list-templates (the ten styles, the page templates in each; once a style is picked, call it again with style set: that answer lists the sections on each of the style\'s pages;, sections and their content slots, brand presets, site types, what the site knows) and, if motion or effects come up, nori-list-modules. Pick one style for the whole site from what the business is and how the owner wants it to feel; no style is the default, and each style\'s description says who it suits: Studio is quiet and editorial (designers, consultants, premium services), Bento is friendly and bold with tiles (gyms, studios, agencies, modern local businesses), Billboard is poster-sized type with full-width video (the business name fills the width with video inside the letters, so it suits short names and good footage), Lens is refined and full width with video moments (restaurants, hotels, real estate), Punch is loud and playful with thick outlines (shops, food, kids, events), Bloom is soft and rounded (salons, spas, wellness, childcare, pets, bakeries, florists), Ledger is tidy and businesslike with square corners (accountants, lawyers, consultants, clinics, insurance, B2B), Field is rugged with a dark hero (landscaping, tree care, fencing, roofing, outdoor trades), Pinboard is handmade with taped photos and sticky notes (tutors, makers, cafés, crafts, one-person businesses) and Window is modern and app-like with tabs (plumbers, HVAC, cleaners, IT help, services booked online). Ledger and Field headers take a top_line (address and hours); the Window hero takes chips_heading and chips, quick links to the main services. Billboard and Lens have video slots: pass the value sample (an abstract loop that ships with Nori; with samples false a video slot you leave out stays empty) unless the owner has their own clip: add it with nori-add-image (MP4 or WebM) and pass its id, or pass the https address of their MP4. 2. nori-add-image for the owner\'s logo with use_as logo and use_as site_icon (the favicon), and an image for every image slot: the owner\'s photos, or images you generate that show the work or the place, never people posing as the business\'s staff or customers. Never leave a placeholder image; leave out a section that needs photos you can\'t provide (like team). 3. nori-site-setup with starter true, the site title and tagline, the logo id, and header_footer with that style and the business\'s menu, phone and footer details; when the site gets a light/dark switch, do step 4 before header_footer, so the header is made with its switch button. 4. nori-apply-brand for the colors and the kind of site (light, dark, with or without a switch); when the owner\'s style guide gives exact colors (page background, cards, borders, muted text), pass them in colors, and nori-set-typography for the style guide\'s fonts and type scale; with no fonts from the owner, use the style\'s suggested pair from nori-list-templates (styles.<style>.fonts: heading_font, body_font, heading_weight, ratio). 5. nori-create-page for each page, using that style\'s page templates (like studio-home) or sections in that style, filling the slots with the business\'s own words. 6. nori-site-setup with front_page set to the home page. 7. nori-set-seo for every page (SEO title, meta description, a 1200×630 sharing image) and the site (organization, logo, default sharing image). 8. nori-set-modules for any effects the owner wants. Pages are drafts unless the site owner asked to publish. Use only facts the owner gave you: no made-up reviews, ratings, numbers or names; leave a slot\'s sample in place rather than invent one, and tell the owner what still needs their real details. Everything is normal Elementor Atomic elements with Nori classes, so the owner can edit it all in Elementor; to change a page after it exists, read it with nori-get-pages and change it with nori-update-page (never delete and recreate a page: that loses its address and SEO); for fine visual tweaks, Elementor\'s own MCP tools if they are connected.', 'nori-for-elementor' );
+		return __( 'Nori builds Elementor pages from ready-made templates and sets up the site\'s design system. Work in this order. 0. nori-site-status (read only; if Elementor Pro, Yoast SEO, the Hello Elementor theme or Elementor\'s Atomic editor is missing, tell the owner). 1. nori-list-templates (the ten styles, the page templates in each; once a style is picked, call it again with style set: that answer lists the sections on each of the style\'s pages;, sections and their content slots, brand presets, site types, what the site knows) and, if motion or effects come up, nori-list-modules. Pick one style for the whole site from what the business is and how the owner wants it to feel; no style is the default, and each style\'s description says who it suits: Studio is quiet and editorial (designers, consultants, premium services), Bento is friendly and bold with tiles (gyms, studios, agencies, modern local businesses), Billboard is poster-sized type with full-width video (the business name fills the width with video inside the letters, so it suits short names and good footage), Lens is refined and full width with video moments (restaurants, hotels, real estate), Punch is loud and playful with thick outlines (shops, food, kids, events), Bloom is soft and rounded (salons, spas, wellness, childcare, pets, bakeries, florists), Ledger is tidy and businesslike with square corners (accountants, lawyers, consultants, clinics, insurance, B2B), Field is rugged with a dark hero (landscaping, tree care, fencing, roofing, outdoor trades), Pinboard is handmade with taped photos and sticky notes (tutors, makers, cafés, crafts, one-person businesses) and Window is modern and app-like with tabs (plumbers, HVAC, cleaners, IT help, services booked online). Ledger and Field headers take a top_line (address and hours); the Window hero takes chips_heading and chips, quick links to the main services. Billboard and Lens have video slots: pass the value sample (an abstract loop that ships with Nori; with samples false a video slot you leave out stays empty) unless the owner has their own clip: add it with nori-add-image (MP4 or WebM) and pass its id, or pass the https address of their MP4. 2. nori-add-image for the owner\'s logo with use_as logo and use_as site_icon (the favicon), and an image for every image slot: the owner\'s photos, or images you generate that show the work or the place, never people posing as the business\'s staff or customers. Never leave a placeholder image; leave out a section that needs photos you can\'t provide (like team). 3. nori-site-setup with starter true, the site title and tagline, the logo id, and header_footer with that style and the business\'s menu, phone and footer details; when the site gets a light/dark switch, do step 4 before header_footer, so the header is made with its switch button. 4. nori-apply-brand for the colors and the kind of site (light, dark, with or without a switch); when the owner\'s style guide gives exact colors (page background, cards, borders, muted text), pass them in colors, and its dark mode colors in second_colors, and nori-set-typography for the style guide\'s fonts and type scale; with no fonts from the owner, use the style\'s suggested pair from nori-list-templates (styles.<style>.fonts: heading_font, body_font, heading_weight, ratio). 5. nori-create-page for each page, using that style\'s page templates (like studio-home) or sections in that style, filling the slots with the business\'s own words. 6. nori-site-setup with front_page set to the home page. 7. nori-set-seo for every page (SEO title, meta description, a 1200×630 sharing image) and the site (organization, logo, default sharing image). 8. nori-set-modules for any effects the owner wants. Pages are drafts unless the site owner asked to publish. Use only facts the owner gave you: no made-up reviews, ratings, numbers or names; leave a slot\'s sample in place rather than invent one, and tell the owner what still needs their real details. Everything is normal Elementor Atomic elements with Nori classes, so the owner can edit it all in Elementor; to change a page after it exists, read it with nori-get-pages and change it with nori-update-page (never delete and recreate a page: that loses its address and SEO); for fine visual tweaks, Elementor\'s own MCP tools if they are connected.', 'nori-for-elementor' );
 	}
 
 	/* ------------------------------------------------------------------
@@ -1283,16 +1289,21 @@ class Abilities {
 			$preset = 'custom';
 		}
 		$type  = isset( $input['site_type'] ) ? (string) $input['site_type'] : '';
-		$exact = array();
-		foreach ( (array) ( $input['colors'] ?? array() ) as $k => $v ) {
-			if ( ! in_array( $k, Design::COLOR_KEYS, true ) || ! Design::hex( $v ) ) {
-				/* translators: 1: a color key, 2: list of color keys. */
-				return new WP_Error( 'nori_ability_input', sprintf( __( 'colors.%1$s: give one of %2$s, each as #RRGGBB.', 'nori-for-elementor' ), sanitize_key( (string) $k ), implode( ', ', Design::COLOR_KEYS ) ) );
+		$given = array(
+			'colors'        => array(),
+			'second_colors' => array(),
+		);
+		foreach ( array_keys( $given ) as $set ) {
+			foreach ( (array) ( $input[ $set ] ?? array() ) as $k => $v ) {
+				if ( ! in_array( $k, Design::COLOR_KEYS, true ) || ! Design::hex( $v ) ) {
+					/* translators: 1: colors or second_colors, 2: a color key, 3: list of color keys. */
+					return new WP_Error( 'nori_ability_input', sprintf( __( '%1$s.%2$s: give one of %3$s, each as #RRGGBB.', 'nori-for-elementor' ), $set, sanitize_key( (string) $k ), implode( ', ', Design::COLOR_KEYS ) ) );
+				}
+				$given[ $set ][ $k ] = Design::hex( $v );
 			}
-			$exact[ $k ] = strtoupper( Design::hex( $v ) );
 		}
-		if ( '' === $preset && '' === $type && ! $exact ) {
-			return new WP_Error( 'nori_ability_input', __( 'Give a preset, a brand color (accent), colors or a site_type.', 'nori-for-elementor' ) );
+		if ( '' === $preset && '' === $type && ! $given['colors'] && ! $given['second_colors'] ) {
+			return new WP_Error( 'nori_ability_input', __( 'Give a preset, a brand color (accent), colors, second_colors or a site_type.', 'nori-for-elementor' ) );
 		}
 		if ( '' !== $type && ! isset( self::SITE_TYPES[ $type ] ) ) {
 			/* translators: %s: list of site types. */
@@ -1338,7 +1349,15 @@ class Abilities {
 		}
 
 		// The style guide's own colors win over the worked-out ones.
-		$own = array_merge( $own, $exact );
+		$own    = array_merge( $own, $given['colors'] );
+		if ( $given['second_colors'] ) {
+			// Lines, muted text and the band are worked out from the others: do that again for the new
+			// ones, except where the site has its own.
+			$tones  = fn( $c ) => array_map( 'strtolower', Design::tones( $c['text'], $c['background'], $c['surface'], $c['primary'] ) );
+			$worked = array_intersect_assoc( $tones( $second ), $second );
+			$second = array_merge( $second, array_map( 'strtolower', $given['second_colors'] ) );
+			$second = array_merge( $second, array_diff_key( array_intersect_key( $tones( $second ), $worked ), $given['second_colors'] ) );
+		}
 
 		$dark_settings = $this->plugin->modules->settings( 'dark-mode' );
 		foreach ( Design::DARK_SETTINGS as $k => $setting ) {
@@ -1367,6 +1386,9 @@ class Abilities {
 		$note  = $this->header_switch_note( $switch_on );
 		if ( '' !== $note ) {
 			$r['messages'][] = $note;
+		}
+		if ( $given['second_colors'] && ! $switch_on ) {
+			$r['messages'][] = __( 'second_colors are saved, but visitors only see them with a light/dark switch: site_type light-with-dark-switch or dark-with-light-switch.', 'nori-for-elementor' );
 		}
 		return array(
 			'preset'        => (string) ( $brand['preset'] ?? '' ),
@@ -1706,6 +1728,9 @@ class Abilities {
 			}
 		}
 		if ( array_intersect_key( $input, array_flip( array( 'base', 'ratio', 'heading_weight' ) ) ) ) {
+			if ( Plugin::atomic_available() ) {
+				$this->plugin->classes->relink_type_classes(); // After a reinstall: what isn't given keeps the scale the site is on.
+			}
 			$type = array_merge(
 				Design::type_settings(),
 				array_filter(
