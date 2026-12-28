@@ -60,7 +60,7 @@ class Transfer {
 
 		// HubSpot bridges: only public HubSpot ids and field names (no secrets exist).
 		foreach ( $this->plugin->hubspot->all() as $bridge ) {
-			$data['hubspot'][] = array_intersect_key( $bridge, array_flip( array( 'id', 'name', 'portal', 'form', 'region', 'fields' ) ) );
+			$data['hubspot'][] = array_intersect_key( $bridge, array_flip( array( 'id', 'name', 'portal', 'form', 'region', 'fields', 'consent' ) ) );
 		}
 
 		// A color linked to one of the user's own Elementor variables goes by its name: ids differ per site.
@@ -223,12 +223,13 @@ class Transfer {
 				array_filter(
 					array_map(
 						fn( $b ) => is_array( $b ) && preg_match( '/^[a-z0-9]{5}$/', (string) ( $b['id'] ?? '' ) ) ? array(
-							'id'     => (string) $b['id'],
-							'name'   => sanitize_text_field( (string) ( $b['name'] ?? '' ) ),
-							'portal' => preg_replace( '/\D/', '', (string) ( $b['portal'] ?? '' ) ),
-							'form'   => strtolower( sanitize_text_field( (string) ( $b['form'] ?? '' ) ) ),
-							'region' => sanitize_key( (string) ( $b['region'] ?? 'na1' ) ),
-							'fields' => HubSpot_Bridges::sanitize_fields( (array) ( $b['fields'] ?? array() ) ),
+							'id'      => (string) $b['id'],
+							'name'    => sanitize_text_field( (string) ( $b['name'] ?? '' ) ),
+							'portal'  => preg_replace( '/\D/', '', (string) ( $b['portal'] ?? '' ) ),
+							'form'    => strtolower( sanitize_text_field( (string) ( $b['form'] ?? '' ) ) ),
+							'region'  => sanitize_key( (string) ( $b['region'] ?? 'na1' ) ),
+							'fields'  => HubSpot_Bridges::sanitize_fields( (array) ( $b['fields'] ?? array() ) ),
+							'consent' => HubSpot_Bridges::sanitize_consent( $b['consent'] ?? null ),
 						) : null,
 						array_slice( (array) ( $data['hubspot'] ?? array() ), 0, 50 )
 					)
@@ -302,7 +303,7 @@ class Transfer {
 		}
 
 		if ( $data['classes'] && ! Plugin::atomic_available() ) {
-			$plan['warnings'][] = __( 'Elementor\'s Atomic editor isn\'t active on this site, so classes will be skipped.', 'nori-for-elementor' );
+			$plan['warnings'][] = '' !== Plugin::classes_need() ? Plugin::classes_need() : __( 'Elementor\'s Atomic editor isn\'t active on this site, so classes will be skipped.', 'nori-for-elementor' );
 		} elseif ( $data['classes'] ) {
 			$cstatus = $this->plugin->classes->status();
 			$cstatus = is_wp_error( $cstatus ) ? array() : $cstatus;

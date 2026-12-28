@@ -136,7 +136,7 @@
       "key": "mobile-menu",
       "label": "Mobile Menu",
       "summary": "Turns the header menu into a menu button on phones (and optionally tablets). It opens a full-width menu below the header, with big, easy-to-tap links.",
-      "how": "Headers made by Nori (Header & footer, or the AI's site setup) already have it: switch the module on. For your own header, put menu-links-np on the desktop menu, menu-toggle-np on a container holding a menu icon and then a close icon, and mobile-menu-np on the container with the phone links.",
+      "how": "Headers made by Nori (Header & footer, or site setup over MCP) already have it: switch the module on. For your own header, put menu-links-np on the desktop menu, menu-toggle-np on a container holding a menu icon and then a close icon, and mobile-menu-np on the container with the phone links.",
       "preview": "mobile-menu",
       "php": "module.php",
       "classes": [
@@ -198,6 +198,7 @@
       "summary": "A seamless looping ticker with a pause button. Copies are hidden from screen readers and search engines.",
       "how": "Add the class to a flexbox; everything inside it scrolls in a loop. The flexbox gap becomes the space between items.",
       "preview": "marquee",
+      "php": "module.php",
       "classes": [
         {
           "key": "custom-marquee",
@@ -422,6 +423,7 @@
       "summary": "Opens images, MP4s, YouTube and Vimeo links in an overlay. Locks scrolling, closes with ESC and returns keyboard focus.",
       "how": "Add the class to anything that links to an image or video, or to a container holding one.",
       "preview": "lightbox",
+      "php": "module.php",
       "classes": [
         {
           "key": "open-lightbox",
@@ -473,6 +475,7 @@
       "summary": "An endless carousel with the center slides in full and faded slides peeking in at both sides. Autoplays, pauses on hover, focus and touch, and moves by drag, swipe or arrow keys.",
       "how": "Add a class to a flexbox; each child becomes a slide. Use faded-carousel-np for every screen size, or faded-carousel-mobile-np to keep your normal layout on desktop and get the carousel on tablet and mobile. The flexbox gap is the space between slides.",
       "preview": "faded-carousel",
+      "php": "module.php",
       "classes": [
         {
           "key": "faded-carousel",
@@ -595,6 +598,7 @@
       "summary": "An endless carousel of videos: one in the center, the others faded at the sides, with arrows and a play button. Works with self-hosted videos, YouTube and Vimeo. Only the center video plays, and it pauses when it moves away.",
       "how": "Add the class to a flexbox whose children each hold a video: Elementor's Video widget (a self-hosted file), Elementor's YouTube widget, or a YouTube or Vimeo embed. Two videos are enough; Nori repeats them so the loop stays smooth.",
       "preview": "video-carousel",
+      "php": "module.php",
       "classes": [
         {
           "key": "video-carousel",
@@ -1332,6 +1336,7 @@
       "summary": "A two-tone focus ring that stays visible on light and dark backgrounds, labels for icon-only social and logo links, and hidden decorative icons.",
       "how": "Works on the whole site as soon as it is on. No class needed.",
       "preview": "accessibility",
+      "php": "module.php",
       "classes": [],
       "css": [
         "accessibility.css"

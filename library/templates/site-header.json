@@ -72,7 +72,7 @@
   "top_line": {
    "label": "Top line",
    "type": "text",
-   "help": "Ledger and Field: a short line in a strip above the header, like your address and hours. Leave empty to hide the strip (the phone still shows in Ledger's)."
+   "help": "Ledger and Field: a short line in a strip above the header, like your address and hours. Leave empty to hide the strip. In Ledger the phone number in the strip goes with it, and stays in the header itself."
   }
  },
  "variants": {
@@ -3499,6 +3499,10 @@
               "inline-start": "auto",
               "inline-end": "0px"
              }
+            },
+            "mobile": {
+             "display": "flex",
+             "line-height": "2em"
             }
            },
            "link": "{phone|tel}",
@@ -3532,8 +3536,8 @@
         },
         "mobile": {
          "padding": {
-          "block-start": "8px",
-          "block-end": "8px",
+          "block-start": "4px",
+          "block-end": "4px",
           "inline-start": "16px",
           "inline-end": "16px"
          }

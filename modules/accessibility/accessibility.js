@@ -18,7 +18,7 @@
 		return el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.getAttribute('title') || el.textContent.trim();
 	}
 
-	var opts = N.settings('accessibility', { autoLabels: true });
+	var opts = N.settings('accessibility', { autoLabels: true, homeLabel: 'Home' });
 
 	N.start(function () {
 		var links = opts.autoLabels ? d.querySelectorAll('a[href]') : [];
@@ -31,7 +31,7 @@
 			if (SOCIAL[h]) {
 				a.setAttribute('aria-label', SOCIAL[h]);
 			} else if (h === siteHost && (a.pathname === '/' || a.pathname === '') && a.closest('header, footer')) {
-				a.setAttribute('aria-label', 'Home');
+				a.setAttribute('aria-label', opts.homeLabel);
 			}
 		}
 

@@ -30,7 +30,8 @@
    "fields": {
     "icon": {
      "type": "icon",
-     "default": "check"
+     "default": "check",
+     "help": "Studio and Billboard list services without icons; their short features variants show them."
     },
     "title": {
      "type": "text"
@@ -88,18 +89,19 @@
   "image": {
    "label": "Image",
    "type": "image",
-   "help": "The photo for the first service (Bento) or none (Studio)."
+   "help": "A photo with the services. Bento and Lens show it, the other styles have none."
   },
   "note_title": {
    "label": "Note",
    "type": "text",
    "sample": "Not sure what you need?",
-   "help": "Bento: an accent tile with the button. Leave empty to hide."
+   "help": "A note with the button, for people who aren't sure what they need. Bento, Punch, Bloom, Ledger, Field, Pinboard and Window show it. Leave empty to hide."
   },
   "note_text": {
    "label": "Note text",
    "type": "text",
-   "sample": "Call and describe the problem. We'll tell you if it needs a visit."
+   "sample": "Call and describe the problem. We'll tell you if it needs a visit.",
+   "help": "A line under the note, in the same styles."
   }
  },
  "variants": {
@@ -857,8 +859,7 @@
                "css": {
                 "desktop": {
                  "color": "var(on-accent)",
-                 "margin": "0px",
-                 "opacity": "80%"
+                 "margin": "0px"
                 }
                },
                "if": "note_text"
@@ -957,8 +958,7 @@
              "css": {
               "desktop": {
                "color": "var(on-accent)",
-               "margin": "0px",
-               "opacity": "80%"
+               "margin": "0px"
               }
              },
              "if": "note_text"
@@ -1197,7 +1197,14 @@
                },
                "flex-direction": "column",
                "align-items": "flex-start",
-               "justify-content": "flex-start"
+               "justify-content": "flex-start",
+               "grid-column": "{_span}"
+              },
+              "tablet": {
+               "grid-column": "{_span_m}"
+              },
+              "mobile": {
+               "grid-column": "span 1"
               }
              },
              "classes": [
@@ -1278,7 +1285,14 @@
                },
                "flex-direction": "column",
                "align-items": "flex-start",
-               "justify-content": "flex-start"
+               "justify-content": "flex-start",
+               "grid-column": "{_span}"
+              },
+              "tablet": {
+               "grid-column": "{_span_m}"
+              },
+              "mobile": {
+               "grid-column": "span 1"
               }
              },
              "classes": [
@@ -1287,7 +1301,11 @@
              ],
              "unless": "item.url"
             }
-           ]
+           ],
+           "fill": {
+            "cols": 4,
+            "mobile_cols": 2
+           }
           }
          ],
          "css": {
@@ -2484,7 +2502,7 @@
                   "desktop": {
                    "width": "22px",
                    "height": "22px",
-                   "color": "var(primary)"
+                   "color": "var(on-accent)"
                   }
                  }
                 }
@@ -2560,7 +2578,14 @@
                 "inline-end": "0px"
                },
                "border-style": "solid",
-               "border-color": "var(primary)"
+               "border-color": "var(primary)",
+               "grid-column": "{_span}"
+              },
+              "tablet": {
+               "grid-column": "{_span_m}"
+              },
+              "mobile": {
+               "grid-column": "span 1"
               }
              },
              "if": "item.url",
@@ -2584,7 +2609,7 @@
                   "desktop": {
                    "width": "22px",
                    "height": "22px",
-                   "color": "var(primary)"
+                   "color": "var(on-accent)"
                   }
                  }
                 }
@@ -2649,7 +2674,14 @@
                 "inline-end": "0px"
                },
                "border-style": "solid",
-               "border-color": "var(primary)"
+               "border-color": "var(primary)",
+               "grid-column": "{_span}"
+              },
+              "tablet": {
+               "grid-column": "{_span_m}"
+              },
+              "mobile": {
+               "grid-column": "span 1"
               }
              },
              "unless": "item.url",
@@ -2657,7 +2689,11 @@
               "gap-s"
              ]
             }
-           ]
+           ],
+           "fill": {
+            "cols": 4,
+            "mobile_cols": 2
+           }
           }
          ],
          "css": {
@@ -3944,7 +3980,7 @@
                   "desktop": {
                    "width": "22px",
                    "height": "22px",
-                   "color": "var(primary)"
+                   "color": "var(on-accent)"
                   }
                  }
                 }
@@ -4048,7 +4084,7 @@
                   "desktop": {
                    "width": "22px",
                    "height": "22px",
-                   "color": "var(primary)"
+                   "color": "var(on-accent)"
                   }
                  }
                 }

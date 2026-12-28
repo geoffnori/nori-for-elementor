@@ -8,7 +8,8 @@
   "eyebrow": {
    "label": "Eyebrow",
    "type": "text",
-   "sample": "Licensed plumbers · Bend, Oregon"
+   "sample": "Licensed plumbers · Bend, Oregon",
+   "help": "A few words over the headline. Window's home hero doesn't show it; its inner page heroes do."
   },
   "headline": {
    "label": "Headline",
@@ -42,51 +43,53 @@
   "trust_line": {
    "label": "Trust line",
    "type": "text",
-   "help": "A short fact, like a rating or years in business. Only real numbers."
+   "help": "A short fact, like a rating or years in business. Only real numbers. Bento doesn't show it (give rating there)."
   },
   "image": {
    "label": "Image",
    "type": "image",
-   "help": "Leave empty for a placeholder you replace in Elementor."
+   "help": "Leave empty for a placeholder you replace in Elementor. Billboard and Lens show video instead."
   },
   "badge": {
    "label": "Badge",
    "type": "text",
    "sample": "Booking visits this week",
-   "help": "A short live note on the photo (Studio) or under the buttons (Bento). Leave empty to hide."
+   "help": "A short live note, in every style's home hero: on the photo, near the headline or by the buttons. Leave empty to hide."
   },
   "highlight_title": {
    "label": "Highlight",
    "type": "text",
-   "sample": "Same-day visits, 7 days a week",
-   "help": "Bento: the accent tile next to the hero."
+   "sample": "Same-day visits, six days a week",
+   "help": "An accent tile, badge or sticky note in the hero. Bento, Punch, Bloom, Ledger, Field, Pinboard and Window show it. Leave empty to hide."
   },
   "highlight_text": {
    "label": "Highlight text",
    "type": "text",
-   "sample": "Book before noon."
+   "sample": "Book before noon.",
+   "help": "A line under the highlight. Bloom doesn't show it."
   },
   "highlight_icon": {
    "label": "Highlight icon",
    "type": "icon",
    "default": "clock",
-   "sample": "clock"
+   "sample": "clock",
+   "help": "With the highlight. Bento, Bloom, Ledger, Field and Window show it."
   },
   "rating": {
    "label": "Rating",
    "type": "text",
-   "help": "Bento: a rating tile, like 4.9. Real numbers only; leave empty to hide the tile."
+   "help": "Bento, Field and Window: a rating, like 4.9. Real numbers only; leave empty to hide it."
   },
   "rating_label": {
    "label": "Rating label",
    "type": "text",
-   "help": "Under the rating, like Google reviews."
+   "help": "With the rating, like Google reviews."
   },
   "video": {
    "label": "Video",
    "type": "video",
    "sample": "sample",
-   "help": "Billboard and Lens: a short looping video, no sound needed: the id of an MP4 or WebM added with nori-add-image, an https address of an MP4, or sample. Studio and Bento don't use it."
+   "help": "Billboard and Lens: a short looping video, no sound needed: the id of an MP4 or WebM added with nori-add-image, an https address of an MP4, or sample. The other styles don't use it."
   },
   "chips_heading": {
    "label": "Quick links heading",
@@ -104,31 +107,24 @@
     },
     "url": {
      "type": "url"
-    },
-    "icon": {
-     "type": "icon"
     }
    },
    "sample": [
     {
      "label": "Leak repair",
-     "url": "/contact/",
-     "icon": "drop"
+     "url": "/contact/"
     },
     {
      "label": "Drain cleaning",
-     "url": "/contact/",
-     "icon": "pipe"
+     "url": "/contact/"
     },
     {
      "label": "Water heater",
-     "url": "/contact/",
-     "icon": "flame"
+     "url": "/contact/"
     },
     {
      "label": "Something else",
-     "url": "/contact/",
-     "icon": "wrench"
+     "url": "/contact/"
     }
    ],
    "help": "Window: your most-asked-for jobs as buttons in the hero's window, each a link (like your contact or booking page). Leave empty to hide them."
@@ -136,7 +132,7 @@
   "business_name": {
    "label": "Business name",
    "type": "text",
-   "help": "Billboard: shown across the full width with the video inside the letters. Filled in from the site title."
+   "help": "Billboard: shown across the full width with the video inside the letters. Window: the title of the hero's window. Filled in from the site title."
   }
  },
  "variants": {
@@ -747,8 +743,7 @@
              "css": {
               "desktop": {
                "color": "var(on-accent)",
-               "margin": "0px",
-               "opacity": "80%"
+               "margin": "0px"
               }
              },
              "if": "highlight_text"
@@ -950,8 +945,7 @@
              "css": {
               "desktop": {
                "color": "var(on-accent)",
-               "margin": "0px",
-               "opacity": "80%"
+               "margin": "0px"
               }
              },
              "if": "highlight_text"

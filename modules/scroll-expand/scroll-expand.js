@@ -15,9 +15,11 @@
 			var vh = w.innerHeight;
 			var start = vh * Number(opts.start) / 100;          // Starts opening when its top is here...
 			var span = Math.max(1, vh * Number(opts.distance) / 100); // ...fully open this much later.
-			for (var i = 0; i < els.length; i++) {
-				var r = els[i].getBoundingClientRect();
-				var p = Math.max(0, Math.min(1, (start - r.top) / span));
+			// Read every position first and write after, so the browser lays the page out once.
+			var i, tops = [];
+			for (i = 0; i < els.length; i++) { tops.push(els[i].getBoundingClientRect().top); }
+			for (i = 0; i < els.length; i++) {
+				var p = Math.max(0, Math.min(1, (start - tops[i]) / span));
 				els[i].style.setProperty('--nori-se-p', p.toFixed(3));
 			}
 		}

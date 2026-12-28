@@ -61,7 +61,7 @@ html.nori-js .video-carousel-np.nori-carousel-ready > :not(.is-active-np) video,
 html.nori-js .video-carousel-np.nori-carousel-ready > :not(.is-active-np) iframe,
 html.nori-js .video-carousel-np.nori-carousel-ready > :not(.is-active-np) .nori-vc-play { pointer-events: none; }
 
-/* Play button over each video; hidden while it plays (a self-hosted video brings it back on hover). */
+/* Play button over each video; hidden while it plays, when the video's own controls take over. */
 .nori-vc-play {
 	position: absolute;
 	inset: 0;
@@ -100,6 +100,9 @@ html.nori-js .video-carousel-np.nori-carousel-ready > :not(.is-active-np) .nori-
 .nori-vc-play .nori-vc-icon-play { margin-left: 6%; }
 .nori-vc-play .nori-vc-icon-pause { display: none; }
 .is-playing-np .nori-vc-play { opacity: 0; pointer-events: none; }
+/* Still reachable by keyboard then (it pauses the video): show where the focus is, without covering the video. */
+.is-playing-np .nori-vc-play:focus-visible { opacity: 1; background: transparent; }
+.is-playing-np .nori-vc-play:focus-visible .nori-vc-play__ring { visibility: hidden; }
 .is-playing-np .nori-vc-play .nori-vc-icon-play { display: none; }
 .is-playing-np .nori-vc-play .nori-vc-icon-pause { display: block; }
 .is-embed-np.is-playing-np .nori-vc-play { display: none; }

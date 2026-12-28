@@ -134,12 +134,6 @@ class Site_Parts {
 	}
 
 	/**
-	 * Make the header and footer (whichever is missing). Content comes from the site's own settings,
-	 * with sample text for the rest.
-	 *
-	 * @return array|WP_Error { made: string[], kept: string[], notes: string[] }
-	 */
-	/**
 	 * Make the site header and footer that are missing.
 	 *
 	 * @param array $content Slot values per part: [ 'header' => [ menu, phone, cta, logo… ], 'footer' => [ … ] ],
@@ -197,17 +191,17 @@ class Site_Parts {
 				return $built;
 			}
 			$notes = array_merge( $notes, (array) ( $built['warnings'] ?? array() ) ); // A slot left out, like logo_dark without Dark Mode.
-			if ( $redo ) {
-				wp_trash_post( $status['parts'][ $type ]['id'] );
-				$replaced[] = $type;
-			}
-			$id = self::theme_builder() ? $this->create_theme_builder_part( $type, $built['elements'], $status['other'][ $type ] ?? array(), $notes ) : $this->create_library_part( $type, $built['elements'] );
+			$old = $redo ? $status['parts'][ $type ]['id'] : 0;
+			$id  = self::theme_builder() ? $this->create_theme_builder_part( $type, $built['elements'], $status['other'][ $type ] ?? array(), $notes, $old ) : $this->create_library_part( $type, $built['elements'], $old );
 			if ( is_wp_error( $id ) ) {
 				return $id;
 			}
+			if ( $redo ) {
+				$replaced[] = $type;
+			}
 			$saved[ $type ]  = $id;
 			$saved['style'] = $style;
-			update_option( self::OPTION, $saved, false );
+			update_option( self::OPTION, $saved, true ); // Read on every page: autoloaded.
 			$made[] = $type;
 		}
 		if ( ! self::theme_builder() && ! self::hello_theme() && $made ) {
@@ -221,8 +215,27 @@ class Site_Parts {
 		);
 	}
 
+	/**
+	 * Save a new part's elements, then put the part it replaces in the trash. If saving fails, the new
+	 * post goes and the old part stays, so the site is never left without a header or footer.
+	 *
+	 * @return int|WP_Error The new part's post id.
+	 */
+	private function save_part( $doc, array $elements, $old ) {
+		$id    = (int) $doc->get_main_id();
+		$saved = Templates::save_elements( $doc, $elements );
+		if ( is_wp_error( $saved ) ) {
+			wp_delete_post( $id, true );
+			return $saved;
+		}
+		if ( $old ) {
+			wp_trash_post( $old );
+		}
+		return $id;
+	}
+
 	/** Elementor Pro: a Theme Builder header or footer, shown on the entire site. */
-	private function create_theme_builder_part( $type, array $elements, array $others, array &$notes ) {
+	private function create_theme_builder_part( $type, array $elements, array $others, array &$notes, $old = 0 ) {
 		// Theme Builder already wraps a header in <header> and a footer in <footer>; one landmark is enough.
 		if ( isset( $elements[0]['settings']['tag']['value'] ) ) {
 			$elements[0]['settings']['tag']['value'] = 'div';
@@ -237,8 +250,10 @@ class Site_Parts {
 		if ( is_wp_error( $doc ) || ! $doc ) {
 			return is_wp_error( $doc ) ? $doc : new WP_Error( 'nori_site_parts', __( 'Elementor could not create the Theme Builder template.', 'nori-for-elementor' ) );
 		}
-		$doc->save( array( 'elements' => $elements ) );
-		$id = (int) $doc->get_main_id();
+		$id = $this->save_part( $doc, $elements, $old );
+		if ( is_wp_error( $id ) ) {
+			return $id;
+		}
 		if ( $others ) {
 			// The site already shows another header or footer: don't take it over without asking.
 			$notes[] = 'header' === $type
@@ -265,7 +280,7 @@ class Site_Parts {
 	}
 
 	/** Without Pro: a saved Elementor template that Nori shows on every page. */
-	private function create_library_part( $type, array $elements ) {
+	private function create_library_part( $type, array $elements, $old = 0 ) {
 		$doc = \Elementor\Plugin::$instance->documents->create(
 			'section',
 			array(
@@ -276,8 +291,7 @@ class Site_Parts {
 		if ( is_wp_error( $doc ) || ! $doc ) {
 			return is_wp_error( $doc ) ? $doc : new WP_Error( 'nori_site_parts', __( 'Elementor could not create the template.', 'nori-for-elementor' ) );
 		}
-		$doc->save( array( 'elements' => $elements ) );
-		return (int) $doc->get_main_id();
+		return $this->save_part( $doc, $elements, $old );
 	}
 
 	/* ------------------------------------------------------------------

@@ -102,15 +102,6 @@ class Templates {
 		return $this->all()[ $key ] ?? null;
 	}
 
-	/** Groups for the admin: key => label. */
-	public static function groups() {
-		return array(
-			'site'  => __( 'Site parts', 'nori-for-elementor' ),
-			'page'  => __( 'Page sections', 'nori-for-elementor' ),
-			'proof' => __( 'Proof', 'nori-for-elementor' ),
-		);
-	}
-
 	/** @return string[] Names of the built-in icons. */
 	public static function icons() {
 		$out = array();
@@ -324,6 +315,103 @@ class Templates {
 		return $out;
 	}
 
+	/** The words the templates bring themselves (Call us, form labels). Only the raw tree: the owner's content is filled in later. */
+	private static function translate_words( array $tree ) {
+		$words = array(
+			'Call us'                  => __( 'Call us', 'nori-for-elementor' ),
+			'Contact'                  => __( 'Contact', 'nori-for-elementor' ),
+			'Email'                    => __( 'Email', 'nori-for-elementor' ),
+			'Email us'                 => __( 'Email us', 'nori-for-elementor' ),
+			'Get directions'           => __( 'Get directions', 'nori-for-elementor' ),
+			'Hours'                    => __( 'Hours', 'nori-for-elementor' ),
+			'Menu'                     => __( 'Menu', 'nori-for-elementor' ),
+			'Message'                  => __( 'Message', 'nori-for-elementor' ),
+			'More'                     => __( 'More', 'nori-for-elementor' ),
+			/* translators: %s: the name of a service. */
+			'More about {item.title}'  => sprintf( __( 'More about %s', 'nori-for-elementor' ), '{item.title}' ),
+			'Name'                     => __( 'Name', 'nori-for-elementor' ),
+			'Pause'                    => __( 'Pause', 'nori-for-elementor' ),
+			'Phone (optional)'         => __( 'Phone (optional)', 'nori-for-elementor' ),
+			'Play'                     => __( 'Play', 'nori-for-elementor' ),
+			'Send message'             => __( 'Send message', 'nori-for-elementor' ),
+			'Send us an email and we\'ll get back to you.' => __( 'Send us an email and we\'ll get back to you.', 'nori-for-elementor' ),
+			'Sorry, that didn\'t send. Please try again, or call us.' => __( 'Sorry, that didn\'t send. Please try again, or call us.', 'nori-for-elementor' ),
+			'Thanks! Your message is on its way.' => __( 'Thanks! Your message is on its way.', 'nori-for-elementor' ),
+			'Your booking calendar shows here: a Google Calendar appointment page, a Calendly page or a Mindbody widget.' => __( 'Your booking calendar shows here: a Google Calendar appointment page, a Calendly page or a Mindbody widget.', 'nori-for-elementor' ),
+		);
+		$walk = function ( array $node, $in_link = false ) use ( &$walk, $words ) {
+			foreach ( $node as $key => $value ) {
+				if ( is_array( $value ) ) {
+					$node[ $key ] = $walk( $value, 'link' === $key );
+				} elseif ( ( 'text' === $key || ( $in_link && 'label' === $key ) ) && isset( $words[ $value ] ) ) {
+					$node[ $key ] = $words[ $value ]; // Not "label" elsewhere: that's the element's name in the editor.
+				}
+			}
+			return $node;
+		};
+		return $walk( $tree );
+	}
+
+	/** The slots a variant shows, read from its tree: array( 'heading' => true, 'items' => true, 'items.icon' => true ). */
+	private function used_slots( $key, $variant ) {
+		$used = array();
+		$walk = function ( $node, array $lists ) use ( &$walk, &$used ) {
+			$add = function ( $path ) use ( &$used, $lists ) {
+				$parts = explode( '.', explode( '|', (string) $path )[0] );
+				if ( isset( $lists[ $parts[0] ] ) ) {
+					$parts[0] = $lists[ $parts[0] ]; // "item.icon" in a loop over "items".
+				}
+				$used[ $parts[0] ] = true;
+				$field             = array_values( array_filter( array_slice( $parts, 1 ), fn( $p ) => ! is_numeric( $p ) ) );
+				if ( $field ) {
+					$used[ $parts[0] . '.' . $field[0] ] = true;
+				}
+			};
+			if ( is_string( $node ) && preg_match_all( '/\{([a-z0-9_.|]+)\}/i', $node, $m ) ) {
+				array_map( $add, $m[1] );
+			}
+			if ( ! is_array( $node ) ) {
+				return;
+			}
+			if ( isset( $node['each'] ) ) {
+				$add( $node['each'] );
+				$lists[ $node['as'] ?? 'item' ] = $node['each'];
+				$walk( array_diff_key( $node, array( 'each' => 1 ) ), $lists );
+				return;
+			}
+			foreach ( $node as $k => $v ) {
+				if ( 'if' === $k || 'unless' === $k ) {
+					array_map( $add, (array) $v );
+				} else {
+					$walk( $v, $lists );
+				}
+			}
+		};
+		$walk( $this->get( $key )['variants'][ $variant ]['tree'] ?? array(), array() );
+		return $used;
+	}
+
+	/** Which of the slots someone gave (their own content only, before details and samples are added) this variant doesn't show, slots no style has included. */
+	public function unshown_slots( $key, $variant, array $given ) {
+		$used = $this->used_slots( $key, $variant );
+		$out  = array_map( 'strval', array_keys( array_diff_key( $given, (array) ( $this->get( $key )['slots'] ?? array() ) ) ) );
+		foreach ( (array) ( $this->get( $key )['slots'] ?? array() ) as $slot => $def ) {
+			if ( $this->blank( $given[ $slot ] ?? null ) || ( ! empty( $def['required'] ) && ! isset( $used[ $slot ] ) ) ) {
+				continue; // Not given, or asked for by every style (a reviews heading) and shown by some.
+			}
+			if ( ! isset( $used[ $slot ] ) ) {
+				$out[] = $slot;
+				continue;
+			}
+			foreach ( array_keys( (array) ( $def['fields'] ?? array() ) ) as $field ) {
+				if ( ! isset( $used[ "$slot.$field" ] ) && array_filter( array_column( array_filter( (array) $given[ $slot ], 'is_array' ), $field ) ) ) {
+					$out[] = "$slot.$field";
+				}
+			}
+		}
+		return $out;
+	}
+
 	private function blank( $value ) {
 		return null === $value || '' === $value || array() === $value;
 	}
@@ -429,6 +517,9 @@ class Templates {
 	 * @return array|WP_Error { elements: array, variant: string, classes: string[], warnings: string[] }
 	 */
 	public function build( $key, $variant = '', array $content = array(), array $args = array() ) {
+		if ( '' !== Plugin::templates_need() ) {
+			return new WP_Error( 'nori_template_elementor', Plugin::templates_need() );
+		}
 		if ( ! Plugin::atomic_available() ) {
 			return new WP_Error( 'nori_template_atomic', __( 'Templates need Elementor\'s Atomic editor (Elementor 4).', 'nori-for-elementor' ) );
 		}
@@ -456,6 +547,7 @@ class Templates {
 		// "scroll-anim" stands for the site's scroll animation: Slide-Fade-Blur when it's on, else Exit-Fade-Up.
 		$anim = Plugin::instance()->modules->is_enabled( 'slide-fade-blur' ) ? 'slide-fade-blur' : 'exit-fade-up';
 		$tree = json_decode( str_replace( '"scroll-anim"', '"' . $anim . '"', (string) wp_json_encode( $tree ) ), true );
+		$tree = self::translate_words( (array) $tree );
 
 		// "_samples" lets a template show a placeholder in sample content and leave it out otherwise.
 		$scope = array(
@@ -498,7 +590,8 @@ class Templates {
 		$this->rendered_classes = array();
 		$elements               = $this->render_nodes( $tree, $scope );
 		// Only modules whose classes ended up on the page: a part left out by "if" switches nothing on.
-		$this->switch_on_modules( array_keys( $this->rendered_classes ) );
+		// The scroll animation is the site's choice: motion_defaults() switches it on for new pages, not every section.
+		$this->switch_on_modules( array_diff( array_keys( $this->rendered_classes ), array( $anim ) ) );
 		if ( $elements && ! empty( $t['anchor'] ) && empty( $args['no_anchor'] ) ) {
 			$this->set_anchor( $elements[0], (string) ( $args['anchor'] ?? $t['anchor'] ) );
 		}
@@ -675,7 +768,7 @@ class Templates {
 	 * Grid spans that leave no gaps, whatever the number of items: "_span", "_rowspan" (desktop) and
 	 * "_span_m" (mobile) for the item at $pos of $n, for css like "grid-column": "{_span}".
 	 * $fill: 'cols' (desktop columns), 'mobile_cols', 'height' and 'tall' ("_height" for one-row and stretched
- * items), and optionally 'beside' => [ cols, rows ]: an
+	 * items), and optionally 'beside' => [ cols, rows ]: an
 	 * area next to a large first item that the first items fill before the full-width rows start.
 	 */
 	public static function fill_spans( array $fill, $pos, $n ) {
@@ -843,6 +936,12 @@ class Templates {
 					$src['url'] = wp_get_attachment_url( (int) $img['id'] );
 				}
 				$friendly['image'] = array( 'src' => $src );
+				if ( empty( $img['id'] ) ) {
+					$note = __( 'An image was given by its address, so it has no alt text for screen readers and search. Add it with nori/add-image (with alt) and give its id instead.', 'nori-for-elementor' );
+					if ( ! in_array( $note, $this->notes, true ) ) {
+						$this->notes[] = $note; // Once per section, however many photos.
+					}
+				}
 			}
 			// No image: Elementor shows its placeholder, ready to be replaced in the editor.
 		}
@@ -1054,7 +1153,7 @@ class Templates {
 			$words = array_filter( $words, fn( $w ) => ! in_array( strtolower( $w ), array( 'and', '&', '+' ), true ) );
 			return strtoupper( implode( '', array_map( fn( $w ) => mb_substr( $w, 0, 1 ), array_slice( array_filter( (array) $words ), 0, 2 ) ) ) );
 		}
-				if ( 'mailto' === $filter ) {
+		if ( 'mailto' === $filter ) {
 			$email = is_scalar( $value ) ? sanitize_email( (string) $value ) : '';
 			return '' === $email ? '' : 'mailto:' . $email;
 		}
@@ -1181,11 +1280,22 @@ class Templates {
 		$existing = 'builder' === get_post_meta( $post_id, '_elementor_edit_mode', true ) ? (array) $doc->get_elements_data() : array();
 		$all      = 'start' === $position ? array_merge( $elements, $existing ) : array_merge( $existing, $elements );
 		update_post_meta( $post_id, '_elementor_edit_mode', 'builder' );
-		$saved = $doc->save( array( 'elements' => $all ) );
-		if ( false === $saved ) {
-			return new WP_Error( 'nori_template_save', __( 'Elementor could not save the page.', 'nori-for-elementor' ) );
+		return self::save_elements( $doc, $all );
+	}
+
+	/**
+	 * Save elements to an Elementor document. Elementor answers false, or throws when it refuses a setting.
+	 *
+	 * @return true|WP_Error
+	 */
+	public static function save_elements( $doc, array $elements ) {
+		try {
+			$saved = $doc->save( array( 'elements' => $elements ) );
+		} catch ( \Throwable $e ) {
+			/* translators: %s: Elementor's message. */
+			return new WP_Error( 'nori_template_save', sprintf( __( 'Elementor could not save it: %s', 'nori-for-elementor' ), $e->getMessage() ) );
 		}
-		return true;
+		return false === $saved ? new WP_Error( 'nori_template_save', __( 'Elementor could not save the page.', 'nori-for-elementor' ) ) : true;
 	}
 
 	/**
@@ -1200,7 +1310,7 @@ class Templates {
 		if ( ! current_user_can( 'edit_pages' ) ) {
 			return new WP_Error( 'nori_template_page', __( 'You can\'t create pages.', 'nori-for-elementor' ) );
 		}
-		$motion = $this->motion_defaults();
+		$motion = $this->motion_defaults(); // First: sections carry the scroll animation that's on.
 		$built  = $this->build_sections( $sections, $args );
 		if ( is_wp_error( $built ) ) {
 			return $built;
@@ -1225,6 +1335,7 @@ class Templates {
 		update_post_meta( $id, '_elementor_template_type', 'wp-page' );
 		$done = $this->insert( $id, $elements );
 		if ( is_wp_error( $done ) ) {
+			wp_delete_post( $id, true ); // Not an empty page for every try.
 			return $done;
 		}
 		$this->save_record( $id, $record, $args );
@@ -1348,21 +1459,22 @@ class Templates {
 		if ( ! $doc ) {
 			return new WP_Error( 'nori_template_page', __( 'That page isn\'t an Elementor page.', 'nori-for-elementor' ) );
 		}
-		$motion = $this->motion_defaults();
-		$old    = $this->page_record( $post_id );
+		$old = $this->page_record( $post_id );
 		if ( ! array_key_exists( 'samples', $args ) && $old ) {
 			$args['samples'] = ! empty( $old['samples'] );
 		}
 
 		// The whole page.
 		if ( isset( $change['sections'] ) ) {
-			$built = $this->build_sections( (array) $change['sections'], $args );
+			$motion = $this->motion_defaults(); // Like a new page. Changing a few sections leaves the site's modules as they are.
+			$built  = $this->build_sections( (array) $change['sections'], $args );
 			if ( is_wp_error( $built ) ) {
 				return $built;
 			}
 			list( $elements, $warnings, $record ) = $built;
-			if ( false === $doc->save( array( 'elements' => $elements ) ) ) {
-				return new WP_Error( 'nori_template_save', __( 'Elementor could not save the page.', 'nori-for-elementor' ) );
+			$saved = self::save_elements( $doc, $elements );
+			if ( is_wp_error( $saved ) ) {
+				return $saved;
 			}
 			$this->save_record( $post_id, $record, $args );
 			return array(
@@ -1465,14 +1577,15 @@ class Templates {
 				$emit( $pos );
 			}
 		}
-		if ( false === $doc->save( array( 'elements' => $elements ) ) ) {
-			return new WP_Error( 'nori_template_save', __( 'Elementor could not save the page.', 'nori-for-elementor' ) );
+		$saved = self::save_elements( $doc, $elements );
+		if ( is_wp_error( $saved ) ) {
+			return $saved;
 		}
 		$this->save_record( $post_id, $record, $args );
 		return array(
 			'warnings' => $warnings,
 			'sections' => $record,
-			'motion'   => $motion,
+			'motion'   => array(),
 		);
 	}
 

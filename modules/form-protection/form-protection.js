@@ -20,6 +20,9 @@
 	var MIN_TIME = Number(cfg.minTime) || 0;
 	var LOG_ONLY = !!cfg.logOnly;
 	var REFRESH = 50 * 60 * 1000; // The server accepts a pass for 2 hours; get a fresh one well before.
+	// An entry waits for its pass until this many requests in a row have failed (about 4 seconds), or this
+	// long when one never answers. Then it goes out without a pass.
+	var TRIES = 4, HOLD = 15000;
 	var state = w.WeakMap ? new w.WeakMap() : null;
 
 	function info(form) {
@@ -28,7 +31,7 @@
 
 	/* ------------------------------------------------------------ the pass */
 
-	var pass = { value: '', got: 0, used: false, waiting: null };
+	var pass = { value: '', got: 0, used: false, waiting: null, fails: 0, next: 0 };
 
 	function post(action, extra) {
 		var body = new w.FormData();
@@ -37,28 +40,48 @@
 		return w.fetch(cfg.ajax, { method: 'POST', body: body, credentials: 'same-origin', cache: 'no-store' });
 	}
 
+	function canFetch() { return !!(cfg.ajax && w.fetch); }
+
 	function fetchPass() {
 		if (pass.waiting) { return pass.waiting; }
-		if (!cfg.ajax || !w.fetch) { return Promise.resolve(); }
+		if (!canFetch() || Date.now() < pass.next) { return Promise.resolve(); }
+		var got = false;
 		pass.waiting = post('nori_fe_form_token').then(function (r) { return r.json(); }).then(function (j) {
 			if (j && j.success && j.data && j.data.token) {
 				pass.value = j.data.token; pass.got = Date.now(); pass.used = false;
+				got = true;
 			}
-		}).catch(function () {}).then(function () { pass.waiting = null; });
+		}).catch(function () {}).then(function () {
+			pass.waiting = null;
+			// No pass (a firewall or cache in the way, or no connection): wait longer before each new try
+			// (0.5s, 1s, 2s... up to a minute), so the site gets a few requests, not hundreds.
+			pass.fails = got ? 0 : pass.fails + 1;
+			pass.next = got ? 0 : Date.now() + Math.min(60000, 500 * Math.pow(2, pass.fails - 1));
+		});
 		return pass.waiting;
 	}
+
+	function needPass() { return !pass.value || pass.used || Date.now() - pass.got >= REFRESH; }
 
 	function passReady() {
 		return pass.value && !pass.used && Date.now() - pass.got < REFRESH && Date.now() - pass.got >= MIN_TIME;
 	}
 
-	/** Get a usable pass (fresh, and at least the minimum time old), then call done. */
+	/** Get a usable pass (fresh, and at least the minimum time old), then call done. If there is none to be
+	    had, done is called all the same: see TRIES and HOLD. */
 	function whenReady(done) {
-		var start = Date.now();
+		var finished = false;
+		function finish() { if (!finished) { finished = true; done(); } }
+		pass.fails = 0; pass.next = 0; // Someone is waiting: try right away.
+		w.setTimeout(function () { if (needPass()) { finish(); } }, HOLD);
 		(function step() {
-			if (passReady() || Date.now() - start > 15000) { done(); return; }
-			if (!pass.value || pass.used || Date.now() - pass.got >= REFRESH) {
-				fetchPass().then(function () { w.setTimeout(step, 30); });
+			if (finished) { return; }
+			if (passReady()) { finish(); return; }
+			if (needPass()) {
+				fetchPass().then(function () {
+					if (pass.fails >= TRIES) { finish(); return; }
+					w.setTimeout(step, Math.max(30, pass.next - Date.now()));
+				});
 				return;
 			}
 			w.setTimeout(step, Math.max(30, MIN_TIME - (Date.now() - pass.got) + 30));
@@ -124,7 +147,7 @@
 		wrap.appendChild(token);
 		form.appendChild(wrap);
 
-		var s = { input: input, token: token, loaded: Date.now(), interacted: false };
+		var s = { input: input, token: token, loaded: Date.now(), interacted: false, holding: false, gaveUp: false };
 		if (state) { state.set(form, s); } else { form.__noriHp = s; }
 		form.setAttribute('data-nori-hp', '1');
 
@@ -150,6 +173,9 @@
 			var handOver = form.hasAttribute(HS_PASS);
 			if (!handOver && bridged(form)) { return; }
 			if (!passReady()) {
+				// There is no pass to be had: send the entry anyway and let the server decide. It answers with
+				// a message the visitor can read, where holding on would look like a dead button.
+				if (s.gaveUp || !canFetch()) { s.token.value = ''; return; }
 				// Still getting the pass (or it was just used): hold the entry a moment, then send it.
 				e.preventDefault();
 				e.stopImmediatePropagation();
@@ -158,11 +184,13 @@
 				// Keep the bridge's hand-over mark, so the entry isn't sent to HubSpot twice.
 				whenReady(function () {
 					s.holding = false;
+					s.gaveUp = !passReady();
 					if (handOver) { form.setAttribute(HS_PASS, '1'); }
 					var ev;
 					try { ev = new w.SubmitEvent('submit', { bubbles: true, cancelable: true }); } catch (x) { ev = new w.Event('submit', { bubbles: true, cancelable: true }); }
 					if (handOver || !form.requestSubmit) { form.dispatchEvent(ev); } else { form.requestSubmit(); }
 					if (handOver) { form.removeAttribute(HS_PASS); }
+					s.gaveUp = false;
 				});
 				return;
 			}

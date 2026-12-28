@@ -25,6 +25,8 @@
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
+  /* Visible at once while it fades in: a button that is still hidden can't take keyboard focus. */
+  transition-duration: 0.3s, 0s;
 }
 
 .plb-container {
@@ -78,6 +80,12 @@
   background: #000000 !important;
 }
 
+/* Keyboard focus. Inside the edge, because the box around the video cuts off what sticks out. */
+.plb-media-wrapper video:focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: -3px !important;
+}
+
 .plb-media-wrapper iframe {
   width: 100% !important;
   aspect-ratio: 16 / 9 !important;
@@ -121,6 +129,17 @@
               background 0.2s ease,
               border-color 0.2s ease !important;
   outline: none !important;
+}
+
+/* Keyboard focus: a white ring on a dark one, so it shows on any picture. Not after a click or tap. */
+.plb-overlay.is-keyboard .plb-close-btn:focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 7px #000000 !important;
+}
+.plb-overlay:not(.is-keyboard) .plb-close-btn {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .plb-close-btn:hover {
@@ -170,9 +189,21 @@
   }
 }
 
+/* The page behind stays put; pinching to zoom in on a picture still works. */
 body.plb-scroll-locked {
   overflow: hidden !important;
-  touch-action: none !important;
+  touch-action: pinch-zoom !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plb-overlay,
+  .plb-container,
+  .plb-close-btn {
+    transition: none !important;
+  }
+  .plb-container {
+    transform: none;
+  }
 }
 
 .open-lightbox-np,

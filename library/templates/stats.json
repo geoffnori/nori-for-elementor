@@ -47,7 +47,7 @@
    "label": "Video",
    "type": "video",
    "sample": "sample",
-   "help": "Billboard and Lens: a short looping video, no sound needed: the id of an MP4 or WebM added with nori-add-image, an https address of an MP4, or sample. Studio and Bento don't use it."
+   "help": "Billboard: a short looping video, no sound needed: the id of an MP4 or WebM added with nori-add-image, an https address of an MP4, or sample. The other styles don't use it."
   }
  },
  "variants": {
@@ -482,8 +482,7 @@
               "css": {
                "desktop": {
                 "color": "var(on-accent)",
-                "margin": "0px",
-                "opacity": "80%"
+                "margin": "0px"
                }
               }
              }

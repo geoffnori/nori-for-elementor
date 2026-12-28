@@ -75,13 +75,22 @@ add_action(
 		$js = '(function(d,w){var m=' . wp_json_encode( $default ) . ';try{var s=' . ( $remember ? 'w.localStorage.getItem("nori-theme")' : 'null' ) . ';if(s==="dark"||s==="light"){m=s;}}catch(e){}'
 			. 'if(m==="system"){m=w.matchMedia&&w.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}'
 			. 'd.documentElement.setAttribute("data-nori-theme",m);})(document,window);';
-		if ( function_exists( 'wp_print_inline_script_tag' ) ) {
-			wp_print_inline_script_tag( $js, array( 'id' => 'nori-fe-theme' ) );
-		} else {
-			echo '<script id="nori-fe-theme">' . $js . '</script>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from sanitized settings above.
-		}
+		wp_print_inline_script_tag( $js, array( 'id' => 'nori-fe-theme' ) );
 	},
 	1
+);
+
+/** The translated name of an icon-only switch, for screen readers. */
+add_filter(
+	'nori_fe_js_config',
+	function ( $config, $key ) {
+		if ( 'dark-mode' === $key ) {
+			$config['label'] = __( 'Dark mode', 'nori-for-elementor' );
+		}
+		return $config;
+	},
+	10,
+	2
 );
 
 // The dark palette, as an inline style on its own handle (printed in <head>, before the page paints).

@@ -6,7 +6,7 @@
 	var N = w.NoriFE;
 	if (!N) { return; }
 
-	var opts = N.settings('dark-mode', { default: 'system', remember: true });
+	var opts = N.settings('dark-mode', { default: 'system', remember: true, label: 'Dark mode' });
 	var root = d.documentElement;
 	var KEY = 'nori-theme';
 
@@ -36,7 +36,7 @@
 			if (!t.hasAttribute('tabindex')) { t.setAttribute('tabindex', '0'); }
 		}
 		// An icon-only toggle still needs a name for screen readers.
-		if (!t.getAttribute('aria-label') && !(t.textContent || '').trim()) { t.setAttribute('aria-label', 'Dark mode'); }
+		if (!t.getAttribute('aria-label') && !(t.textContent || '').trim()) { t.setAttribute('aria-label', opts.label); }
 	}
 
 	function toggle(e, t) {
@@ -69,6 +69,11 @@
 				sync();
 			}).observe(d.body || root, { childList: true, subtree: true });
 		}
+		// The Back button can bring a page back exactly as it was left: apply a choice made since then.
+		w.addEventListener('pageshow', function (e) {
+			var choice = e.persisted && opts.remember ? stored() : null;
+			if (choice && choice !== current()) { set(choice, false); }
+		});
 		// Until the visitor picks, follow the system setting live.
 		if (opts.default === 'system' && w.matchMedia) {
 			var mq = w.matchMedia('(prefers-color-scheme: dark)');

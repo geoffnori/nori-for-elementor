@@ -17,12 +17,6 @@ class Admin_Modules_Screen {
 	/** @var Plugin */
 	private $plugin;
 
-	/** @var array */
-	private $var_status = array();
-
-	/** @var array|null Color variables for the pickers: [ 'nori' => [...], 'yours' => [...] ]. */
-	private $color_groups = null;
-
 	public function __construct( Plugin $plugin ) {
 		$this->plugin = $plugin;
 	}

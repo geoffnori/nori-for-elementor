@@ -8,7 +8,11 @@
 	var N = w.NoriFE;
 	if (!N || !N.Carousel) { return; }
 
-	var opts = N.settings('video-carousel', { arrows: true, ratio: '16-9', arrowStyle: 'circle', playStyle: 'ring' });
+	var opts = N.settings('video-carousel', {
+		arrows: true, ratio: '16-9', arrowStyle: 'circle', playStyle: 'ring',
+		regionLabel: 'Video carousel', roleLabel: 'carousel', prevLabel: 'Previous video', nextLabel: 'Next video',
+		playLabel: 'Play video', pauseLabel: 'Pause video', frameLabel: 'Video'
+	});
 	var RATIOS = { '16-9': '16 / 9', '4-3': '4 / 3', '1-1': '1 / 1', '9-16': '9 / 16' };
 	var PLAY = '<svg class="nori-vc-icon-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>' +
 		'<svg class="nori-vc-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
@@ -65,13 +69,18 @@
 		return img;
 	}
 
-	/** Loads the YouTube or Vimeo player on first play; after that, play and pause go through postMessage. */
 	/**
 	 * Before any copies are made: swap each YouTube or Vimeo player for a light placeholder with its
-	 * thumbnail, so copies never load a player and Elementor's own YouTube player never starts.
+	 * thumbnail, so copies never load a player and Elementor's own YouTube player never starts. A
+	 * self-hosted video is told to wait, so its copies don't all start loading: see loadNear().
 	 */
 	function prepare(slide) {
-		if (slide.querySelector('video')) { return; }
+		var v = slide.querySelector('video');
+		if (v) {
+			v.setAttribute('data-nori-preload', v.getAttribute('preload') || '');
+			v.setAttribute('preload', 'none');
+			return;
+		}
 		var info = findEmbed(slide);
 		if (!info) { return; }
 		var box = d.createElement('div');
@@ -90,6 +99,7 @@
 		}
 	}
 
+	/** Loads the YouTube or Vimeo player on first play; after that, play and pause go through postMessage. */
 	function embedPlayer(slide, box, info) {
 		var frame = null, playing = false;
 		function send(msg) { if (frame && frame.contentWindow) { frame.contentWindow.postMessage(msg, '*'); } }
@@ -107,7 +117,7 @@
 						q = 'autoplay=1&dnt=1&playsinline=1' + (info.hash ? '&h=' + info.hash : '') + (info.mute ? '&muted=1' : '') + (info.start ? '#t=' + info.start + 's' : '');
 						frame.src = 'https://player.vimeo.com/video/' + info.id + '?' + q;
 					}
-					frame.title = slide.getAttribute('aria-label') || 'Video';
+					frame.title = slide.getAttribute('aria-label') || opts.frameLabel;
 					frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
 					frame.setAttribute('allowfullscreen', '');
 					frame.className = 'nori-vc-frame';
@@ -134,8 +144,33 @@
 				playing = false;
 				send(info.kind === 'youtube' ? '{"event":"command","func":"pauseVideo","args":""}' : '{"method":"pause"}');
 			},
-			playing: function () { return playing; }
+			playing: function () { return playing; },
+			focus: function () { if (frame) { frame.focus({ preventScroll: true }); } }
 		};
+	}
+
+	/**
+	 * Lets videos load their first frame: the middle set, where the carousel lives, with the few copies that
+	 * show beside it, and whatever is on screen while moving past its ends. The other copies (most of them)
+	 * never load.
+	 */
+	function loadNear(api) {
+		var slide = api.slides[api.index];
+		var reach = Math.ceil(api.root.clientWidth / Math.max(1, slide.offsetWidth) / 2 - 0.5) + 1;
+		if (api.near === api.index + '/' + reach) { return; } // Nothing moved since last time.
+		api.near = api.index + '/' + reach;
+		api.slides.forEach(function (s, i) {
+			if (Math.abs(i - api.index) <= reach || (i >= api.base - reach && i < api.base + api.unit + reach)) { load(s); }
+		});
+	}
+
+	function load(slide) {
+		var v = slide.querySelector('video[data-nori-preload]');
+		if (!v) { return; }
+		var preload = v.getAttribute('data-nori-preload');
+		v.removeAttribute('data-nori-preload');
+		if (preload) { v.setAttribute('preload', preload); } else { v.removeAttribute('preload'); }
+		if (v.readyState === 0 && v.preload !== 'none') { v.load(); }
 	}
 
 	function videoPlayer(v) {
@@ -147,7 +182,6 @@
 			var src = v.querySelector('source');
 			if (src && src.src) { v.src = src.src; }
 		}
-		if (v.readyState === 0 && v.preload !== 'none') { v.load(); }
 		return {
 			play: function () { v.play().catch(function () {}); },
 			pause: function () { if (!v.paused) { v.pause(); } },
@@ -177,7 +211,7 @@
 		var btn = d.createElement('button');
 		btn.type = 'button';
 		btn.className = 'nori-vc-play';
-		btn.setAttribute('aria-label', 'Play video');
+		btn.setAttribute('aria-label', opts.playLabel);
 		btn.setAttribute('data-nori-drag', ''); // Covers the whole video, so a drag can start on it.
 		btn.innerHTML = '<span class="nori-vc-play__ring">' + PLAY + '</span>';
 		if (slide.classList.contains('nori-carousel-clone')) { btn.setAttribute('tabindex', '-1'); }
@@ -191,13 +225,16 @@
 			player.play();
 			if (info) {
 				// The player's own controls take over; the play button comes back if the slide leaves the center.
+				var focused = d.activeElement === btn;
 				slide.classList.add('is-playing-np');
-				btn.setAttribute('aria-label', 'Pause video');
+				btn.setAttribute('aria-label', opts.pauseLabel);
+				// The button is gone now: a keyboard user carries on in the player instead of at the top of the page.
+				if (focused) { player.focus(); }
 			}
 		});
 		if (!v) { return; }
-		v.addEventListener('play', function () { slide.classList.add('is-playing-np'); btn.setAttribute('aria-label', 'Pause video'); v.setAttribute('controls', ''); });
-		v.addEventListener('pause', function () { slide.classList.remove('is-playing-np'); btn.setAttribute('aria-label', 'Play video'); });
+		v.addEventListener('play', function () { slide.classList.add('is-playing-np'); btn.setAttribute('aria-label', opts.pauseLabel); v.setAttribute('controls', ''); });
+		v.addEventListener('pause', function () { slide.classList.remove('is-playing-np'); btn.setAttribute('aria-label', opts.playLabel); });
 		v.addEventListener('ended', function () { slide.classList.remove('is-playing-np'); v.removeAttribute('controls'); });
 		slide.addEventListener('mouseleave', function () { if (v.paused) { v.removeAttribute('controls'); } });
 	}
@@ -206,7 +243,8 @@
 		if (root.getAttribute('data-nori-vc-root')) { return; }
 		root.setAttribute('data-nori-vc-root', '1');
 		if (RATIOS[opts.ratio]) { root.style.setProperty('--nori-vc-ratio', RATIOS[opts.ratio]); }
-		Array.prototype.forEach.call(root.children, prepare);
+		// A single video isn't made into a carousel (there is nothing to move to), so it keeps its own player.
+		if (root.children.length > 1) { Array.prototype.forEach.call(root.children, prepare); }
 
 		new N.Carousel(root, {
 			when: function () { return true; },
@@ -214,6 +252,7 @@
 			autoplay: 0,
 			minUnit: 4, // Two videos loop as A B A B, so moving between them never lands on a loop jump.
 			centerOnClick: true,
+			labels: { region: opts.regionLabel, role: opts.roleLabel },
 			onBuild: function (api) {
 				api.slides.forEach(function (s) { enhance(api, s); });
 				var wrap = d.createElement('div');
@@ -221,14 +260,14 @@
 				root.parentNode.insertBefore(wrap, root);
 				wrap.appendChild(root);
 				if (!opts.arrows) { return; }
-				var prev = arrow('nori-vc-prev', 'Previous video', 'M7 1L1 7L7 13');
-				var next = arrow('nori-vc-next', 'Next video', 'M1 1L7 7L1 13');
+				var prev = arrow('nori-vc-prev', opts.prevLabel, 'M7 1L1 7L7 13');
+				var next = arrow('nori-vc-next', opts.nextLabel, 'M1 1L7 7L1 13');
 				prev.addEventListener('click', function () { api.go(-1); });
 				next.addEventListener('click', function () { api.go(1); });
 				wrap.appendChild(prev);
 				wrap.appendChild(next);
 			},
-			onActive: function (api) { pauseOthers(api, api.index); }
+			onActive: function (api) { pauseOthers(api, api.index); loadNear(api); }
 		});
 	}
 

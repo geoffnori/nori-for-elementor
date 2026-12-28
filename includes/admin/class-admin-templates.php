@@ -57,10 +57,10 @@ class Admin_Templates {
 		);
 	}
 
-	/** @return array{message: string, type: string, links?: array} */
 	/**
 	 * @param string $style   The look (a key of Templates::styles()); '' keeps the site's.
 	 * @param bool   $replace Make both again in that style (the old ones go to the trash).
+	 * @return array{message: string, type: string, links?: array}
 	 */
 	public function create_site_parts( $style = '', $replace = false ) {
 		$r = $this->plugin->site_parts->create( array(), $replace ? array( 'header', 'footer' ) : array(), $style );

@@ -21,7 +21,7 @@
    "label": "Phone",
    "type": "text",
    "required": true,
-   "sample": "(555) 010-0148"
+   "sample": "(541) 555-0148"
   },
   "email": {
    "label": "Email",
@@ -31,7 +31,7 @@
   "address": {
    "label": "Address",
    "type": "text",
-   "sample": "123 Main Street, Your Town"
+   "sample": "412 NE Pine Ave, Bend, OR"
   },
   "hours": {
    "label": "Hours",
@@ -47,16 +47,16 @@
    },
    "sample": [
     {
-     "days": "Mon – Fri",
-     "time": "7:00 am – 6:00 pm"
+     "days": "Mon–Fri",
+     "time": "7am–6pm"
     },
     {
-     "days": "Saturday",
-     "time": "8:00 am – 2:00 pm"
+     "days": "Sat",
+     "time": "8am–2pm"
     },
     {
-     "days": "Sunday",
-     "time": "Closed"
+     "days": "Sun",
+     "time": "Emergencies only"
     }
    ],
    "help": "Opening hours, one row per day or range. Leave empty when times change (classes, appointments) and give hours_note and schedule instead."
@@ -168,6 +168,10 @@
                 "desktop": {
                  "color": "var(text)",
                  "margin": "0px"
+                },
+                "mobile": {
+                 "display": "flex",
+                 "line-height": "1.8em"
                 }
                },
                "link": "{email|mailto}",
@@ -482,6 +486,10 @@
                 "desktop": {
                  "color": "var(text)",
                  "margin": "0px"
+                },
+                "mobile": {
+                 "display": "flex",
+                 "line-height": "1.8em"
                 }
                },
                "link": "{email|mailto}",
@@ -867,6 +875,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -1276,6 +1288,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -1585,6 +1601,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -1920,6 +1940,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -2233,6 +2257,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -2650,6 +2678,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -2981,6 +3013,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -3139,8 +3175,7 @@
                "css": {
                 "desktop": {
                  "color": "var(on-accent)",
-                 "margin": "0px",
-                 "opacity": "70%"
+                 "margin": "0px"
                 }
                },
                "if": "hours_label"
@@ -3154,8 +3189,7 @@
                "css": {
                 "desktop": {
                  "color": "var(on-accent)",
-                 "margin": "0px",
-                 "opacity": "70%"
+                 "margin": "0px"
                 }
                },
                "unless": "hours_label"
@@ -3488,6 +3522,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -3774,6 +3812,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -3891,8 +3933,7 @@
                "css": {
                 "desktop": {
                  "color": "var(on-accent)",
-                 "margin": "0px",
-                 "opacity": "70%"
+                 "margin": "0px"
                 }
                },
                "if": "hours_label"
@@ -3906,8 +3947,7 @@
                "css": {
                 "desktop": {
                  "color": "var(on-accent)",
-                 "margin": "0px",
-                 "opacity": "70%"
+                 "margin": "0px"
                 }
                },
                "unless": "hours_label"
@@ -4230,6 +4270,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -4513,6 +4557,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -4761,10 +4809,10 @@
             "desktop": {
              "flex-direction": "column",
              "align-items": "stretch",
-             "background": "var(primary)",
+             "background": "var(band)",
              "border-width": "2px",
              "border-style": "solid",
-             "border-color": "var(primary)",
+             "border-color": "var(band)",
              "flex": {
               "flexGrow": 1,
               "flexShrink": 1,
@@ -5013,6 +5061,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -5299,6 +5351,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -5749,6 +5805,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -6048,6 +6108,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -6169,8 +6233,7 @@
                "css": {
                 "desktop": {
                  "color": "var(on-accent)",
-                 "margin": "0px",
-                 "opacity": "70%"
+                 "margin": "0px"
                 }
                },
                "if": "hours_label"
@@ -6184,8 +6247,7 @@
                "css": {
                 "desktop": {
                  "color": "var(on-accent)",
-                 "margin": "0px",
-                 "opacity": "70%"
+                 "margin": "0px"
                 }
                },
                "unless": "hours_label"
@@ -6493,6 +6555,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -6774,6 +6840,10 @@
               "desktop": {
                "color": "var(text)",
                "margin": "0px"
+              },
+              "mobile": {
+               "display": "flex",
+               "line-height": "1.8em"
               }
              },
              "link": "{email|mailto}",
@@ -6889,9 +6959,8 @@
                ],
                "css": {
                 "desktop": {
-                 "color": "var(primary)",
-                 "margin": "0px",
-                 "opacity": "70%"
+                 "color": "var(muted)",
+                 "margin": "0px"
                 }
                },
                "if": "hours_label"
@@ -6904,9 +6973,8 @@
                ],
                "css": {
                 "desktop": {
-                 "color": "var(primary)",
-                 "margin": "0px",
-                 "opacity": "70%"
+                 "color": "var(muted)",
+                 "margin": "0px"
                 }
                },
                "unless": "hours_label"

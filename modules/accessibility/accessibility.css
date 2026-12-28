@@ -1,6 +1,7 @@
 /* Nori: Accessibility Enhancements.
-   A two-tone focus ring (dark outline + light halo) that stays visible on light and dark backgrounds. */
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+   A two-tone focus ring (dark outline + light halo) that stays visible on light and dark backgrounds.
+   Not on a section that Smooth Scroll moved focus to (data-nori-anchor): that isn't a control. */
+:where(a, button, input, select, textarea, summary, [tabindex]:not([data-nori-anchor])):focus-visible {
 	outline: var(--focus-width-np, var(--nori-focus-width, 3px)) solid var(--nori-focus-color, #000) !important;
 	outline-offset: var(--focus-width-np, var(--nori-focus-width, 3px)) !important;
 	box-shadow: 0 0 0 calc(var(--focus-width-np, var(--nori-focus-width, 3px)) * 2) var(--nori-focus-halo, #fff) !important;

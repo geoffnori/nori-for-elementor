@@ -3,7 +3,6 @@
   --line:#E2E2E2; --line-2:#CFCFCF;
   --volt:#D6FF00; --volt-soft:#F5FFCC; --volt-text:#4A5A00;
   --amber:#8A5A00; --amber-soft:#FFF6DB; --amber-line:#E7C27A; --red:#B42318; --red-soft:#FFF1F0; --blue-soft:#EEF4FB; --blue-line:#B9D0EA;
-  --wp-bar:#1D2327; --wp-menu:#1D2327; --wp-text:#F0F0F1; --wp-text-2:#C3C4C7; --wp-blue:#2271B1;
   --font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --bp:#0C4A6E; --ba:#7DD3FC; --bo:#0C1A2B; --bb:#FFFFFF; --bs:#F0F9FF; --bl:#D9E6EF; --bm:#4A6275; --bt:#0F172A;
@@ -64,8 +63,6 @@ body.nori-admin .nori-app-wrap{margin:0}
 #nori-app .btn.primary:disabled{box-shadow:none}
 #nori-app .btn.sm{min-height:28px;padding:4px 10px;font-size:12.5px}
 #nori-app .btn.xs{min-height:24px;padding:2px 8px;font-size:12px;font-weight:600}
-#nori-app .btn.ghost{border-color:transparent;background:none}
-#nori-app .btn.ghost:hover{border-color:var(--ink)}
 #nori-app .btn.danger{color:var(--red);border-color:#E3B3AE}
 #nori-app .btn.danger.on{background:var(--red-soft)}
 #nori-app .btn svg{width:15px;height:15px}
@@ -126,13 +123,12 @@ body.nori-admin .nori-app-wrap{margin:0}
 #nori-app .callout .grow{flex:1;min-width:0;display:grid;gap:4px}
 #nori-app .note{font-size:12.5px;color:var(--muted)}
 #nori-app .ok{color:var(--volt-text);font-weight:600}
-#nori-app .warn-t{color:var(--amber);font-weight:600}
 #nori-app .swatch{display:inline-block;width:18px;height:18px;border:1px solid var(--line-2);vertical-align:middle;flex:none}
 #nori-app .sw{position:relative;width:40px;height:22px;border:1.5px solid var(--ink);background:var(--surface);cursor:pointer;flex:none;padding:0}
 #nori-app .sw::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;background:var(--ink);transition:transform .15s}
 #nori-app .sw[aria-checked="true"]{background:var(--volt)}
 #nori-app .sw[aria-checked="true"]::after{transform:translateX(17px)}
-#nori-app .sw.changed{outline:2px dashed var(--amber);outline-offset:2px}
+#nori-app .sw.changed:not(:focus-visible){outline:2px dashed var(--amber);outline-offset:2px}
 #nori-app .list{list-style:none}
 #nori-app .list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 #nori-app .list li:first-child{border-top:0}
@@ -185,8 +181,6 @@ body.nori-admin .nori-app-wrap{margin:0}
 #nori-app .modchips span{font-size:11.5px;font-weight:600;border:1px solid var(--line-2);padding:2px 6px}
 #nori-app .modchips span.on{background:var(--volt);border-color:var(--ink)}
 #nori-app .foot td, #nori-app .foot th{padding:6px 8px}
-#nori-app .mock-note{display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--volt-soft);border:1px solid var(--volt-text);font-size:12.5px;color:var(--text-2);margin-bottom:16px}
-#nori-app .mock-note b{font:700 10.5px var(--mono);letter-spacing:.08em;background:var(--ink);color:var(--volt);padding:3px 6px}
 #nori-app .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
 #nori-app .toolbar .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #nori-app .filter{height:32px;border:1px solid var(--line-2);padding:0 10px;min-width:170px;background:var(--surface)}
@@ -213,6 +207,8 @@ body.nori-admin .nori-app-wrap{margin:0}
 #nori-app td.acts{white-space:nowrap;text-align:right}
 #nori-app td.acts .link+.link{margin-left:10px}
 #nori-app td.chev{width:30px;text-align:center;color:var(--muted)}
+#nori-app td.chev button{display:grid;place-items:center;width:28px;height:28px;margin:-6px;border:0;background:none;padding:0;cursor:pointer}
+#nori-app h1:focus{outline:none;box-shadow:none} /* Focused by script when a screen opens, so screen readers say its name. */
 #nori-app td.chev svg{width:14px;height:14px;transition:transform .15s}
 #nori-app tr.it.open td.chev svg{transform:rotate(180deg)}
 #nori-app .group-row td{background:var(--stage);font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);padding:6px 12px}
@@ -278,10 +274,6 @@ body.nori-admin .nori-app-wrap{margin:0}
 #nori-app .fc-static{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:440px}
 #nori-app .fc-static div{background:var(--bs);border:1px solid var(--bl);border-radius:8px;padding:8px;min-height:80px;font-size:12px;font-weight:700;color:var(--bp)}
 #nori-app .frame{margin:0 auto;border:1px solid var(--line-2);background:var(--surface);padding:6px;border-radius:10px}
-#nori-app .dm-top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:14px 16px}
-#nori-app .dm-top h2{font-size:16px}
-#nori-app .dm-top p{color:var(--muted);font-size:13px;max-width:80ch}
-#nori-app .dm-top .swl{display:flex;gap:10px;align-items:center;font-weight:700}
 #nori-app .mod-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 #nori-app .mod-grid>div{padding:16px;min-width:0;display:grid;gap:14px;align-content:start}
 #nori-app .mod-grid>div+div{border-left:1px solid var(--line)}
@@ -319,7 +311,6 @@ body.nori-admin .nori-app-wrap{margin:0}
 #nori-app .pick label{display:flex;gap:6px;align-items:center;border:1px solid var(--line-2);padding:5px 10px;cursor:pointer;font-weight:600;font-size:13px}
 #nori-app .pick label:has(input:checked){border-color:var(--ink);background:var(--volt-soft)}
 #nori-app .pick input{accent-color:var(--ink)}
-#nori-app .cat-sec+.cat-sec{margin-top:26px}
 #nori-app .cat-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 #nori-app .cat-top h2{font-size:16px;font-weight:700}
 #nori-app .cat-top p{font-size:13px;color:var(--muted);max-width:80ch;flex-basis:100%}
@@ -450,7 +441,7 @@ body.nori-admin .nori-app-wrap{margin:0}
 #nori-app .presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 #nori-app .preset{border:1px solid var(--line-2);background:var(--surface);padding:10px;cursor:pointer;text-align:left;display:grid;gap:8px}
 #nori-app .preset:hover{border-color:var(--ink)}
-#nori-app .preset[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--volt-soft)}
+#nori-app .preset[aria-pressed="true"], #nori-app .preset[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--volt-soft)}
 #nori-app .preset .sw4{display:grid;grid-template-columns:repeat(4,1fr) 1.3fr;height:24px;border:1px solid var(--line-2)}
 #nori-app .preset .sw4 i{display:block}
 #nori-app .preset .sw4 i:last-child{display:grid;place-items:center}
@@ -533,7 +524,7 @@ body.nori-admin .nori-app-wrap{margin:0}
 @media (max-width:1050px){
 #nori-app .mod-grid{grid-template-columns:minmax(0,1fr)}
 #nori-app .mod-grid>div+div{border-left:0;border-top:1px solid var(--line)}
-#nori-app .pending{display:none}
+#nori-app .pending{position:absolute;width:1px;height:1px;clip:rect(1px,1px,1px,1px)} /* Still read out by screen readers; the button shows the count. */
 
 }
 @media (max-width:900px){
@@ -544,13 +535,12 @@ body.nori-admin .nori-app-wrap{margin:0}
 #nori-app .menu-btn{display:inline-flex}
 #nori-app .work{overflow:visible;padding:18px 16px 48px}
 #nori-app .search{order:3;flex-basis:100%;max-width:none}
-#nori-app .top{flex-wrap:wrap;padding:10px 16px}
+#nori-app .top{flex-wrap:wrap;padding:10px 16px;position:sticky;top:var(--wp-admin--admin-bar--height,32px);z-index:60}
 #nori-app .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 #nori-app .stats button:nth-child(3){border-left:0}
 #nori-app .stats button:nth-child(n+3){border-top:1px solid var(--line)}
 #nori-app .site-card, #nori-app .type-wrap, #nori-app .duo, #nori-app .ts-ctl{grid-template-columns:minmax(0,1fr)}
 #nori-app .ts-ctl{gap:12px}
-#nori-app .looks{grid-template-columns:repeat(2,minmax(0,1fr))}
 #nori-app .looks{grid-template-columns:minmax(0,1fr)}
 #nori-app .fc-static{grid-template-columns:minmax(0,1fr)}
 #nori-app .site-card img{border-right:0;border-bottom:1px solid var(--line)}
@@ -570,10 +560,12 @@ body.nori-admin .nori-app-wrap{margin:0}
 
 }
 
-#nori-app .toast.has-links{pointer-events:auto;user-select:auto}
+#nori-app .toast.stays{pointer-events:auto;user-select:auto}
+#nori-app .toast .tclose{border:0;background:none;padding:4px;margin:-3px -6px -3px 0;cursor:pointer;display:grid}
+#nori-app .toast .tclose svg{width:14px;height:14px;color:inherit;margin:0}
 #nori-app .toast a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 #nori-app .toast.is-error{border-left-color:var(--red)}
-#nori-app .toast.is-error svg{color:var(--red)}
+#nori-app .toast.is-error>svg{color:var(--red)}
 #nori-app blockquote{margin:6px 0 0;padding:8px 12px;border-left:3px solid var(--line-2);color:var(--text-2)}
 #nori-app .hero .card-b{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 #nori-app .hero h2{font-size:17px;margin:0}
@@ -616,3 +608,6 @@ body.nori-admin .nori-app-wrap{margin:0}
 #nori-app .pairs .pk-teams-up{background:var(--volt-soft);border-color:var(--ink);color:var(--ink)}
 #nori-app .pairs .link{padding:0;font:inherit;font-weight:600}
 @media (max-width:600px){#nori-app .pairs li{grid-template-columns:1fr;gap:4px}}
+@media (max-width:600px){
+#nori-app .top{top:0} /* WordPress's bar scrolls away on phones. */
+}

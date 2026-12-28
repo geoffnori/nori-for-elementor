@@ -18,8 +18,9 @@ html.nori-js .custom-marquee-np.nori-marquee-ready {
 	will-change: transform;
 }
 .custom-marquee-np[data-marquee-direction="right"] .nori-marquee-track { animation-direction: reverse; }
-.custom-marquee-np:not(.no-hover-pause-np):hover .nori-marquee-track,
-.custom-marquee-np:focus-within .nori-marquee-track,
+/* Holds still under the mouse and while a link in it has focus, except right after Play was pressed. */
+.custom-marquee-np:not(.no-hover-pause-np):not(.nori-marquee-play):hover .nori-marquee-track,
+.custom-marquee-np.nori-marquee-focus .nori-marquee-track,
 .custom-marquee-np.is-paused-np .nori-marquee-track { animation-play-state: paused; }
 
 @keyframes nori-marquee {
@@ -27,7 +28,8 @@ html.nori-js .custom-marquee-np.nori-marquee-ready {
 	to { transform: translateX(-100%); }
 }
 
-/* Pause/play control (WCAG 2.2.2): small, shown on hover and keyboard focus. */
+/* Pause/play control (WCAG 2.2.2): small, shown on hover and keyboard focus, and on a touch screen, where
+   there is no hover, once the row has been touched. */
 .nori-marquee-toggle {
 	position: absolute;
 	inset-block-start: 4px;
@@ -46,9 +48,14 @@ html.nori-js .custom-marquee-np.nori-marquee-ready {
 	transition: opacity 0.2s;
 }
 .custom-marquee-np:hover .nori-marquee-toggle,
+.nori-marquee-touched .nori-marquee-toggle,
 .nori-marquee-toggle:focus-visible { opacity: 1; }
 
+/* Reduced motion: the row stands still. If it doesn't fit, it shows each item once and scrolls sideways, so
+   nothing is out of reach. */
 @media (prefers-reduced-motion: reduce) {
 	.nori-marquee-track { animation: none !important; }
+	html.nori-js .custom-marquee-np.nori-marquee-ready.nori-marquee-wide { overflow-x: auto !important; }
+	.nori-marquee-wide > .nori-marquee-track[aria-hidden="true"] { display: none; }
 	.nori-marquee-toggle { display: none; }
 }

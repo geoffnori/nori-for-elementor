@@ -341,24 +341,27 @@ class Modules {
 	 * Elementor variable) still equals one of its "previous_defaults" was never customized, so it
 	 * follows the new default. Custom values are left alone.
 	 *
+	 * Runs once per site: every "previous_defaults" is from before 0.10.0, the version that set
+	 * nori_fe_links_migrated. After that, a value that equals an old default is one the owner chose.
+	 * A default that changes later needs its own once-only marker.
+	 *
 	 * @return string[] Variable keys that were updated in Elementor.
 	 */
 	public function migrate_defaults() {
+		if ( get_option( 'nori_fe_links_migrated' ) ) {
+			return array();
+		}
+		update_option( 'nori_fe_links_migrated', 1, false );
 		$all     = get_option( self::SETTINGS_OPTION, array() );
 		$all     = is_array( $all ) ? $all : array();
 		$changed = false;
 		$vars    = array();
 		$linked  = array(); // Own variables of settings that now link to another variable by default.
-		$links_done = (bool) get_option( 'nori_fe_links_migrated' );
-		if ( ! $links_done ) {
-			update_option( 'nori_fe_links_migrated', 1, false );
-		}
 		foreach ( $this->all() as $key => $module ) {
 			foreach ( (array) ( $module['settings'] ?? array() ) as $field ) {
 				$old = array_map( 'strtolower', (array) ( $field['previous_defaults'] ?? array() ) );
 				// A color that now links to a variable used to default to its plain color.
-				// Once only (0.10.0), so a custom color the user picks later is never taken back.
-				$links = ! $links_done && ! empty( $field['link'] ) && self::pickable( $field );
+				$links = ! empty( $field['link'] ) && self::pickable( $field );
 				if ( $links ) {
 					$old[] = strtolower( (string) $field['default'] );
 				}

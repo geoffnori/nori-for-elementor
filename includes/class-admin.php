@@ -32,9 +32,6 @@ class Admin {
 	/** Nori is free; this is where people can chip in. A plain link: no Ko-fi script loads in WP Admin. */
 	const SUPPORT_URL = 'https://ko-fi.com/E6H3280AYK';
 
-	/** @var Plugin */
-	private $plugin;
-
 	/** @var Admin_Modules_Screen */
 	private $modules_screen;
 
@@ -51,7 +48,6 @@ class Admin {
 	private $app;
 
 	public function __construct( Plugin $plugin ) {
-		$this->plugin         = $plugin;
 		$this->modules_screen = new Admin_Modules_Screen( $plugin );
 		$this->overview       = new Admin_Overview( $plugin );
 		$this->hubspot        = new Admin_HubSpot( $plugin );
@@ -129,7 +125,7 @@ class Admin {
 		}
 		wp_enqueue_style( 'nori-fe-app', NORI_FE_URL . 'assets/admin/app.css', array(), NORI_FE_VERSION );
 		wp_enqueue_script( 'nori-fe-app', NORI_FE_URL . 'assets/admin/app.js', array( 'wp-i18n' ), NORI_FE_VERSION, true );
-		wp_set_script_translations( 'nori-fe-app', 'nori-for-elementor', NORI_FE_DIR . 'languages' );
+		wp_set_script_translations( 'nori-fe-app', 'nori-for-elementor' );
 		$boot = array(
 			'rest'  => esc_url_raw( rest_url( Admin_App::REST_NS . '/admin/' ) ),
 			'nonce' => wp_create_nonce( 'wp_rest' ),

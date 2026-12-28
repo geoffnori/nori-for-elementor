@@ -6,7 +6,7 @@
 	var N = w.NoriFE;
 	if (!N || !N.Carousel) { return; }
 
-	var opts = N.settings('faded-carousel', { desktopCount: '3', autoplay: true, interval: 4, pauseButton: false });
+	var opts = N.settings('faded-carousel', { desktopCount: '3', autoplay: true, interval: 4, pauseButton: false, regionLabel: 'Carousel', roleLabel: 'carousel', pauseLabel: 'Pause carousel', playLabel: 'Play carousel' });
 	var small = w.matchMedia('(max-width: 1024px)'); // Elementor's tablet breakpoint.
 
 	function make(root, mobileOnly) {
@@ -18,6 +18,7 @@
 			autoplay: opts.autoplay ? opts.interval : 0,
 			pauseButton: !!opts.pauseButton,
 			minUnit: 4,
+			labels: { region: opts.regionLabel, role: opts.roleLabel, pause: opts.pauseLabel, play: opts.playLabel },
 			centerOnClick: false
 		});
 	}

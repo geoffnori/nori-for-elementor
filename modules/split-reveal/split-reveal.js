@@ -31,6 +31,10 @@
 		if (!els.length || N.reducedMotion()) { return; }
 		var opts = N.settings('split-reveal', { stagger: 60, duration: 900 });
 
+		// Long text would take many seconds at the full step per word, so its words follow each other faster:
+		// the last one never waits longer than the last of 24 words would.
+		function step(words) { return Number(opts.stagger) * Math.min(1, 24 / Math.max(1, words)); }
+
 		function reveal(el) {
 			el.classList.add('nori-sr-in');
 			// Delays are only for the entrance; drop them once it's done.
@@ -38,7 +42,7 @@
 				var ws = el.querySelectorAll('.nori-sr-w > span');
 				for (var i = 0; i < ws.length; i++) { ws[i].style.removeProperty('transition-delay'); }
 				el.classList.add('nori-sr-done');
-			}, Number(opts.duration) + ws_count(el) * Number(opts.stagger) + 50);
+			}, Number(opts.duration) + ws_count(el) * step(ws_count(el)) + 50);
 		}
 		function ws_count(el) { return el.querySelectorAll('.nori-sr-w').length; }
 
@@ -46,7 +50,8 @@
 		// arrive first, so the two animations follow each other instead of overlapping.
 		function whenSettled(el, go) {
 			var sfb = el.closest('.slide-fade-blur-np');
-			if (sfb && !sfb.classList.contains('is-visible-np')) {
+			// Without its module the class does nothing, so there is no entrance to wait for.
+			if (sfb && N.config['slide-fade-blur'] && !sfb.classList.contains('is-visible-np')) {
 				var mo = new w.MutationObserver(function () {
 					if (sfb.classList.contains('is-visible-np')) { mo.disconnect(); w.setTimeout(go, 150); }
 				});
@@ -66,11 +71,37 @@
 			go();
 		}
 
+		var waiting = []; // Text that hasn't come in yet.
+		function arrive(el) {
+			var at = waiting.indexOf(el);
+			if (at === -1) { return; }
+			waiting.splice(at, 1);
+			io.unobserve(el);
+			whenSettled(el, function () { reveal(el); });
+		}
+
 		var io = 'IntersectionObserver' in w ? new w.IntersectionObserver(function (entries) {
-			entries.forEach(function (en) {
-				if (en.isIntersecting) { io.unobserve(en.target); whenSettled(en.target, function () { reveal(en.target); }); }
-			});
+			entries.forEach(function (en) { if (en.isIntersecting) { arrive(en.target); } });
 		}, { rootMargin: '0px 0px -10% 0px' }) : null;
+
+		// Text in the last strip of the page can't scroll up past that 10%: show it at the end of the page.
+		var queued = false;
+		function check() {
+			queued = false;
+			if (!waiting.length || !N.atPageEnd()) { return; }
+			waiting.filter(function (el) {
+				var r = el.getBoundingClientRect();
+				return r.height > 0 && r.top < w.innerHeight && r.bottom > 0;
+			}).forEach(arrive);
+		}
+		function schedule() {
+			if (!queued && waiting.length) { queued = true; w.requestAnimationFrame(check); }
+		}
+		if (io) {
+			w.addEventListener('scroll', schedule, { passive: true });
+			w.addEventListener('resize', schedule, { passive: true });
+			w.addEventListener('load', schedule);
+		}
 
 		for (var i = 0; i < els.length; i++) {
 			var el = els[i], list = [];
@@ -78,9 +109,11 @@
 			// there: leave that text whole.
 			if (el.closest('.video-text-np')) { continue; }
 			split(el, list);
-			list.forEach(function (sp, j) { sp.style.transitionDelay = (j * Number(opts.stagger)) + 'ms'; });
+			var wait = step(list.length);
+			for (var j = 0; j < list.length; j++) { list[j].style.transitionDelay = (j * wait) + 'ms'; }
 			el.classList.add('nori-sr');
-			if (io) { io.observe(el); } else { reveal(el); }
+			if (io) { waiting.push(el); io.observe(el); } else { reveal(el); }
 		}
+		schedule();
 	});
 })(window, document);

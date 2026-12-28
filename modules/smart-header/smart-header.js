@@ -20,6 +20,12 @@
 			}
 		}
 
+		// A click leaves focus on a menu link too, and shouldn't pin the header: only keyboard focus does
+		// (and typing in a field, such as a search box in the header).
+		function keyboardFocus() {
+			try { return d.activeElement.matches(':focus-visible'); } catch (e) { return true; }
+		}
+
 		function update() {
 			var y = w.pageYOffset || d.documentElement.scrollTop;
 			if (y <= TOP_ZONE) {
@@ -30,7 +36,7 @@
 				for (var i = 0; i < headers.length; i++) {
 					if (headers[i].contains(d.activeElement)) { focusInside = true; }
 				}
-				setHidden(y > lastY && !focusInside);
+				setHidden(y > lastY && !(focusInside && keyboardFocus()));
 			} else {
 				ticking = false;
 				return;

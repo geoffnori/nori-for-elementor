@@ -25,10 +25,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 class HubSpot_Bridges {
 
 	const OPTION  = 'nori_fe_hubspot_bridges';
-	/** Error types a visitor's browser may report (HubSpot's, plus the bridge's own). Anything else is stored as OTHER. */
-	const REPORT_TYPES = array( 'REQUIRED_FIELD', 'FIELD_NOT_IN_FORM_DEFINITION', 'INVALID_EMAIL', 'BLOCKED_EMAIL', 'INVALID_NUMBER', 'NUMBER_OUT_OF_RANGE', 'INVALID_PHONE', 'INPUT_TOO_LARGE', 'MAX_NUMBER_OF_SUBMITTED_VALUES_EXCEEDED', 'INVALID_LEGAL_OPTION_FORMAT', 'INVALID_METADATA', 'FORM_NOT_FOUND', 'HTTP', 'NETWORK' );
 	const REPORTS = 'nori_fe_hubspot_reports';
 	const MODULE  = 'hubspot-bridge';
+
+	/** Error types a visitor's browser may report (HubSpot's, plus the bridge's own). Anything else is stored as OTHER. */
+	const REPORT_TYPES = array( 'REQUIRED_FIELD', 'FIELD_NOT_IN_FORM_DEFINITION', 'INVALID_EMAIL', 'BLOCKED_EMAIL', 'INVALID_NUMBER', 'NUMBER_OUT_OF_RANGE', 'INVALID_PHONE', 'INPUT_TOO_LARGE', 'MAX_NUMBER_OF_SUBMITTED_VALUES_EXCEEDED', 'INVALID_LEGAL_OPTION_FORMAT', 'INVALID_METADATA', 'FORM_NOT_FOUND', 'HTTP', 'NETWORK' );
 
 	/** Atomic form field widgets that hold a value. */
 	const FIELD_WIDGETS = array( 'e-form-input', 'e-form-textarea', 'e-form-select', 'e-form-checkbox', 'e-form-radio-button', 'e-form-date-picker', 'e-form-time-picker', 'e-form-file-upload' );
@@ -536,7 +537,7 @@ class HubSpot_Bridges {
 	 */
 	public function ensure_class( array $bridge ) {
 		if ( ! Plugin::atomic_available() ) {
-			return new WP_Error( 'nori_fe_hs_atomic', __( 'Elementor\'s Atomic editor isn\'t active, so the bridge class can\'t be added yet.', 'nori-for-elementor' ) );
+			return new WP_Error( 'nori_fe_hs_atomic', '' !== Plugin::classes_need() ? Plugin::classes_need() : __( 'Elementor\'s Atomic editor isn\'t active, so the bridge class can\'t be added yet.', 'nori-for-elementor' ) );
 		}
 		if ( ! current_user_can( 'elementor_global_classes_update_class' ) ) {
 			return new WP_Error( 'nori_fe_no_class_cap', __( 'Your account can\'t edit Elementor global classes yet. Open any Elementor screen in WP Admin once, then try again.', 'nori-for-elementor' ) );

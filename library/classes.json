@@ -955,7 +955,7 @@
         {
           "key": "fx-card-hover",
           "label": "fx-card-hover-np",
-          "description": "Smooth 200ms 3px upward lift with subtle drop shadow depth on hover",
+          "description": "Lifts 4px with a soft shadow on hover, over 200ms",
           "styles": {
             "desktop": {
               "transition": [
@@ -1539,7 +1539,7 @@
         {
           "key": "svg-mover",
           "label": "svg-mover-np",
-          "description": "Put on an icon (SVG) inside a .btn-underline-np button: it nudges forward on hover. Called btn-arrow-np before 0.10.0.",
+          "description": "Put on an icon (SVG) inside a .btn-underline-np button: it nudges forward on hover. Called btn-arrow-np before 0.10.1.",
           "styles": {},
           "priority": 10,
           "module": "button-underline",

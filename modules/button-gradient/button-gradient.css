@@ -1,10 +1,11 @@
 /* Nori: Button Gradient Shift. Add .btn-gradient-np (filled) or .btn-gradient-outline-np (outline)
    to a button container. On hover and keyboard focus the gradient slides across the button.
    Colors, angle, speed and outline width come from WP Admin > Nori > Modules; the five colors are
-   Elementor variables (btn-gradient-1-np to btn-gradient-5-np, or any color variable you pick). Pressing nudges it down 1px. */
+   Elementor variables (btn-gradient-1-np to btn-gradient-5-np, or any color variable you pick). Pressing nudges it down 1px.
+   Some selectors name the class twice: Elementor's own .e-con and .e-con::before rules (content, border-radius,
+   transition) load after this file and would win a tie. */
 .btn-gradient-np,
 .btn-gradient-outline-np {
-	/* Five colors, twice, so sliding from one half to the other loops without a seam. */
 	/* The five colors there and back (1 2 3 4 5 4 3 2 1), twice as wide as the button: at rest you see
 	   1 to 5, on hover the gradient slides over to 5 to 1. No seam, and no muddy blend at the edge. */
 	--nori-grad-image: linear-gradient(
@@ -33,8 +34,8 @@
 	   (transparent) border and shows as a thin stroke around the button. */
 	background-origin: border-box !important;
 	background-repeat: no-repeat !important;
-	transition: var(--nori-grad-move), transform 0.2s ease, box-shadow 0.3s ease, color 0.3s ease;
 }
+.btn-gradient-np.btn-gradient-np { transition: var(--nori-grad-move), transform 0.2s ease, box-shadow 0.3s ease, color 0.3s ease; }
 :where(.btn-gradient-np) { color: var(--nori-grad-text, #121212); }
 .btn-gradient-np { border-color: transparent !important; } /* A look class's border would frame the gradient. */
 .btn-gradient-np:is(:hover, :focus-visible) { background-position: 100% 50% !important; }
@@ -45,7 +46,7 @@
 .btn-gradient-outline-np { isolation: isolate; background-color: transparent; }
 /* The ring is the border: a border from a look class would sit next to it. */
 .btn-gradient-outline-np { border-style: none !important; }
-.btn-gradient-outline-np::before {
+.btn-gradient-outline-np.btn-gradient-outline-np::before {
 	content: '';
 	position: absolute;
 	inset: 0;
@@ -64,7 +65,7 @@
 	pointer-events: none;
 	transition: var(--nori-grad-move);
 }
-.btn-gradient-outline-np:is(:hover, :focus-visible)::before { background-position: 100% 50%; }
+.btn-gradient-outline-np.btn-gradient-outline-np:is(:hover, :focus-visible)::before { background-position: 100% 50%; }
 
 @media (prefers-reduced-motion: reduce) {
 	.btn-gradient-np, .btn-gradient-outline-np::before { transition: none !important; }

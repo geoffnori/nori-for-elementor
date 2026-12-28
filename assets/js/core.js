@@ -35,6 +35,12 @@
 		return !!(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches);
 	};
 
+	/** True when the page is scrolled to its end (or is too short to scroll). What sits there never travels
+	    up to a module's usual trigger line, so the entrance modules also show it once this is true. */
+	N.atPageEnd = function () {
+		return d.readyState === 'complete' && w.pageYOffset + w.innerHeight >= d.documentElement.scrollHeight - 4;
+	};
+
 	N.ready = function (fn) {
 		if (d.readyState === 'loading') {
 			d.addEventListener('DOMContentLoaded', fn, { once: true });

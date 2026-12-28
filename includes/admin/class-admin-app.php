@@ -88,17 +88,6 @@ class Admin_App {
 				)
 			);
 		}
-		register_rest_route(
-			self::REST_NS,
-			'/admin/derive',
-			array(
-				'methods'             => 'POST',
-				'callback'            => function ( WP_REST_Request $r ) {
-					return rest_ensure_response( Design::derive( (string) $r->get_param( 'accent' ), (string) $r->get_param( 'ink' ) ) );
-				},
-				'permission_callback' => $can,
-			)
-		);
 	}
 
 	/* ------------------------------------------------------------------
@@ -430,15 +419,14 @@ class Admin_App {
 
 	private function site_info( $atomic, $cerror, $verror ) {
 		return array(
-			'version'    => NORI_FE_VERSION,
-			'atomic'     => $atomic,
-			'pro'        => class_exists( '\\Elementor\\Utils' ) && \Elementor\Utils::has_pro(),
-			'canClasses' => current_user_can( 'elementor_global_classes_update_class' ),
-			'errors'     => array_values( array_filter( array( $cerror, $verror ) ) ),
-			'siteUrl'    => Admin::SITE_URL,
-			'support'    => Admin::SUPPORT_URL,
-			'pageUrl'    => Admin_UI::app_url(),
-			'host'       => (string) wp_parse_url( home_url(), PHP_URL_HOST ),
+			'version'       => NORI_FE_VERSION,
+			'atomic'        => $atomic,
+			'classesNeed'   => Plugin::classes_need(),
+			'templatesNeed' => Plugin::templates_need(),
+			'pro'           => class_exists( '\\Elementor\\Utils' ) && \Elementor\Utils::has_pro(),
+			'errors'        => array_values( array_filter( array( $cerror, $verror ) ) ),
+			'siteUrl'       => Admin::SITE_URL,
+			'support'       => Admin::SUPPORT_URL,
 		);
 	}
 
@@ -873,7 +861,8 @@ class Admin_App {
 			return;
 		}
 		if ( ! Plugin::atomic_available() ) {
-			$errs[] = __( 'Elementor\'s Atomic editor is not active, so classes can\'t be changed yet.', 'nori-for-elementor' );
+			$need   = Plugin::classes_need();
+			$errs[] = $need ? $need : __( 'Elementor\'s Atomic editor is not active, so classes can\'t be changed yet.', 'nori-for-elementor' );
 			return;
 		}
 		$sync = $this->plugin->classes;

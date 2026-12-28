@@ -70,7 +70,7 @@ class Plugin {
 
 	/** True when Elementor is active and new enough. */
 	public static function requirements_met() {
-		return defined( 'ELEMENTOR_VERSION' ) && version_compare( ELEMENTOR_VERSION, NORI_FE_MIN_ELEMENTOR, '>=' );
+		return self::elementor_is( NORI_FE_MIN_ELEMENTOR );
 	}
 
 	/**
@@ -89,11 +89,30 @@ class Plugin {
 
 	/**
 	 * Atomic classes need Elementor's atomic style schema, which only exists when the
-	 * Atomic editor is on. Modules work without it.
+	 * Atomic editor is on, and Elementor 4.1.2 or newer: older versions refuse the way classes are
+	 * saved now. Modules work without it.
 	 */
 	public static function atomic_available() {
-		return class_exists( '\Elementor\Modules\AtomicWidgets\Styles\Style_Schema' )
+		return self::elementor_is( NORI_FE_MIN_CLASSES )
+			&& class_exists( '\Elementor\Modules\AtomicWidgets\Styles\Style_Schema' )
 			&& class_exists( '\Elementor\Modules\GlobalClasses\Global_Classes_Rest_Api' );
+	}
+
+	/** Whether Elementor is at least this version. */
+	private static function elementor_is( $version ) {
+		return defined( 'ELEMENTOR_VERSION' ) && version_compare( ELEMENTOR_VERSION, $version, '>=' );
+	}
+
+	/** '' unless Elementor is too old for classes: what to tell the owner. */
+	public static function classes_need() {
+		/* translators: 1: required Elementor version, 2: installed version. */
+		return self::elementor_is( NORI_FE_MIN_CLASSES ) ? '' : sprintf( __( 'Nori\'s classes need Elementor %1$s or newer (you have %2$s). Update Elementor to use them. Modules keep working.', 'nori-for-elementor' ), NORI_FE_MIN_CLASSES, ELEMENTOR_VERSION );
+	}
+
+	/** '' unless Elementor is too old for templates: what to tell the owner. */
+	public static function templates_need() {
+		/* translators: 1: required Elementor version, 2: installed version. */
+		return self::elementor_is( NORI_FE_MIN_TEMPLATES ) ? '' : sprintf( __( 'Templates need Elementor %1$s or newer (you have %2$s). Update Elementor to use them.', 'nori-for-elementor' ), NORI_FE_MIN_TEMPLATES, ELEMENTOR_VERSION );
 	}
 
 	private function __construct() {

@@ -245,14 +245,4 @@ class Library {
 		preg_match_all( '/var\(([a-z0-9-]+)\)/', (string) wp_json_encode( $class['styles'] ?? array() ), $m );
 		return array_values( array_intersect( array_unique( $m[1] ), array_keys( $this->variables() ) ) );
 	}
-
-	/** @return string[] Class keys in one group. */
-	public function class_keys_in_group( $group_key ) {
-		foreach ( $this->class_groups() as $group ) {
-			if ( $group['key'] === $group_key ) {
-				return wp_list_pluck( $group['classes'], 'key' );
-			}
-		}
-		return array();
-	}
 }

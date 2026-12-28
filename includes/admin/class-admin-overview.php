@@ -53,8 +53,16 @@ class Admin_Overview {
 			'label'  => __( 'Atomic editor', 'nori-for-elementor' ),
 			'value'  => Plugin::atomic_available() ? __( 'On', 'nori-for-elementor' ) : __( 'Off', 'nori-for-elementor' ),
 			'status' => Plugin::atomic_available() ? 'ok' : 'warn',
-			'fix'    => __( 'Classes and variables need Elementor\'s Atomic (version 4) editor. Turn it on in Elementor > Settings. Modules work either way.', 'nori-for-elementor' ),
+			'fix'    => '' !== Plugin::classes_need() ? Plugin::classes_need() : __( 'Classes and variables need Elementor\'s Atomic (version 4) editor. Turn it on in Elementor > Settings. Modules work either way.', 'nori-for-elementor' ),
 		);
+		if ( Plugin::atomic_available() && '' !== Plugin::templates_need() ) {
+			$checks[] = array(
+				'label'  => __( 'Templates', 'nori-for-elementor' ),
+				'value'  => __( 'Elementor is too old', 'nori-for-elementor' ),
+				'status' => 'warn',
+				'fix'    => Plugin::templates_need(),
+			);
+		}
 		$can = current_user_can( 'elementor_global_classes_update_class' );
 		$checks[] = array(
 			'label'  => __( 'Permission to edit classes', 'nori-for-elementor' ),
@@ -152,7 +160,7 @@ class Admin_Overview {
 			foreach ( (array) ( $m['vendor_js'] ?? array() ) as $p ) {
 				$add( $m['label'], NORI_FE_DIR . ltrim( $p, '/' ), ltrim( $p, '/' ) );
 			}
-			foreach ( (array) ( $m['shared_css'] ?? array() ) as $p ) {
+			foreach ( array_merge( (array) ( $m['shared_css'] ?? array() ), (array) ( $m['shared_js'] ?? array() ) ) as $p ) {
 				$add( __( 'Shared', 'nori-for-elementor' ), NORI_FE_DIR . ltrim( $p, '/' ), ltrim( $p, '/' ) );
 			}
 			foreach ( array_merge( (array) ( $m['css'] ?? array() ), (array) ( $m['js'] ?? array() ) ) as $f ) {
@@ -175,20 +183,13 @@ class Admin_Overview {
 		$lines[] = '';
 		$lines[] = 'Modules on:';
 		$modules = $this->plugin->modules->all();
-		$data    = array(
-			'nori'      => NORI_FE_VERSION,
-			'modules'   => array(),
-			'classes'   => array(),
-			'variables' => array(),
-		);
 		foreach ( $this->plugin->modules->enabled() as $key ) {
 			$settings = $this->plugin->modules->settings( $key );
 			$pairs    = array();
 			foreach ( $settings as $k => $v ) {
 				$pairs[] = $k . '=' . ( is_bool( $v ) ? ( $v ? 'on' : 'off' ) : $v );
 			}
-			$lines[]                   = '- ' . $modules[ $key ]['label'] . ( $pairs ? ' (' . implode( ', ', $pairs ) . ')' : '' );
-			$data['modules'][ $key ]   = $settings;
+			$lines[] = '- ' . $modules[ $key ]['label'] . ( $pairs ? ' (' . implode( ', ', $pairs ) . ')' : '' );
 		}
 		if ( ! $this->plugin->modules->enabled() ) {
 			$lines[] = '- none';
@@ -202,9 +203,6 @@ class Admin_Overview {
 			if ( $edited ) {
 				$lines[] = 'Edited: ' . implode( ', ', array_map( fn( $r ) => '.' . $r['label'], $edited ) );
 			}
-			foreach ( $in as $key => $r ) {
-				$data['classes'][ $key ] = $r['status'];
-			}
 		}
 		$vars = $this->plugin->variables->status();
 		if ( ! is_wp_error( $vars ) ) {
@@ -213,8 +211,7 @@ class Admin_Overview {
 			$lines[] = '';
 			$lines[] = 'Variables in Elementor: ' . count( $live );
 			foreach ( $live as $key => $r ) {
-				$lines[]                   = '- ' . $lib[ $key ]['label'] . ': ' . $r['value'] . ( 'edited' === $r['status'] ? ' (edited)' : '' );
-				$data['variables'][ $key ] = $r['value'];
+				$lines[] = '- ' . $lib[ $key ]['label'] . ': ' . $r['value'] . ( 'edited' === $r['status'] ? ' (edited)' : '' );
 			}
 		}
 		return array(

@@ -5,7 +5,7 @@ Tags: elementor, atomic, global classes, animations, design system
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.30.0
+Stable tag: 0.31.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ See every class, module and page template, with live demos, at [noriforelement.c
 
 **Classes and variables you can edit**
 
-* 92 global classes: container widths, section spacing, padding and gap scales, borders, buttons (a look, an optional size and shape, plus effects), hover effects, a type scale and text helpers. Each one has desktop, tablet and mobile values.
+* 92 global classes: container widths, section spacing, padding and gap scales, borders, buttons (a look, an optional size and shape, plus effects), hover effects, a type scale and text helpers. Widths, padding, gaps, section spacing and type sizes also have their own tablet and mobile values.
 * A type scale: display, H1 to H6, subtitle, lead, body, small print, caption, overline and label, all from one body size and ratio you set. Headings shrink on tablet and mobile; the font family stays with your Elementor site settings.
 * 34 starter variables: eleven colors, seven border radii and 16 spacing sizes (size variables need Elementor Pro). Classes use them on desktop, so changing a variable updates every class that uses it; tablet and mobile keep their own values.
 * Brand presets: set all your colors (and their dark mode values) in one step from six ready-made palettes or from your own brand color. Every preset keeps text and button labels readable.
@@ -37,7 +37,7 @@ See every class, module and page template, with live demos, at [noriforelement.c
 
 **Built for MCP**
 
-* Nori is built to be driven over MCP (the Model Context Protocol). On WordPress 6.9 or later it adds twelve abilities that MCP clients, such as AI assistants, can call: check which versions of Elementor, Elementor Pro, Hello Elementor and Nori the site runs (read only), list the templates and modules, add the logo and photos to the media library, set up the site (starter design system, title, logo, header and footer, home page), apply a brand, set the fonts and type scale, make pages from the templates with your own text, change existing pages in place (one section or the whole page), set each page's SEO title, description and sharing image in Yoast SEO, and switch modules on.
+* Nori is built to be driven over MCP (the Model Context Protocol). On WordPress 6.9 or later it adds twelve abilities that MCP clients, such as AI assistants, can call: check which versions of Elementor, Elementor Pro, Yoast SEO, Hello Elementor and Nori the site runs (read only), list the templates and modules, add the logo and photos to the media library, set up the site (starter design system, title, logo, header and footer, home page), apply a brand, set the fonts and type scale, make pages from the templates with your own text, change existing pages in place (one section or the whole page), set each page's SEO title, description and sharing image in Yoast SEO, and switch modules on.
 * Only administrators can use them, with an application password. Nori never calls an AI service itself.
 * The same abilities are available to any code through WordPress's Abilities API.
 
@@ -60,13 +60,13 @@ Switch on only what you need. Every module has a live preview and settings in WP
 * Button: Ripple Fill, Button: Border Glow, Button: Sliding Underline, Button: Gradient Shift (a sliding five-color gradient, filled or as an outline) and Button: Text Roll (text and icon roll up on hover)
 * Dark Mode: a light/dark switch for visitors (built into the headers Nori makes while it's on, or theme-toggle-np on any button). Everything that uses Nori's color variables follows, it remembers the choice without cookies, never flashes the light page, and the Elementor editor always stays light. Your own Elementor colors can get a dark version too
 * Accessibility enhancements (two-tone focus ring, labels for icon-only links)
-* Form Spam Protection: stops spam without a CAPTCHA, on Elementor Pro forms and Atomic forms: an invisible honeypot, a signed one-time pass checked by your server, a too-fast-to-be-human check, optional rate and link limits, a test mode, and a log of what was blocked
+* Form Spam Protection: stops spam without a CAPTCHA, on Elementor Pro forms and Atomic forms: an invisible honeypot, a signed one-time pass checked by your server, a too-fast-to-be-human check, optional rate and link limits, a test mode, and a log of what was blocked. When someone sends a form, the pass is also kept in a cookie of your own site (nori_ft) for ten minutes; it says nothing about the visitor
 * HubSpot Bridge: send Atomic form entries straight to a HubSpot form. Paste the HubSpot embed code; Nori reads the form's fields, gives you a class for your Atomic form and tells you which fields it needs
 * Font preconnect for Google Fonts and Adobe Fonts
 
 == Installation ==
 
-1. Install and activate Elementor 4 (the Atomic editor must be on for classes and variables).
+1. Install and activate Elementor 4, with the Atomic editor on. Modules work with Elementor 4.0 or later, classes and variables with 4.1.2 or later, and page templates, the header and the footer with 4.3 or later.
 2. Upload and activate Nori for Elementor.
 3. Go to **Nori** in the WordPress admin menu. On a new site, **Home** offers the whole starter design system in one click: press **Add the starter design system**, then **Save**. Or pick classes and variables one at a time on **Classes** and **Variables**. Under **Motion & effects** and **Forms & site**, switch on the modules you want; their classes are added for you when you save.
 
@@ -74,7 +74,7 @@ Switch on only what you need. Every module has a live preview and settings in WP
 
 = What happens to my edits when I import again or update the plugin? =
 
-They are kept. Importing only adds classes that are missing. Use **Reset** on a class to go back to its default.
+They are kept. Importing only adds classes that are missing. A plugin update can improve the defaults of classes you never edited; a class you changed stays as you made it. Use **Reset** on a class to go back to its default.
 
 = What happens if I uninstall Nori? =
 
@@ -90,14 +90,14 @@ Paste a HubSpot form's embed code under **Forms & HubSpot** (open the HubSpot Br
 
 = Does Nori work with MCP and AI assistants? =
 
-Yes, on WordPress 6.9 or later. Nori's MCP server is at `/wp-json/nori/mcp`. It needs an MCP server in WordPress: switch on Elementor's MCP in Elementor's settings (Elementor 4.4 and later), or install the WordPress MCP Adapter plugin. Then create an application password for an administrator (Users > Profile > Application passwords; the site needs HTTPS) and add the server to your AI client with that username and password. The client can then check which versions of Elementor, Elementor Pro, Hello Elementor and Nori the site runs (read only), set up the design system, make and change pages from the templates and set SEO. Pages are made as drafts unless it's asked to publish.
+Yes, on WordPress 6.9 or later. Nori's MCP server is at `/wp-json/nori/mcp`. It needs an MCP server in WordPress: switch on Elementor's MCP in Elementor's settings (Elementor 4.4 and later), or install the WordPress MCP Adapter plugin. Then create an application password for an administrator (Users > Profile > Application passwords; the site needs HTTPS) and add the server to your AI client with that username and password. The client can then check which versions of Elementor, Elementor Pro, Yoast SEO, Hello Elementor and Nori the site runs (read only), set up the design system, make and change pages from the templates and set SEO. Pages are made as drafts unless it's asked to publish.
 
 == External services ==
 
 Nori itself sends nothing to Nori or anyone else, with one exception for MCP clients (below). A few optional modules connect to outside services, only when you switch them on and use them:
 
 * **HubSpot (HubSpot Bridge module).** Used to send your Elementor form entries to your HubSpot form.
-  * When you set up a bridge in WP Admin, your server and your browser read the form's public definition (field names, labels, required fields and privacy settings) from forms.hsforms.com (or your region's forms-<region>.hsforms.com), and the editor can send one test entry to api.hsforms.com.
+  * When you set up a bridge in WP Admin, your server and your browser read the form's public definition (field names, labels, required fields and privacy settings) from forms.hsforms.com (or your region's forms-<region>.hsforms.com). The request your server makes includes your site's address. You can also send one test entry to api.hsforms.com (or api-<region>.hsforms.com).
   * When a visitor submits a bridged form, their browser sends the entry to api.hsforms.com (or api-<region>.hsforms.com): the fields on the form (for example name and email), the page URL and title, the HubSpot tracking cookie (hubspotutk) if the visitor has one, and any utm_*/gclid values in the page URL. With the module's Respect privacy choices setting on (the default), the cookie is left out when the visitor has opted out: Global Privacy Control, declining HubSpot's cookie banner, or no marketing consent in a consent plugin that uses the WP Consent API.
   * HubSpot terms: https://legal.hubspot.com/terms-of-service · Privacy policy: https://legal.hubspot.com/privacy-policy
 * **Images you ask for (MCP abilities).** nori/add-image downloads an image from the https address the administrator's MCP client gives it, into your media library. Nothing about your site is sent beyond a normal web request.
@@ -135,6 +135,29 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 
 == Changelog ==
 
+= 0.31.0 =
+* Improved: Lightbox, carousels, Marquee, Mobile Menu and Smart Header work better from the keyboard, with a screen reader, on touch screens and on right-to-left sites. Their labels can be translated.
+* Improved: Video Carousel loads far fewer videos, so pages with it are lighter.
+* Improved: In templates, "Call us", the form labels and the other words Nori adds itself follow your site's language.
+* Improved: Text and icons on accent-colored tiles are easier to read in Bento, Billboard, Punch, Bloom, Pinboard and Window, and footer links are easier to tap on phones. This is for sections, headers and footers you make from now on.
+* Improved: When a style doesn't show something you give it over MCP, like a photo or a second button, the answer now says so.
+* Improved: On an Elementor version too old for classes (before 4.1.2) or templates (before 4.3), Nori says which version you need.
+* Fixed: The ring around Button: Gradient Shift outline buttons shows again.
+* Fixed: With the scroll animations on, very tall sections and the last lines of a page no longer stay invisible or dimmed, and long Split Reveal paragraphs no longer take several seconds.
+* Fixed: Form Spam Protection no longer leaves a form hanging when a firewall or cache blocks its security pass. The entry is sent and your site decides.
+* Fixed: Smooth Scroll leaves long menus, popups and boxes with their own scrollbar alone, and in-page links work with the Back button.
+* Fixed: Mobile Menu opens below a fixed Smart Header instead of over its close button.
+* Fixed: A Marquee with a few small logos fills a wide screen without a gap.
+* Fixed: Dragging a carousel no longer opens the Lightbox, and Cmd-click or Ctrl-click on a link opens a new tab again.
+* Fixed: If saving a new page, header or footer fails, Nori keeps the one you had and leaves nothing half-made behind.
+* Fixed: An update never changes a module setting back because you had chosen one of Nori's older defaults.
+* Fixed: Changing one section of a page over MCP no longer switches the site's scroll animations on.
+* Fixed: In the Nori screen, changes you make while a save is running are kept, and a save that is blocked says why.
+* Fixed: Ledger's opening hours are readable in dark mode. On a page you already have, add the Contact section again to get this.
+* Fixed: Exports include the consent settings of your HubSpot bridges. An imported bridge used to lose them, so check yours if you moved a site with Import & export.
+* Fixed: The nori-set-seo MCP tool only changes the business details you give it.
+* Fixed: Uninstalling on a multisite network removes Nori's settings from every site.
+
 = 0.30.0 =
 * New: In Studio's Services list and the short features sections, a service with its own link is clickable as a whole and shows an arrow. Studio services without a link no longer show one.
 * New: The nori-apply-brand MCP tool takes second_colors, so you can choose the dark mode colors yourself, like a deep navy instead of near-black.
@@ -166,19 +189,5 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 * Improved: Making a page switches on only the modules, and adds only the classes, of the parts that actually show.
 * Improved: When a site stops discouraging search engines, Nori refreshes Yoast SEO's llms.txt so its page links appear right away; nori/set-seo explains why they're missing until then.
 * Fixed: FAQ questions take the full row on phones (the icon box was 200px wide).
-
-= 0.26.0 =
-* New: Two new sections in all four styles: Pricing (a card per plan with its price, an optional badge that highlights one plan, fine print and a button) and Logos (a row of certification, award or partner logos, each with an optional link).
-* New: Billboard service rows can link to a page (the arrow shows only on linked rows), and the first Billboard review can have a short pull quote shown large, with the full review under it.
-* New: The contact section can show a note and a schedule button with the opening hours or instead of them, for classes and appointments whose times change.
-* New: MCP capabilities: nori/add-image also takes short MP4 and WebM videos for the video slots; nori/site-status reports Yoast SEO; nori/set-seo refreshes llms.txt right away.
-* New: 19 more icons for gyms, salons, pet care, trades, food and events.
-* Improved: On new sites, poster and refined text (phone numbers, stats, service names, reviews) uses the heading font. Sites updating from an earlier version keep their look until fonts are set again.
-* Fixed: Billboard about and every contact section no longer show an image placeholder on the live page when no image is given; the text takes the room.
-
-= 0.25.1 =
-* Fixed: MCP capabilities never fill an email slot with WordPress's admin email (on a copied site that was whoever set it up, not the business): give the business's email, or the slot stays empty.
-* Fixed: Review avatars skip "and", "&" and "+", so "Tom and Shelley" shows TS.
-* Improved: MCP capabilities: nori/create-page notes when Bento reviews leave a short last row (3 or 6 fill the rows).
 
 Older versions: https://noriforelement.com/changelog.html

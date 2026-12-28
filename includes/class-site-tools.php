@@ -598,15 +598,16 @@ class Site_Tools {
 			if ( $business ) {
 				update_option( self::BUSINESS_OPTION, $business, true );
 				// Also in Yoast's own Organization details, where the owner can see them.
+				// Only what was given: the owner may have filled in the others there.
 				$yoast = array(
-					'org-description'   => $business['description'] ?? '',
-					'org-phone'         => $business['phone'] ?? '',
-					'org-email'         => $business['email'] ?? '',
-					'org-founding-date' => $business['founding_year'] ?? '',
+					'description'   => 'org-description',
+					'phone'         => 'org-phone',
+					'email'         => 'org-email',
+					'founding_year' => 'org-founding-date',
 				);
-				foreach ( $yoast as $k => $v ) {
-					if ( null !== \WPSEO_Options::get( $k, null ) ) {
-						\WPSEO_Options::set( $k, $v );
+				foreach ( $yoast as $k => $option ) {
+					if ( isset( $business[ $k ] ) && null !== \WPSEO_Options::get( $option, null ) ) {
+						\WPSEO_Options::set( $option, $business[ $k ] );
 					}
 				}
 				if ( empty( $business['address'] ) && empty( $business['area_served'] ) ) {

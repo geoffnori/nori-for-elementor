@@ -85,10 +85,12 @@
 }
 .mobile-menu-np.mobile-menu-np.is-floating-np.is-open-np { transform: none; }
 
-/* While it's open the page stays put, and a Smart Header stays in place (a transform would move the panel). */
+/* While it's open the page stays put, and a Smart Header stays in place until the menu has faded out (a
+   transform, or will-change, would make the panel fill the header instead of the screen). */
 html.nori-menu-open,
 html.nori-menu-open body { overflow: hidden !important; }
-html.nori-menu-open .main-header-np { transform: none !important; will-change: auto !important; }
+html.nori-menu-open .main-header-np,
+html.nori-menu-closing .main-header-np { transform: none !important; will-change: auto !important; }
 
 @media (prefers-reduced-motion: reduce) {
 	.menu-toggle-np > *,

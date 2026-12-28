@@ -22,6 +22,7 @@
 	function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 	function $(id) { return d.getElementById(id); }
 	var ICONS = {
+		close: '<path d="M6 6l12 12M18 6L6 18"/>',
 		home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
 		templates: '<path d="M4 4h16v16H4zM4 9h16M10 9v11"/>',
 		parts: '<path d="M3 4h18v4H3zM3 16h18v4H3zM7 12h10"/>',
@@ -130,11 +131,11 @@
 	function siteLook() { var on = modOn('dark-mode'), dk = val('dm:base') === 'dark'; return on ? (dk ? 'darkswitch' : 'switch') : (dk ? 'dark' : 'light'); }
 	function darkOf(k) { return val('set:dark-mode:' + S.design.darkKeys[k]); }
 	function inEl(st) { return st === 'default' || st === 'edited'; }
-	/** A color value to a hex: var(accent) follows the Nori color, var(e-gv-…) the user's own. */
+	/** A color value to a hex: var(accent) follows the Nori color, var(e-gv-…) the user's own. Safe in a style attribute. */
 	function colorOf(v) {
 		v = String(v || '');
 		var m = v.match(/^var\(([a-z0-9-]+)\)$/);
-		if (m) { if (IDX.vars[m[1]]) { return val('var:' + m[1]); } var u = IDX.mine[m[1]]; return u ? u.value : '#000000'; }
+		if (m) { if (IDX.vars[m[1]]) { return esc(val('var:' + m[1])); } var u = IDX.mine[m[1]]; return u ? esc(u.value) : '#000000'; }
 		return hex(v) || '#000000';
 	}
 	/** The current values of Nori's colors, as CSS custom properties for the previews. */
@@ -199,7 +200,6 @@
 			{ h: __('Tools', 'nori-for-elementor'), items: [{ k: 'tools', l: __('Import & export', 'nori-for-elementor'), i: 'tools' }, { k: 'reset', l: __('Full reset', 'nori-for-elementor'), i: 'reset' }, { k: 'changelog', l: __('What\'s new', 'nori-for-elementor'), i: 'changelog' }] }
 		];
 	}
-	function navItem(k) { var r = null; nav().forEach(function (g) { g.items.forEach(function (it) { if (it.k === k) { r = it; } }); }); return r; }
 	function views() { var out = []; nav().forEach(function (g) { g.items.forEach(function (it) { out.push(it.k); }); }); return out; }
 	function viewDirty(it) {
 		var ks = dirty();
@@ -271,12 +271,15 @@
 		});
 	}
 	var toastTimer;
-	function toast(t, kind) {
-		var el = $('nori-toast');
-		el.className = 'toast' + (kind === 'error' ? ' is-error' : '');
-		el.innerHTML = icon(kind === 'error' ? 'warn' : 'check') + '<span>' + esc(t) + '</span>';
-		el.hidden = false; clearTimeout(toastTimer);
-		toastTimer = setTimeout(function () { el.hidden = true; }, kind === 'error' ? 9000 : Math.min(9000, 2600 + t.length * 25));
+	/** A message at the bottom. One with an error or links (html) stays until it's closed. */
+	function toast(t, kind, links) {
+		var el = $('nori-toast'), stay = kind === 'error' || !!links;
+		el.className = 'toast' + (kind === 'error' ? ' is-error' : '') + (stay ? ' stays' : '');
+		el.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+		el.hidden = false;
+		el.innerHTML = icon(kind === 'error' ? 'warn' : 'check') + '<span>' + esc(t) + (links || '') + '</span>' + (stay ? '<button type="button" class="tclose" data-tclose aria-label="' + esc(__('Close this message', 'nori-for-elementor')) + '">' + icon('close') + '</button>' : '');
+		clearTimeout(toastTimer);
+		if (!stay) { toastTimer = setTimeout(function () { el.hidden = true; }, Math.min(9000, 2600 + t.length * 25)); }
 	}
 	function deletions() { return dirty().filter(function (k) { return ((k.indexOf('cact:') === 0 || k.indexOf('vact:') === 0) && val(k) === 'delete') || (k.indexOf('delcls:') === 0 && val(k)); }); }
 	var busy = false;
@@ -296,19 +299,31 @@
 	}
 	function api(path, body) {
 		return w.fetch(BOOT.rest + path, { method: body ? 'POST' : 'GET', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': BOOT.nonce }, body: body ? JSON.stringify(body) : undefined })
-			.then(function (r) { return r.json().then(function (j) { if (!r.ok) { throw new Error(j && j.message ? j.message : 'HTTP ' + r.status); } return j; }); });
+			.then(function (r) {
+				return r.text().then(function (text) {
+					var j = null, er;
+					try { j = JSON.parse(text); } catch (e) { /* An error page from the server or a firewall. */ }
+					if (!r.ok || !j) { er = new Error(j && j.message ? j.message : sprintf(__('The server gave an answer Nori can\'t read (HTTP %d).', 'nori-for-elementor'), r.status)); er.answered = !!j; throw er; }
+					return j;
+				});
+			});
 	}
 	function commit() {
-		var p = payload(), n = dirty().length;
+		var p = payload(), n = dirty().length, sent = Object.assign({}, CUR), old = BASE;
 		busy = true; bar();
 		return api('save', p).then(function (r) {
+			// Changes made while it was saving aren't in this save: keep them, still unsaved.
+			var later = {};
+			Object.keys(Object.assign({}, sent, CUR)).forEach(function (k) { if (val(k) !== (Object.prototype.hasOwnProperty.call(sent, k) ? sent[k] : old[k])) { later[k] = val(k); } });
 			busy = false;
-			load(r.state); bar(); render(true);
+			load(r.state);
+			Object.keys(later).forEach(function (k) { if (Object.prototype.hasOwnProperty.call(BASE, k)) { setv(k, later[k]); } });
+			bar(); render(true);
 			if (r.errors && r.errors.length) { toast(r.errors.concat(r.messages || []).join(' '), 'error'); }
 			else { toast((r.messages && r.messages.length ? r.messages.join(' ') : sprintf(_n('Saved %d change.', 'Saved %d changes.', n, 'nori-for-elementor'), n))); }
 		}).catch(function (e) {
 			busy = false; bar();
-			toast(sprintf(__('Nothing was saved: %s', 'nori-for-elementor'), e.message), 'error');
+			toast(sprintf(e.answered ? __('Nothing was saved: %s', 'nori-for-elementor') : __('Nori couldn\'t check if that was saved: %s Reload this page to see.', 'nori-for-elementor'), e.message), 'error');
 		});
 	}
 	function discard() { var n = dirty().length; CUR = {}; $('nori-confirm').hidden = true; bar(); render(true); toast(sprintf(_n('Discarded %d change', 'Discarded %d changes', n, 'nori-for-elementor'), n)); }
@@ -337,7 +352,7 @@
 		var on = Object.keys(S.modules.items).filter(function (k) { return S.modules.items[k].on; });
 		var h = head(__('Nori for Elementor', 'nori-for-elementor'), __('Home', 'nori-for-elementor'), esc(__('Your design system at a glance, with a shortcut into each part.', 'nori-for-elementor')));
 		S.site.errors.forEach(function (e) { h += callout('warn', 'warn', '<span>' + esc(e) + '</span>') + gap(); });
-		if (!S.site.atomic) { h += callout('warn', 'warn', '<span>' + esc(__('Elementor\'s Atomic (version 4) editor isn\'t active on this site. Turn it on in Elementor\'s settings to use Nori classes and variables. Modules work either way.', 'nori-for-elementor')) + '</span>') + gap(); }
+		if (!S.site.atomic) { h += callout('warn', 'warn', '<span>' + esc(S.site.classesNeed || __('Elementor\'s Atomic (version 4) editor isn\'t active on this site. Turn it on in Elementor\'s settings to use Nori classes and variables. Modules work either way.', 'nori-for-elementor')) + '</span>') + gap(); }
 		var vMiss = S.variables.items.filter(function (v) { return v.status === 'missing'; }), cMiss = nc.filter(function (c) { return c.status === 'missing'; });
 		if (S.site.atomic && !inN && !vIn && (vMiss.length || cMiss.length)) {
 			var queued = vMiss.every(function (v) { return val('vact:' + v.key) === 'add'; }) && cMiss.every(function (c) { return val('cact:' + c.key) === 'add'; });
@@ -437,7 +452,7 @@
 			['dark', __('Dark site', 'nori-for-elementor'), __('I live in the night. The darkness is my home. Your colors are dark, with no switch.', 'nori-for-elementor'), '#121212', '#F5F5F5'],
 			['darkswitch', __('Dark site with a light switch', 'nori-for-elementor'), __('Your design stays dark. Visitors who prefer light can flip to a light version.', 'nori-for-elementor'), 'linear-gradient(90deg,#121212 50%,#FFFFFF 50%)', '#7DD3FC']
 		];
-		h += '<div class="stack"><section class="card strong"><div class="card-h"><h2>' + esc(__('What kind of site is this?', 'nori-for-elementor')) + '</h2></div><div class="card-b"><div class="looks" role="radiogroup" aria-label="' + esc(__('What kind of site is this?', 'nori-for-elementor')) + '">' + LOOKS.map(function (x) { return '<button type="button" class="preset look" role="radio" data-look="' + x[0] + '" aria-checked="' + (look === x[0]) + '" aria-pressed="' + (look === x[0]) + '"><span class="lk" style="background:' + x[3] + '"><i style="background:' + x[4] + '"></i></span><b>' + esc(x[1]) + '</b><span class="note">' + esc(x[2]) + '</span></button>'; }).join('') + '</div>'
+		h += '<div class="stack"><section class="card strong"><div class="card-h"><h2>' + esc(__('What kind of site is this?', 'nori-for-elementor')) + '</h2></div><div class="card-b"><div class="looks" role="radiogroup" aria-label="' + esc(__('What kind of site is this?', 'nori-for-elementor')) + '">' + LOOKS.map(function (x) { return '<button type="button" class="preset look" role="radio" data-look="' + x[0] + '" aria-checked="' + (look === x[0]) + '"><span class="lk" style="background:' + x[3] + '"><i style="background:' + x[4] + '"></i></span><b>' + esc(x[1]) + '</b><span class="note">' + esc(x[2]) + '</span></button>'; }).join('') + '</div>'
 			+ (look === 'dark' ? '<p class="note" style="margin-top:10px">' + esc(__('Presets now fill your colors with their dark palettes. Buttons, text and the class previews all use them. Changed your mind later? Pick a light option and Nori brings the light versions back.', 'nori-for-elementor')) + '</p>' : dark1 ? '<p class="note" style="margin-top:10px">' + esc(__('Your Elementor colors are your dark design. Each one gets a light version below, used only after a visitor switches. With "Match the visitor\'s system setting", people whose device is set to light see the light version from the start.', 'nori-for-elementor')) + '</p>' : '') + '</div></section>';
 		var cur = val('brand');
 		h += '<section class="card"><div class="card-h"><h2>' + esc(__('Start from a preset', 'nori-for-elementor')) + '</h2><p>' + esc(on ? (dark1 ? __('Sets all your colors and their light versions at once. You can fine-tune any of them below before you save.', 'nori-for-elementor') : __('Sets all your colors and their dark versions at once. You can fine-tune any of them below before you save.', 'nori-for-elementor')) : dsite ? __('Sets all your colors with the preset\'s dark palette. You can fine-tune any of them below before you save.', 'nori-for-elementor') : __('Sets all your colors at once. You can fine-tune any of them below before you save.', 'nori-for-elementor')) + '</p></div><div class="card-b" style="display:grid;gap:14px"><div class="presets">';
@@ -504,19 +519,22 @@
 
 	/* ================= Variables ================= */
 	function actLabel(a) { return { add: __('Will be added', 'nori-for-elementor'), reset: __('Will be reset', 'nori-for-elementor'), 'delete': __('Will be deleted', 'nori-for-elementor') }[a] || ''; }
+	/** ".gap-s-np" or "accent-np": what a cact: or vact: key is about, for button labels. */
+	function nameOf(k) { var p = k.split(':'), it = p[0] === 'cact' ? cls(p[1]) : vr(p[1]); return it ? it.label : p[1]; }
 	function cbx(k, st) {
-		if (st === 'needs_pro') { return '<input type="checkbox" class="cb" disabled title="' + esc(__('Needs Elementor Pro', 'nori-for-elementor')) + '" aria-label="' + esc(__('Needs Elementor Pro', 'nori-for-elementor')) + '">'; }
-		if (inEl(st)) { return '<input type="checkbox" class="cb" checked disabled title="' + esc(__('Already in Elementor', 'nori-for-elementor')) + '" aria-label="' + esc(__('Already in Elementor', 'nori-for-elementor')) + '">'; }
-		return '<input type="checkbox" class="cb" data-addk="' + esc(k) + '"' + (val(k) === 'add' ? ' checked' : '') + ' title="' + esc(__('Add to Elementor when you save', 'nori-for-elementor')) + '" aria-label="' + esc(__('Add to Elementor when you save', 'nori-for-elementor')) + '">';
+		if (st === 'needs_pro') { return '<input type="checkbox" class="cb" disabled title="' + esc(__('Needs Elementor Pro', 'nori-for-elementor')) + '" aria-label="' + esc(nameOf(k) + ': ' + __('Needs Elementor Pro', 'nori-for-elementor')) + '">'; }
+		if (inEl(st)) { return '<input type="checkbox" class="cb" checked disabled title="' + esc(__('Already in Elementor', 'nori-for-elementor')) + '" aria-label="' + esc(nameOf(k) + ': ' + __('Already in Elementor', 'nori-for-elementor')) + '">'; }
+		return '<input type="checkbox" class="cb" data-addk="' + esc(k) + '"' + (val(k) === 'add' ? ' checked' : '') + ' title="' + esc(__('Add to Elementor when you save', 'nori-for-elementor')) + '" aria-label="' + esc(nameOf(k) + ': ' + __('Add to Elementor when you save', 'nori-for-elementor')) + '">';
 	}
 	function rowActs(k, st, big) {
-		var a = val(k), c = big ? 'btn sm' : 'link', h = '';
+		var a = val(k), c = big ? 'btn sm' : 'link', h = '', lb = function (t) { return ' aria-label="' + esc(t + ': ' + nameOf(k)) + '">' + esc(t) + '</button>'; };
 		if (st === 'needs_pro') { return ''; }
 		if (!inEl(st)) { return big ? '<button type="button" class="btn sm' + (a === 'add' ? ' primary' : '') + '" data-act="' + esc(k) + '" data-v="add">' + esc(a === 'add' ? __('Will be added · undo', 'nori-for-elementor') : __('Add to Elementor', 'nori-for-elementor')) + '</button>' : ''; }
-		if (st === 'edited') { h += '<button type="button" class="' + c + '" data-act="' + esc(k) + '" data-v="reset">' + esc(a === 'reset' ? __('Keep edits', 'nori-for-elementor') : __('Reset', 'nori-for-elementor')) + '</button>'; }
-		h += '<button type="button" class="' + c + ' danger' + (a === 'delete' && big ? ' on' : '') + '" data-act="' + esc(k) + '" data-v="delete">' + esc(a === 'delete' ? __('Keep', 'nori-for-elementor') : __('Delete', 'nori-for-elementor')) + '</button>';
+		if (st === 'edited') { h += '<button type="button" class="' + c + '" data-act="' + esc(k) + '" data-v="reset"' + lb(a === 'reset' ? __('Keep edits', 'nori-for-elementor') : __('Reset', 'nori-for-elementor')); }
+		h += '<button type="button" class="' + c + ' danger' + (a === 'delete' && big ? ' on' : '') + '" data-act="' + esc(k) + '" data-v="delete"' + lb(a === 'delete' ? __('Keep', 'nori-for-elementor') : __('Delete', 'nori-for-elementor'));
 		return h;
 	}
+	function expander(name, open) { return '<button type="button" data-exp aria-expanded="' + !!open + '" aria-label="' + esc(sprintf(__('Details of %s', 'nori-for-elementor'), name)) + '">' + icon('chev') + '</button>'; }
 	function catHead(title, desc, items, noun) {
 		var miss = items.filter(function (i) { return i.st === 'missing' || i.st === 'deleted'; }), ed = items.filter(function (i) { return i.st === 'edited'; }), inN = items.filter(function (i) { return inEl(i.st); });
 		var keys = function (arr) { return esc(JSON.stringify(arr.map(function (i) { return i.a; }))); };
@@ -537,7 +555,7 @@
 		h += '<div class="tablewrap"><table><thead><tr><th class="cbx"></th><th>' + esc(__('Variable', 'nori-for-elementor')) + '</th><th>' + esc(__('Value', 'nori-for-elementor')) + '</th><th class="hide-s">' + esc(__('Used by', 'nori-for-elementor')) + '</th><th>' + esc(__('Status', 'nori-for-elementor')) + '</th><th class="hide-s"></th><th></th></tr></thead><tbody>';
 		list.forEach(function (v) {
 			var st = v.status, a = val('vact:' + v.key), open = OPEN['v:' + v.key], cur = val('var:' + v.key);
-			h += '<tr class="it' + (open ? ' open' : '') + (a ? ' pend' : '') + '" data-row="v:' + esc(v.key) + '"><td class="cbx">' + cbx('vact:' + v.key, st) + '</td><td class="name"><code>' + esc(v.label) + '</code></td><td class="mono">' + (v.type === 'color' ? '<span class="swatch" style="background:' + esc(cur) + '"></span> ' : '') + esc(cur) + (st === 'edited' ? ' <span class="note">' + esc(sprintf(__('default %s', 'nori-for-elementor'), v['default'])) + '</span>' : '') + '</td><td class="use hide-s">' + esc(sprintf(_n('%d class', '%d classes', v.usedBy.length, 'nori-for-elementor'), v.usedBy.length)) + '</td><td class="st">' + (a ? '<span class="pendlab">' + esc(actLabel(a)) + '<button type="button" class="link" data-undo="vact:' + esc(v.key) + '">' + esc(__('Undo', 'nori-for-elementor')) + '</button></span>' : pill(st)) + '</td><td class="acts hide-s">' + rowActs('vact:' + v.key, st) + '</td><td class="chev">' + icon('chev') + '</td></tr>';
+			h += '<tr class="it' + (open ? ' open' : '') + (a ? ' pend' : '') + '" data-row="v:' + esc(v.key) + '"><td class="cbx">' + cbx('vact:' + v.key, st) + '</td><td class="name"><code>' + esc(v.label) + '</code></td><td class="mono">' + (v.type === 'color' ? '<span class="swatch" style="background:' + esc(cur) + '"></span> ' : '') + esc(cur) + (st === 'edited' ? ' <span class="note">' + esc(sprintf(__('default %s', 'nori-for-elementor'), v['default'])) + '</span>' : '') + '</td><td class="use hide-s">' + esc(sprintf(_n('%d class', '%d classes', v.usedBy.length, 'nori-for-elementor'), v.usedBy.length)) + '</td><td class="st">' + (a ? '<span class="pendlab">' + esc(actLabel(a)) + '<button type="button" class="link" data-undo="vact:' + esc(v.key) + '">' + esc(__('Undo', 'nori-for-elementor')) + '</button></span>' : pill(st)) + '</td><td class="acts hide-s">' + rowActs('vact:' + v.key, st) + '</td><td class="chev">' + expander(v.label, open) + '</td></tr>';
 			if (open) {
 				h += '<tr class="detail"><td colspan="7"><div class="dt"><div><h3>' + esc(__('Value', 'nori-for-elementor')) + '</h3>' + (v.type === 'color'
 					? '<span class="vin"><input type="color" data-k="var:' + esc(v.key) + '" value="' + esc(cur.toLowerCase()) + '" aria-label="' + esc(v.label) + '"><code>' + esc(cur) + '</code></span>' + (CKEYS.indexOf(v.key) > -1 && modOn('dark-mode') ? '<p class="note">' + esc(val('dm:base') === 'dark' ? __('Light version:', 'nori-for-elementor') : __('In dark mode:', 'nori-for-elementor')) + ' <span class="swatch" style="width:12px;height:12px;background:' + esc(darkOf(v.key)) + '"></span> <code>' + esc(String(darkOf(v.key)).toUpperCase()) + '</code> · <button type="button" class="link" data-go="colors" data-scroll="nori-colors-table">' + esc(__('Change', 'nori-for-elementor')) + '</button></p>' : '')
@@ -552,7 +570,7 @@
 
 	/* ================= Classes ================= */
 	function vClasses() {
-		if (!S.site.atomic) { return head(__('Design system', 'nori-for-elementor'), __('Classes', 'nori-for-elementor'), '') + callout('warn', 'warn', '<span>' + esc(__('Elementor\'s Atomic (version 4) editor isn\'t active on this site. Turn it on in Elementor\'s settings to use Nori classes. Modules work either way.', 'nori-for-elementor')) + '</span>'); }
+		if (!S.site.atomic) { return head(__('Design system', 'nori-for-elementor'), __('Classes', 'nori-for-elementor'), '') + callout('warn', 'warn', '<span>' + esc(S.site.classesNeed || __('Elementor\'s Atomic (version 4) editor isn\'t active on this site. Turn it on in Elementor\'s settings to use Nori classes. Modules work either way.', 'nori-for-elementor')) + '</span>'); }
 		var list = S.classes.items.filter(function (c) { return !c.module; });
 		var groups = S.classes.groups.filter(function (g) { return list.some(function (c) { return c.group === g.key; }); });
 		var h = head(__('Design system', 'nori-for-elementor'), __('Classes', 'nori-for-elementor'), esc(__('Elementor global classes Nori adds and keeps track of. Click a row to see its values and the variables it uses.', 'nori-for-elementor')));
@@ -578,7 +596,7 @@
 	}
 	function classRow(c) {
 		var st = c.status, k = 'cact:' + c.key, a = val(k), open = OPEN['c:' + c.key];
-		var h = '<tr class="it' + (open ? ' open' : '') + (a ? ' pend' : '') + '" data-row="c:' + esc(c.key) + '"><td class="cbx">' + cbx(k, st) + '</td><td class="name"><code>.' + esc(c.label) + '</code></td><td class="spec hide-s">' + esc(c.spec) + '</td><td class="use hide-s">' + (!inEl(st) ? '<span class="note">–</span>' : (c.usage ? esc(sprintf(_n('On %d page', 'On %d pages', c.usage, 'nori-for-elementor'), c.usage)) : '<span class="note">' + esc(__('Not used yet', 'nori-for-elementor')) + '</span>')) + '</td><td class="st">' + (a ? '<span class="pendlab">' + esc(actLabel(a)) + '<button type="button" class="link" data-undo="' + esc(k) + '">' + esc(__('Undo', 'nori-for-elementor')) + '</button></span>' : pill(st)) + '</td><td class="acts hide-s">' + rowActs(k, st) + '</td><td class="chev">' + icon('chev') + '</td></tr>';
+		var h = '<tr class="it' + (open ? ' open' : '') + (a ? ' pend' : '') + '" data-row="c:' + esc(c.key) + '"><td class="cbx">' + cbx(k, st) + '</td><td class="name"><code>.' + esc(c.label) + '</code></td><td class="spec hide-s">' + esc(c.spec) + '</td><td class="use hide-s">' + (!inEl(st) ? '<span class="note">–</span>' : (c.usage ? esc(sprintf(_n('On %d page', 'On %d pages', c.usage, 'nori-for-elementor'), c.usage)) : '<span class="note">' + esc(__('Not used yet', 'nori-for-elementor')) + '</span>')) + '</td><td class="st">' + (a ? '<span class="pendlab">' + esc(actLabel(a)) + '<button type="button" class="link" data-undo="' + esc(k) + '">' + esc(__('Undo', 'nori-for-elementor')) + '</button></span>' : pill(st)) + '</td><td class="acts hide-s">' + rowActs(k, st) + '</td><td class="chev">' + expander(c.label, open) + '</td></tr>';
 		if (open) { h += '<tr class="detail"><td colspan="7">' + classDetail(c) + '</td></tr>'; }
 		return h;
 	}
@@ -643,7 +661,7 @@
 	function vTemplates() {
 		var h = head(__('Build', 'nori-for-elementor'), __('Page templates', 'nori-for-elementor'), esc(__('Pick a style and a page, and Nori makes a draft of it with sample text, ready to edit in Elementor. Everything on it is a normal Elementor element, styled by your Nori classes, colors and type scale.', 'nori-for-elementor')));
 		h += callout('info', 'info', '<span>' + esc(__('Making a page also switches on Smooth Scroll (Snappy, 0.5s) and Exit-Fade-Up, so its sections glide and fade as visitors scroll. If Slide-Fade-Blur is already on, pages use it instead of Exit-Fade-Up. Billboard and Lens pages also switch on the Video & big type modules they use. Change any of them under Motion & effects.', 'nori-for-elementor')) + '</span>') + gap();
-		if (!S.site.atomic) { return h + callout('warn', 'warn', '<span>' + esc(__('Templates are built from Elementor 4\'s Atomic elements. Turn on the Atomic editor in Elementor to use them.', 'nori-for-elementor')) + '</span>'); }
+		if (!S.site.atomic || S.site.templatesNeed) { return h + callout('warn', 'warn', '<span>' + esc(S.site.templatesNeed || __('Templates are built from Elementor 4\'s Atomic elements. Turn on the Atomic editor in Elementor to use them.', 'nori-for-elementor')) + '</span>'); }
 		var st = styleOf(), P = S.templates.parts;
 		h += stylePicker('data-tstyle', st, true) + gap();
 		if (!P.items.length) { h += callout('volt', 'parts', '<span>' + esc(__('Add the site header and footer too, so your pages have them.', 'nori-for-elementor')) + ' <button type="button" class="link" data-go="site-parts">' + esc(__('Header & footer', 'nori-for-elementor')) + '</button></span>') + gap(); }
@@ -691,7 +709,7 @@
 			+ '<button type="button" class="btn xs" data-mbulk="off" data-cat="' + esc(ck) + '" title="' + esc(__('Switch off every module in this category (their classes stay in Elementor)', 'nori-for-elementor')) + '">' + esc(__('Disable all', 'nori-for-elementor')) + '</button>'
 			+ '<button type="button" class="btn xs" data-mbulk="reset" data-cat="' + esc(ck) + '" title="' + esc(__('Put every setting in this category back to its default', 'nori-for-elementor')) + '">' + esc(__('Reset all', 'nori-for-elementor')) + '</button>'
 			+ '<button type="button" class="btn xs danger" data-mbulk="delete" data-cat="' + esc(ck) + '"' + (anyCls ? '' : ' disabled') + ' title="' + esc(__('Delete this category\'s module classes from Elementor and every element', 'nori-for-elementor')) + '">' + esc(__('Delete all', 'nori-for-elementor')) + '</button></div></div>';
-		if (!S.site.atomic) { h += callout('warn', 'warn', '<span>' + esc(__('Elementor\'s Atomic (version 4) editor isn\'t active, so module classes can\'t be added yet. Site-wide modules work either way.', 'nori-for-elementor')) + '</span>') + gap(); }
+		if (!S.site.atomic) { h += callout('warn', 'warn', '<span>' + esc(S.site.classesNeed || __('Elementor\'s Atomic (version 4) editor isn\'t active, so module classes can\'t be added yet. Site-wide modules work either way.', 'nori-for-elementor')) + '</span>') + gap(); }
 		if (ms.some(function (m) { return m.classes.length; })) { h += callout('info', 'info', '<span><b>' + esc(__('Switching a module on adds its classes to your Elementor class library. It doesn\'t put them on anything.', 'nori-for-elementor')) + '</b> ' + esc(__('Nothing on your pages changes until you add a class to an element in the Elementor editor. Each module below says which class goes where.', 'nori-for-elementor')) + '</span>') + gap(); }
 		var rivals = ms.filter(function (m) { return (c.pickModules || []).indexOf(m.key) > -1; });
 		if (c.pick) {
@@ -812,7 +830,7 @@
 		case 'button-underline': return '<span class="m-btn ul" style="--ulh:' + S_(k, 'thickness') + 'px"><span>' + esc(__('Learn more →', 'nori-for-elementor')) + '</span></span>';
 		case 'button-gradient': return '<span class="m-btn gr" style="background-image:linear-gradient(90deg,' + [1, 2, 3, 4, 5, 4, 3, 2, 1].map(function (i) { return colorOf(S_(k, 'color' + i)); }).join(',') + ');color:' + colorOf(S_(k, 'text')) + '"><span>' + B + '</span></span>';
 		case 'button-roll': return '<span class="m-btn rl solid' + (S_(k, 'direction') === 'down' ? ' down' : '') + '" style="--rld:' + (S_(k, 'speed') * 6.5) + 'ms"><span class="rl-in"><span class="rl-col"><i>' + B + ' →</i><i>' + B + ' →</i></span></span></span>';
-		case 'dark-mode': return '<div class="m-dark"><i style="background:' + val('var:background') + ';color:' + val('var:primary') + '">Aa</i><i style="background:' + darkOf('background') + ';color:' + darkOf('accent') + '">Aa</i></div>';
+		case 'dark-mode': return '<div class="m-dark"><i style="background:' + esc(val('var:background')) + ';color:' + esc(val('var:primary')) + '">Aa</i><i style="background:' + esc(darkOf('background')) + ';color:' + esc(darkOf('accent')) + '">Aa</i></div>';
 		case 'accessibility': return '<span class="m-focus" style="outline-color:' + colorOf(S_(k, 'ring')) + ';outline-width:' + S_(k, 'width') + 'px;box-shadow:0 0 0 ' + (S_(k, 'width') * 2) + 'px ' + colorOf(S_(k, 'halo')) + '">' + esc(__('Focus', 'nori-for-elementor')) + '</span>';
 		case 'form-protection': return big ? spamPreview() : '<div class="m-form"><i></i><i></i><b></b></div>';
 		case 'hubspot-bridge': return big ? hubPreview() : '<div class="m-form"><i></i><i></i><b style="background:#FF7A59;border-color:#FF7A59"></b></div>';
@@ -840,7 +858,7 @@
 	function spamPreview() { return '<div style="display:grid;gap:8px;width:100%;max-width:300px"><div class="m-form" style="width:100%"><i></i><i></i><b></b></div><div class="chips"><button type="button" class="chip" data-spamtry="person">' + esc(__('Send as a person', 'nori-for-elementor')) + '</button><button type="button" class="chip" data-spamtry="bot">' + esc(__('Send as a bot', 'nori-for-elementor')) + '</button><button type="button" class="chip" data-spamtry="fast">' + esc(__('Send 0.3s after load', 'nori-for-elementor')) + '</button></div><p class="note" id="nori-spamres" aria-live="polite">' + esc(__('Pick one to see what happens (simulated).', 'nori-for-elementor')) + '</p></div>'; }
 
 	/* ---------- HubSpot Bridge ---------- */
-	var HS = { edit: null, del: null, draft: [], draftName: '', create: null, msg: {}, busy: '' };
+	var HS = { edit: null, del: null, draft: [], draftName: '', consent: null, create: null, msg: {}, busy: '' };
 	function hubTutorial() {
 		var steps = [
 			[__('Copy the embed code from HubSpot', 'nori-for-elementor'), __('In HubSpot, open your form and choose Share › Embed code. The classic embed, the new one, or the form\'s editor URL all work.', 'nori-for-elementor')],
@@ -1009,12 +1027,12 @@
 			return;
 		}
 		if (op === 'restart') { HS.create = null; HS.msg['new'] = null; rerender(); return; }
-		if (op === 'edit') { HS.edit = id; HS.msg[id] = null; hsDraftFrom(b.fields, b.name); rerender(); return; }
-		if (op === 'cancel') { HS.msg[HS.edit] = null; HS.edit = null; rerender(); return; }
+		if (op === 'edit') { HS.edit = id; HS.consent = null; HS.msg[id] = null; hsDraftFrom(b.fields, b.name); rerender(); return; }
+		if (op === 'cancel') { HS.msg[HS.edit] = null; HS.edit = null; HS.consent = null; rerender(); return; }
 		if (op === 'save') {
 			HS.busy = 'save'; rerender();
 			hsCall('update', { id: HS.edit, name: HS.draftName, fields: JSON.stringify(hsFields()), consent: HS.consent ? JSON.stringify(HS.consent) : '' })
-				.then(function () { var eid = HS.edit; HS.busy = ''; HS.edit = null; return hsAfter(eid).then(function () { toast(__('Fields saved.', 'nori-for-elementor')); }); }).catch(fail(HS.edit));
+				.then(function () { var eid = HS.edit; HS.busy = ''; HS.edit = null; HS.consent = null; return hsAfter(eid).then(function () { toast(__('Fields saved.', 'nori-for-elementor')); }); }).catch(fail(HS.edit));
 			return;
 		}
 		if (op === 'delask') { HS.del = id; rerender(); return; }
@@ -1121,8 +1139,23 @@
 	}
 
 	/* ================= render + routing ================= */
+	/** Which control has the focus, in a way that still finds it after the screen is drawn again. */
+	function focused() {
+		var a = d.activeElement, wk = $('nori-work'), row, sel;
+		if (!a || a === wk || !wk.contains(a)) { return null; }
+		sel = a.id ? '#' + a.id : a.tagName.toLowerCase() + [].filter.call(a.attributes, function (at) { return /^data-/.test(at.name) && at.name !== 'data-keys'; }).map(function (at) { return '[' + at.name + '="' + at.value.replace(/["\\]/g, '\\$&') + '"]'; }).join('');
+		row = a.closest('tr.detail') ? a.closest('tr.detail').previousElementSibling : a.closest('[data-row]');
+		return { sel: sel, nth: [].indexOf.call(wk.querySelectorAll(sel), a), row: row && row.getAttribute('data-row') };
+	}
+	function refocus(f) {
+		var wk = $('nori-work'), el;
+		if (!f) { return; }
+		el = wk.querySelectorAll(f.sel)[f.nth];
+		if ((!el || el.disabled) && f.row) { el = wk.querySelector('[data-row="' + f.row + '"] [data-exp]'); }
+		(el && !el.disabled ? el : wk).focus({ preventScroll: true });
+	}
 	function render(keep) {
-		var wk = $('nori-work'), top = wk.scrollTop, h;
+		var wk = $('nori-work'), top = wk.scrollTop, f = keep ? focused() : null, h;
 		if (view === 'home') { h = vHome(); }
 		else if (view === 'templates') { h = vTemplates(); }
 		else if (view === 'site-parts') { h = vSiteParts(); }
@@ -1137,11 +1170,13 @@
 		wk.innerHTML = '<div class="nori-wrap">' + h + '</div>';
 		renderSide(); drawType(); markChanged(); brandVars(); initCars();
 		var stf = $('nori-stf'); if (stf) { stf.value = filt.status; }
-		if (keep) { wk.scrollTop = top; }
+		if (keep) { wk.scrollTop = top; refocus(f); }
 	}
 	function go(v, anchor) {
 		if (views().indexOf(v) < 0) { v = 'home'; }
 		view = v; render(); $('nori-work').scrollTop = 0;
+		if (w.matchMedia('(max-width:900px)').matches) { w.scrollTo(0, 0); } // There the page scrolls, not the work area.
+		var h1 = $('nori-work').querySelector('h1'); if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
 		$('nori-side').classList.remove('open'); $('nori-menu').setAttribute('aria-expanded', 'false');
 		try { w.history.replaceState(null, '', '#' + v); } catch (e) { /* ignore */ }
 		if (anchor) { var a = $(anchor) || $('nori-mod-' + anchor); if (a) { a.scrollIntoView({ block: 'start' }); } }
@@ -1164,11 +1199,14 @@
 		CKEYS.forEach(function (k, i) { setv('var:' + k, hex(toDark ? DS[i] : LS[i])); setv('set:dark-mode:' + DKEYS[i], String(toDark ? LS[i] : DS[i]).toLowerCase()); });
 		rerender();
 	}
+	/** What to do when a request fails: say so, and let the button be pressed again. */
+	function wrong(btn) { return function (e) { if (btn) { btn.disabled = false; } toast(sprintf(__('Something went wrong: %s', 'nori-for-elementor'), e.message), 'error'); }; }
 	function normColor(k, v) { return k.indexOf('var:') === 0 ? String(v).toUpperCase() : String(v).toLowerCase(); }
 
 	/* ================= events ================= */
 	root.addEventListener('click', function (e) {
 		var t = e.target, x;
+		if (t.closest('[data-tclose]')) { $('nori-toast').hidden = true; $('nori-work').focus({ preventScroll: true }); return; }
 		if ((x = t.closest('[data-confirm]'))) { $('nori-confirm').hidden = true; if (x.getAttribute('data-confirm') === 'yes') { commit(); } else { $('nori-save').focus(); } return; }
 		if ((x = t.closest('[data-go]'))) { e.preventDefault(); var op = x.getAttribute('data-open'); if (op) { OPEN['m:' + op] = 1; } go(x.getAttribute('data-go'), x.getAttribute('data-scroll') || op); return; }
 		if ((x = t.closest('[data-scroll]'))) { var a = $(x.getAttribute('data-scroll')); if (a) { a.scrollIntoView({ block: 'start', behavior: 'smooth' }); } return; }
@@ -1213,7 +1251,7 @@
 		}
 		if ((x = t.closest('[data-spamclear]'))) {
 			var body = new w.FormData(); body.append('action', 'nori_fe_spam_clear'); body.append('nonce', S.forms.spam.nonce);
-			w.fetch(S.forms.spam.ajax, { method: 'POST', body: body, credentials: 'same-origin' }).then(function () { return api('state'); }).then(function (st) { reload(st); toast(__('Log cleared.', 'nori-for-elementor')); });
+			w.fetch(S.forms.spam.ajax, { method: 'POST', body: body, credentials: 'same-origin' }).then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return api('state'); }).then(function (st) { reload(st); toast(__('Log cleared.', 'nori-for-elementor')); }).catch(wrong());
 			return;
 		}
 		if ((x = t.closest('[data-copy]'))) { copyText(x.getAttribute('data-copy'), x); return; }
@@ -1227,14 +1265,14 @@
 		if ((x = t.closest('[data-download]'))) { var blob = new w.Blob([S.tools.json], { type: 'application/json' }), u = w.URL.createObjectURL(blob), a2 = d.createElement('a'); a2.href = u; a2.download = S.tools.filename; d.body.appendChild(a2); a2.click(); a2.remove(); setTimeout(function () { w.URL.revokeObjectURL(u); }, 1000); return; }
 		if ((x = t.closest('[data-reset]'))) { resetAction(x.getAttribute('data-reset'), x); return; }
 		if ((x = t.closest('[data-im]'))) {
-			var im = x.getAttribute('data-im');
-			if (im === 'preview') { api('import', { json: $('nori-imtext').value }).then(function (r) { if (r.type === 'error') { $('nori-imerr').innerHTML = callout('warn', 'warn', '<span>' + esc(r.message) + '</span>'); return; } reload(r.state); $('nori-work').scrollTop = 0; }); }
-			if (im === 'apply') { var conf = root.querySelector('input[name="nori-conf"]:checked'); x.disabled = true; api('import/apply', { conflicts: conf ? conf.value : 'keep' }).then(function (r) { CUR = {}; load(r.state); bar(); rerender(); toast(r.message, r.type === 'error' ? 'error' : ''); }); }
-			if (im === 'cancel') { api('import/cancel', {}).then(function (r) { reload(r.state); toast(r.message); }); }
+			var im = x.getAttribute('data-im'), sorry = wrong(x);
+			if (im === 'preview') { api('import', { json: $('nori-imtext').value }).then(function (r) { if (r.type === 'error') { $('nori-imerr').innerHTML = callout('warn', 'warn', '<span>' + esc(r.message) + '</span>'); return; } reload(r.state); $('nori-work').scrollTop = 0; }).catch(sorry); }
+			if (im === 'apply') { var conf = root.querySelector('input[name="nori-conf"]:checked'); x.disabled = true; api('import/apply', { conflicts: conf ? conf.value : 'keep' }).then(function (r) { CUR = {}; load(r.state); bar(); rerender(); toast(r.message, r.type === 'error' ? 'error' : ''); }).catch(sorry); }
+			if (im === 'cancel') { api('import/cancel', {}).then(function (r) { reload(r.state); toast(r.message); }).catch(sorry); }
 			return;
 		}
 		if ((x = t.closest('[data-setk]'))) { setv(x.getAttribute('data-setk'), +x.getAttribute('data-setv')); rerender(); return; }
-		if ((x = t.closest('tr.it')) && !t.closest('input,button,a,select')) { var r = x.getAttribute('data-row'); OPEN[r] = !OPEN[r]; rerender(); return; }
+		if ((x = t.closest('tr.it')) && (t.closest('[data-exp]') || !t.closest('input,button,a,select'))) { var r = x.getAttribute('data-row'); OPEN[r] = !OPEN[r]; rerender(); return; }
 		if ((x = t.closest('[data-act]'))) { var ak = x.getAttribute('data-act'), av = x.getAttribute('data-v'); setv(ak, val(ak) === av ? '' : av); rerender(); return; }
 		if ((x = t.closest('[data-undo]'))) { setv(x.getAttribute('data-undo'), ''); rerender(); return; }
 		if ((x = t.closest('[data-bulk]'))) { var keys = JSON.parse(x.getAttribute('data-keys')), b = x.getAttribute('data-bulk'); keys.forEach(function (k3) { setv(k3, b === 'clear' ? '' : b); }); rerender(); return; }
@@ -1296,8 +1334,17 @@
 		if (t.type === 'color' && t.hasAttribute('data-k') && view === 'colors') { rerender(); }
 	});
 	d.addEventListener('keydown', function (e) {
-		if (e.key === '/' && ['INPUT', 'SELECT', 'TEXTAREA'].indexOf(d.activeElement.tagName) < 0 && !d.activeElement.isContentEditable) { e.preventDefault(); $('nori-q').focus(); }
-		if (e.key === 'Escape') { $('nori-results').hidden = true; $('nori-confirm').hidden = true; }
+		if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && ['INPUT', 'SELECT', 'TEXTAREA'].indexOf(d.activeElement.tagName) < 0 && !d.activeElement.isContentEditable) { e.preventDefault(); $('nori-q').focus(); }
+		if (e.key === 'Escape') {
+			if (!$('nori-confirm').hidden) { $('nori-confirm').hidden = true; $('nori-save').focus(); }
+			if (!$('nori-results').hidden) { $('nori-results').hidden = true; $('nori-q').focus(); }
+		}
+		// Arrow keys move between radio buttons, like in any form.
+		var ra = d.activeElement.closest && d.activeElement.closest('#nori-app [role="radio"]'), step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+		if (ra && step) {
+			var all = [].slice.call(ra.closest('[role="radiogroup"]').querySelectorAll('[role="radio"]')), nx = all[(all.indexOf(ra) + step + all.length) % all.length];
+			e.preventDefault(); nx.focus(); nx.click();
+		}
 	});
 	w.addEventListener('beforeunload', function (e) { if (dirty().length && !busy) { e.preventDefault(); e.returnValue = ''; } });
 	w.addEventListener('hashchange', function () { var h = w.location.hash.replace('#', ''); if (views().indexOf(h) > -1 && h !== view) { go(h); } });
@@ -1311,12 +1358,11 @@
 		initCars();
 	}
 	function toastLinks(r) {
-		toast(r.message, r.type === 'error' ? 'error' : '');
 		var links = r.links || {}, keys = Object.keys(links);
-		if (keys.length) { var el = $('nori-toast'); el.classList.add('has-links'); el.querySelector('span').insertAdjacentHTML('beforeend', ' ' + keys.map(function (l) { return '<a href="' + esc(links[l]) + '">' + esc(l) + '</a>'; }).join(' · ')); clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.hidden = true; el.classList.remove('has-links'); }, 15000); }
+		toast(r.message, r.type === 'error' ? 'error' : '', keys.length ? ' ' + keys.map(function (l) { return '<a href="' + esc(links[l]) + '">' + esc(l) + '</a>'; }).join(' · ') : '');
 	}
 	function copyText(txt, btn) {
-		var done = function () { var o = btn.textContent; btn.textContent = __('Copied', 'nori-for-elementor'); setTimeout(function () { btn.textContent = o; }, 1400); };
+		var done = function () { if (!btn._label) { btn._label = btn.textContent; } btn.textContent = __('Copied', 'nori-for-elementor'); clearTimeout(btn._timer); btn._timer = setTimeout(function () { btn.textContent = btn._label; }, 1400); };
 		try { w.navigator.clipboard.writeText(txt).then(done, function () { toast(__('Select the text and copy it.', 'nori-for-elementor')); }); } catch (er) { toast(__('Select the text and copy it.', 'nori-for-elementor')); }
 	}
 	/* Carousels: three copies of the slides; the active group sits exactly in the middle, and after each
@@ -1354,7 +1400,7 @@
 		S.classes.items.forEach(function (c) { if (!c.module && (c.label + ' ' + c.description).toLowerCase().indexOf(q) > -1) { hits.push({ t: __('Class', 'nori-for-elementor'), l: '.' + c.label, s: c.spec, go: function () { filt.group = 'all'; filt.q = ''; filt.status = 'all'; OPEN['c:' + c.key] = 1; go('classes'); var r = root.querySelector('[data-row="c:' + c.key + '"]'); if (r) { r.scrollIntoView({ block: 'center' }); } } }); } });
 		S.variables.items.forEach(function (v) { if ((v.label + ' ' + v.description).toLowerCase().indexOf(q) > -1) { hits.push({ t: __('Variable', 'nori-for-elementor'), l: v.label, s: val('var:' + v.key), go: function () { vtab = v.group; OPEN['v:' + v.key] = 1; go('variables'); } }); } });
 		hits = hits.slice(0, 12);
-		box.innerHTML = hits.length ? hits.map(function (h, i) { return '<button type="button" role="option" data-i="' + i + '"><small>' + esc(h.t) + '</small><span><strong>' + esc(h.l) + '</strong><em>' + esc(h.s) + '</em></span></button>'; }).join('') : '<p class="note" style="padding:12px">' + esc(sprintf(__('Nothing matches "%s".', 'nori-for-elementor'), q)) + '</p>';
+		box.innerHTML = hits.length ? hits.map(function (h, i) { return '<button type="button" data-i="' + i + '"><small>' + esc(h.t) + '</small><span><strong>' + esc(h.l) + '</strong><em>' + esc(h.s) + '</em></span></button>'; }).join('') : '<p class="note" style="padding:12px">' + esc(sprintf(__('Nothing matches "%s".', 'nori-for-elementor'), q)) + '</p>';
 		box.hidden = false;
 	}
 	function pick(btn) { var h = hits[+btn.getAttribute('data-i')]; $('nori-results').hidden = true; $('nori-q').value = ''; h.go(); }
@@ -1363,7 +1409,7 @@
 	root.innerHTML = '<div class="app">'
 		+ '<header class="top"><button type="button" class="btn sm menu-btn" id="nori-menu" aria-expanded="false" aria-controls="nori-side">' + esc(__('Menu', 'nori-for-elementor')) + '</button>'
 		+ '<a class="brand" href="#home" data-go="home"><span class="logo" aria-hidden="true"></span><b>Nori</b><span class="ver" title="' + esc(__('What\'s new', 'nori-for-elementor')) + '">v' + esc(S.site.version) + '</span></a>'
-		+ '<div class="search">' + icon('search') + '<input id="nori-q" type="search" placeholder="' + esc(__('Search classes, variables, modules, settings', 'nori-for-elementor')) + '" aria-label="' + esc(__('Search Nori', 'nori-for-elementor')) + '" autocomplete="off"><kbd>/</kbd><div class="results" id="nori-results" hidden role="listbox" aria-label="' + esc(__('Search results', 'nori-for-elementor')) + '"></div></div>'
+		+ '<div class="search">' + icon('search') + '<input id="nori-q" type="search" placeholder="' + esc(__('Search classes, variables, modules, settings', 'nori-for-elementor')) + '" aria-label="' + esc(__('Search Nori', 'nori-for-elementor')) + '" autocomplete="off"><kbd>/</kbd><div class="results" id="nori-results" hidden role="group" aria-label="' + esc(__('Search results', 'nori-for-elementor')) + '"></div></div>'
 		+ '<div class="r"><span class="pending" id="nori-pending" aria-live="polite"></span><button type="button" class="btn sm" id="nori-discard" disabled>' + esc(__('Discard', 'nori-for-elementor')) + '</button><button type="button" class="btn sm primary" id="nori-save" disabled>' + esc(__('Save changes', 'nori-for-elementor')) + '</button></div>'
 		+ '<div class="confirm" id="nori-confirm" hidden role="dialog" aria-label="' + esc(__('Confirm save', 'nori-for-elementor')) + '"></div></header>'
 		+ '<div class="body"><nav class="side" id="nori-side" aria-label="' + esc(__('Nori sections', 'nori-for-elementor')) + '"></nav><main class="work" id="nori-work" tabindex="-1"></main></div></div>'

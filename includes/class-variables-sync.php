@@ -211,7 +211,7 @@ class Variables_Sync {
 				$result['skipped'][] = $key;
 				continue;
 			}
-			$updated = $this->api->update_variable( $row['id'], $library[ $key ]['label'], $library[ $key ]['value'] );
+			$updated = $this->api->update_variable( $row['id'], $this->current_label( $row['id'] ) ?? $library[ $key ]['label'], $library[ $key ]['value'] );
 			if ( is_wp_error( $updated ) ) {
 				$result['errors'][ $key ] = $updated->get_error_message();
 				continue;

@@ -6,7 +6,7 @@
 
 	var cfg = N.settings('mobile-menu', { breakpoint: 'mobile', openLabel: 'Open menu', closeLabel: 'Close menu', menuLabel: 'Menu' });
 	var query = w.matchMedia('(max-width: ' + (cfg.breakpoint === 'tablet' ? 1024 : 767) + 'px)');
-	var count = 0;
+	var count = 0, closing = 0;
 
 	/** The panel that goes with a button: the nearest .mobile-menu-np around it (normally in the same header). */
 	function panelFor(btn) {
@@ -40,10 +40,14 @@
 		// Match the header: a rounded bar (Bento) gets a rounded card floating just below it, lined up with
 		// the bar and with its corners and border; a square header (Studio) gets a full-width sheet.
 		var shell = panel.parentElement;
+		var fixed = btn.closest('.main-header-np');
 		function place() {
 			var cs = w.getComputedStyle(shell);
 			var floating = (parseFloat(cs.borderTopLeftRadius) || 0) > 0;
-			var box = (floating ? shell : bar).getBoundingClientRect();
+			// A Smart Header is fixed to the screen, so the element around it is empty (no height) or scrolled
+			// away: measure the header bar itself.
+			var under = fixed && w.getComputedStyle(fixed).position === 'fixed' ? fixed : bar;
+			var box = (floating ? shell : under).getBoundingClientRect();
 			panel.classList.toggle('is-floating-np', floating);
 			panel.style.setProperty('--nori-menu-top', Math.max(0, Math.round(box.bottom + (floating ? 8 : 0))) + 'px');
 			if (floating) {
@@ -55,6 +59,12 @@
 		}
 
 		function set(state, moveFocus) {
+			if (open && !state) {
+				// Keep the Smart Header as it is until the menu has faded out (0.4s): see mobile-menu.css.
+				d.documentElement.classList.add('nori-menu-closing');
+				w.clearTimeout(closing);
+				closing = w.setTimeout(function () { d.documentElement.classList.remove('nori-menu-closing'); }, 420);
+			}
 			open = state;
 			if (open) { place(); }
 			btn.setAttribute('aria-expanded', open ? 'true' : 'false');

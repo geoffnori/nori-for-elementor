@@ -29,7 +29,8 @@
    "body_font": "Archivo",
    "heading_weight": "800",
    "ratio": "1.333",
-   "alternate": "Anton + Archivo (Anton has one weight, already heavy)"
+   "alternate": "Anton + Archivo (Anton has one weight, already heavy)",
+   "note": "The 1.333 ratio suits a narrow heading font like this one. With a normal-width heading font use 1.25, or long headlines get crowded."
   }
  },
  "lens": {
@@ -40,7 +41,8 @@
    "body_font": "Hanken Grotesk",
    "heading_weight": "500",
    "ratio": "1.333",
-   "alternate": "Manrope + Manrope (headings at 500)"
+   "alternate": "Manrope + Manrope (headings at 500, ratio 1.25)",
+   "note": "The 1.333 ratio suits a narrow heading font like this one. With a normal-width heading font use 1.25, or long headlines get crowded."
   }
  },
  "punch": {

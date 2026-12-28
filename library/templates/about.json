@@ -15,13 +15,13 @@
    "label": "Heading",
    "type": "text",
    "required": true,
-   "sample": "Two plumbers, one van, and a promise to show up on time"
+   "sample": "Four people, two vans, and a promise to show up on time"
   },
   "body": {
    "label": "Story",
    "type": "textarea",
    "required": true,
-   "sample": "We started in 2009 after a decade at a big franchise. Today there are nine of us, but the rules haven't changed: we tell you the price first, we wear shoe covers, and we call if we're going to be late."
+   "sample": "We started in 2009 after a decade at a big franchise. Today there are four of us, and the rules haven't changed: we tell you the price first, we wear shoe covers, and we call if we're going to be late."
   },
   "points": {
    "label": "Points",

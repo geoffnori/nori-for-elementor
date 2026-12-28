@@ -8,7 +8,9 @@
 
 	var CLONE_SETS = 2;
 
-	function isFocusable(el) { return el.matches && el.matches('a[href], button, input, select, textarea, video[controls], [tabindex]'); }
+	var FOCUSABLE = 'a[href], button, input, select, textarea, video[controls], [tabindex]';
+
+	function isFocusable(el) { return el.matches && el.matches(FOCUSABLE); }
 
 	function strip(clone) {
 		clone.classList.add('nori-carousel-clone');
@@ -29,11 +31,13 @@
 	 *   pauseButton   show a pause/play button while autoplay runs
 	 *   minUnit       repeat the slides until one loop has at least this many (short lists loop smoothly)
 	 *   centerOnClick clicking a faded slide brings it to the center
+	 *   labels        translated text: region (its name for screen readers), role, pause, play
 	 *   onBuild(api), onActive(api), onTeardown(api)
 	 */
 	function Carousel(root, o) {
 		this.root = root;
 		this.o = o;
+		this.labels = o.labels || {};
 		this.built = false;
 		this.paused = false;   // By the pause button: stays until pressed again.
 		this.hover = false;    // Hover, keyboard focus or a touch: autoplay waits.
@@ -90,12 +94,19 @@
 		root.classList.add('nori-carousel-ready');
 		root.setAttribute('data-nori-carousel', 'ready');
 		if (!root.hasAttribute('role')) { root.setAttribute('role', 'region'); this.addedRole = true; }
-		if (!root.hasAttribute('aria-roledescription')) { root.setAttribute('aria-roledescription', 'carousel'); }
+		if (!root.hasAttribute('aria-roledescription')) { root.setAttribute('aria-roledescription', this.labels.role || 'carousel'); }
+		if (!root.hasAttribute('aria-label') && !root.hasAttribute('aria-labelledby')) { root.setAttribute('aria-label', this.labels.region || 'Carousel'); this.addedLabel = true; }
 
 		if (!this.bound) { this.bind(); this.bound = true; }
 		this.built = true;
 		this.measure();
 		if (this.o.onBuild) { this.o.onBuild(this); }
+		// Slides without a link or button leave the keyboard nothing to land on: then the carousel itself
+		// takes focus, so the arrow keys work and autoplay can be held.
+		if (!root.hasAttribute('tabindex') && !originals.some(function (s) { return isFocusable(s) || s.querySelector(FOCUSABLE); })) {
+			root.setAttribute('tabindex', '0');
+			this.addedTab = true;
+		}
 		this.index = this.base + (this.o.active() > 1 ? Math.floor(this.o.active() / 2) : 0);
 		this.center(this.index, true);
 		// Fonts and images change widths after first paint: line up again once they settle.
@@ -114,6 +125,8 @@
 		root.classList.remove('nori-carousel-ready', 'is-dragging-np', 'no-transition-np');
 		root.removeAttribute('data-nori-carousel');
 		if (this.addedRole) { root.removeAttribute('role'); this.addedRole = false; }
+		if (this.addedLabel) { root.removeAttribute('aria-label'); this.addedLabel = false; }
+		if (this.addedTab) { root.removeAttribute('tabindex'); this.addedTab = false; }
 		root.removeAttribute('aria-roledescription');
 		root.scrollLeft = 0;
 		if (this.button) { this.button.remove(); this.button = null; }
@@ -204,13 +217,14 @@
 	Carousel.prototype.addButton = function () {
 		if (!this.o.pauseButton || !Number(this.o.autoplay) || N.reducedMotion() || this.button) { return; }
 		var self = this, b = d.createElement('button');
+		var pause = this.labels.pause || 'Pause carousel', play = this.labels.play || 'Play carousel';
 		b.type = 'button';
 		b.className = 'nori-carousel-toggle';
-		b.setAttribute('aria-label', 'Pause carousel');
+		b.setAttribute('aria-label', pause);
 		b.textContent = '❚❚';
 		b.addEventListener('click', function () {
 			self.paused = !self.paused;
-			b.setAttribute('aria-label', self.paused ? 'Play carousel' : 'Pause carousel');
+			b.setAttribute('aria-label', self.paused ? play : pause);
 			b.textContent = self.paused ? '▶' : '❚❚';
 			if (self.paused) { self.stop(); } else { self.play(); }
 		});
@@ -242,13 +256,20 @@
 		});
 		root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { self.hold('focus', false); } });
 		root.addEventListener('touchstart', function () { clearTimeout(self.resume); self.hold('touch', true); }, { passive: true });
-		root.addEventListener('touchend', function () {
+		function touchOver() {
 			clearTimeout(self.resume);
 			self.resume = setTimeout(function () { self.hold('touch', false); }, 3500);
-		}, { passive: true });
+		}
+		root.addEventListener('touchend', touchOver, { passive: true });
+		root.addEventListener('touchcancel', touchOver, { passive: true }); // The browser took over, to scroll the page.
 		root.addEventListener('keydown', function (e) {
-			if (e.key === 'ArrowRight') { e.preventDefault(); self.go(1); }
-			if (e.key === 'ArrowLeft') { e.preventDefault(); self.go(-1); }
+			if (!self.built || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) { return; }
+			// Leave the arrows to a field or video controls in a slide, and to browser shortcuts (Alt + Left is Back).
+			if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.isContentEditable || (e.target.matches && e.target.matches('input, textarea, select, video[controls]'))) { return; }
+			e.preventDefault();
+			// Right to left, the next slide is on the left.
+			var next = w.getComputedStyle(root).direction === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+			self.go(e.key === next ? 1 : -1);
 		});
 
 		// Click and drag with a mouse. A real drag never counts as a click on a link or a video.
@@ -270,7 +291,13 @@
 			down = false;
 			self.dragging = false;
 			root.classList.remove('is-dragging-np');
-			if (moved) { self.center(self.nearest(), false); }
+			if (moved) {
+				self.center(self.nearest(), false);
+				// The click that ends a drag comes right after this. Other scripts (the Lightbox) can see it isn't
+				// a real one; and if no click follows, the next real one isn't mistaken for it.
+				N.justDragged = true;
+				setTimeout(function () { N.justDragged = false; moved = false; }, 0);
+			}
 			self.play();
 		});
 		root.addEventListener('click', function (e) {
