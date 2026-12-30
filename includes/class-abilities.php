@@ -891,7 +891,7 @@ class Abilities {
 			foreach ( (array) ( $t['slots'] ?? array() ) as $skey => $s ) {
 				$sample = $s['sample'] ?? null;
 				unset( $s['sample'] );
-				if ( $examples && null !== $sample ) {
+				if ( $examples && null !== $sample && ( ! is_array( $sample ) || array_filter( $sample ) ) ) { // A list of empty items says nothing.
 					$s['example'] = $sample;
 				}
 				$slots[ $skey ] = $s;
@@ -959,6 +959,8 @@ class Abilities {
 				'image'    => __( 'A media library attachment id (add an image with nori/add-image first). Leave out for a placeholder.', 'nori-for-elementor' ),
 				'video'    => __( 'A media library id of an MP4 or WebM (add it with nori/add-image first), the https address of an MP4, or "sample" for the loop that ships with Nori.', 'nori-for-elementor' ),
 				'list'     => __( 'An array of objects with the slot\'s fields; min and max say how many.', 'nori-for-elementor' ),
+				'choices'  => __( 'An array of short texts, or one text with commas.', 'nori-for-elementor' ),
+				'bool'     => __( 'true or false.', 'nori-for-elementor' ),
 			),
 			'icons'      => Templates::icons(),
 			'presets'    => $presets,

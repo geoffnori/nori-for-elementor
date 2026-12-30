@@ -66,7 +66,7 @@
    "label": "Video",
    "type": "video",
    "sample": "sample",
-   "help": "Lens: a short looping video, no sound needed: the id of an MP4 or WebM added with nori-add-image, an https address of an MP4, or sample. The other styles don't use it."
+   "help": "Lens: a short looping video, no sound needed. The other styles don't use it."
   }
  },
  "variants": {

@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Templates {
 
 	/** Element types a template may use. */
-	const ELEMENTS = array( 'e-flexbox', 'e-div-block', 'e-grid', 'e-heading', 'e-paragraph', 'e-svg', 'e-image', 'e-divider', 'e-accordion', 'e-accordion-item', 'e-accordion-item-header', 'e-accordion-item-title', 'e-accordion-item-icon', 'e-accordion-item-content', 'e-background-video', 'e-background-video-content', 'e-background-video-controls', 'e-background-video-play', 'e-background-video-pause', 'e-tabs', 'e-tabs-menu', 'e-tab', 'e-tabs-content-area', 'e-tab-content', 'e-form', 'e-form-label', 'e-form-input', 'e-form-textarea', 'e-form-submit-button', 'e-form-success-message', 'e-form-error-message' );
+	const ELEMENTS = array( 'e-flexbox', 'e-div-block', 'e-grid', 'e-heading', 'e-paragraph', 'e-svg', 'e-image', 'e-divider', 'e-accordion', 'e-accordion-item', 'e-accordion-item-header', 'e-accordion-item-title', 'e-accordion-item-icon', 'e-accordion-item-content', 'e-background-video', 'e-background-video-content', 'e-background-video-controls', 'e-background-video-play', 'e-background-video-pause', 'e-tabs', 'e-tabs-menu', 'e-tab', 'e-tabs-content-area', 'e-tab-content', 'e-form', 'e-form-label', 'e-form-input', 'e-form-textarea', 'e-form-select', 'e-form-submit-button', 'e-form-success-message', 'e-form-error-message' );
 
 	/** The sample loop the page templates' video sections start with (slot value "sample"). */
 	const SAMPLE_VIDEO = 'assets/templates/sample-loop.mp4';
@@ -327,6 +327,8 @@ class Templates {
 			'Menu'                     => __( 'Menu', 'nori-for-elementor' ),
 			'Message'                  => __( 'Message', 'nori-for-elementor' ),
 			'More'                     => __( 'More', 'nori-for-elementor' ),
+			/* translators: %s: the name of a form field. */
+			'{item.label} (optional)'  => sprintf( __( '%s (optional)', 'nori-for-elementor' ), '{item.label}' ),
 			/* translators: %s: the name of a service. */
 			'More about {item.title}'  => sprintf( __( 'More about %s', 'nori-for-elementor' ), '{item.title}' ),
 			'Name'                     => __( 'Name', 'nori-for-elementor' ),
@@ -463,6 +465,13 @@ class Templates {
 					'label' => $label,
 					'url'   => '' === $url ? '#' : $url,
 				);
+			case 'bool':
+				return in_array( $value, array( true, 1, '1', 'true', 'yes' ), true ) ? true : null;
+			case 'choices':
+				// A list of short texts, or one text with commas between them.
+				$value = is_scalar( $value ) ? explode( ',', (string) $value ) : $value;
+				$value = array_map( fn( $v ) => is_scalar( $v ) ? trim( sanitize_text_field( (string) $v ) ) : '', is_array( $value ) ? $value : array() );
+				return array_slice( array_values( array_unique( array_filter( $value, 'strlen' ) ) ), 0, 20 );
 			case 'list':
 				if ( ! is_array( $value ) ) {
 					return null;
@@ -562,6 +571,8 @@ class Templates {
 		if ( false !== strpos( (string) wp_json_encode( $tree ), '"e-form"' ) ) {
 			$scope['_uid']  = substr( self::new_id(), 0, 5 );
 			$scope['_form'] = $this->form_ready( $values['email'] ?? '' ) ? '1' : '';
+
+			$scope['content']['extra_fields'] = $this->form_fields( (array) ( $values['extra_fields'] ?? array() ), '' !== $scope['_form'] );
 		}
 
 		// Classes and variables first, so references point at real Elementor ids. A first pass finds
@@ -632,6 +643,23 @@ class Templates {
 			$this->notes[] = sprintf( __( 'The contact form emails each message to %s. Send a test message once the page is published, and switch on Form Spam Protection to keep bots out.', 'nori-for-elementor' ), $email );
 		}
 		return true;
+	}
+
+	/** The form's extra fields that can be made: each needs a label, and a list of options needs Elementor Pro's select. */
+	private function form_fields( array $fields, $form ) {
+		$fields = array_values( array_filter( $fields, fn( $f ) => ! $this->blank( $f['label'] ?? null ) ) );
+		$select = $this->element_class( 'e-form-select' );
+		if ( $select && isset( $select::get_props_schema()['options'] ) ) {
+			return $fields;
+		}
+		foreach ( $fields as $i => $f ) {
+			if ( $form && ! $this->blank( $f['options'] ?? null ) ) {
+				/* translators: %s: the name of a form field. */
+				$this->notes[] = sprintf( __( 'This Elementor Pro version has no select field, so visitors type their answer to "%s".', 'nori-for-elementor' ), $f['label'] );
+			}
+			$fields[ $i ]['options'] = null;
+		}
+		return $fields;
 	}
 
 	/** What an "each" repeats: one node, or a list of them (for example a linked and a plain version, each with "if"). */
@@ -770,14 +798,27 @@ class Templates {
 	 * $fill: 'cols' (desktop columns), 'mobile_cols', 'height' and 'tall' ("_height" for one-row and stretched
 	 * items), and optionally 'beside' => [ cols, rows ]: an
 	 * area next to a large first item that the first items fill before the full-width rows start.
+	 * For photos: 'no_strips' with 'beside' keeps each one at a photo's shape, and a grid without a large
+	 * first item takes 'photos' => [ height, taller ] instead (see photo_spans()). Both take 'photos_mobile',
+	 * the heights ("_height_m") of a photo in half the row and in all of it. On tablets ("_height_t") it's
+	 * 'tablet_heights' (by columns spanned) and 'photos_tablet'.
 	 */
 	public static function fill_spans( array $fill, $pos, $n ) {
+		if ( isset( $fill['photos'] ) ) {
+			return self::photo_spans( $fill, $pos, $n );
+		}
 		$cols = max( 1, (int) ( $fill['cols'] ?? 3 ) );
 		$row  = 1;
 		if ( isset( $fill['beside'] ) ) {
 			list( $bc, $br ) = array_map( 'intval', (array) $fill['beside'] );
 			$cells           = $bc * $br;
-			if ( $pos < min( $n, $cells ) ) {
+			$whole           = ! empty( $fill['no_strips'] );
+			if ( $whole && $n > $cells && 1 === ( $n - $cells ) % $cols ) {
+				--$cells; // One would be left alone in the last row: two share it instead.
+			}
+			if ( $whole && $n === $bc ) {
+				$span = $bc; // One above the other, not two tall slivers side by side.
+			} elseif ( $pos < min( $n, $cells ) ) {
 				$in   = min( $n, $cells );
 				$span = self::last_row_span( $pos, $in, $bc );
 				// A single row beside the large item stretches to its full height.
@@ -788,12 +829,33 @@ class Templates {
 		} else {
 			$span = self::last_row_span( $pos, $n, $cols );
 		}
+		$mobile = self::last_row_span( $pos, $n, max( 1, (int) ( $fill['mobile_cols'] ?? 2 ) ) );
 		return array(
-			'_span'    => 'span ' . $span,
-			'_rowspan' => 'span ' . $row,
+			'_span'     => 'span ' . $span,
+			'_rowspan'  => 'span ' . $row,
 			// 'height' for a normal tile; a tile stretched over several rows takes 'tall'.
-			'_height'  => (string) ( $row > 1 ? ( $fill['tall'] ?? '100%' ) : ( $fill['height'] ?? 'auto' ) ),
-			'_span_m'  => 'span ' . self::last_row_span( $pos, $n, max( 1, (int) ( $fill['mobile_cols'] ?? 2 ) ) ),
+			'_height'   => (string) ( $row > 1 ? ( $fill['tall'] ?? '100%' ) : ( $fill['height'] ?? 'auto' ) ),
+			'_height_t' => (string) ( $row > 1 ? ( $fill['tall'] ?? '100%' ) : ( $fill['tablet_heights'][ $span - 1 ] ?? $fill['height'] ?? 'auto' ) ),
+			'_span_m'   => 'span ' . $mobile,
+			'_height_m' => (string) ( $fill['photos_mobile'][ $mobile - 1 ] ?? 'auto' ),
+		);
+	}
+
+	/**
+	 * Spans and heights for photos in a grid of six columns (two on phones): three to a row, and the last
+	 * two or four go two to a row, taller, so no photo is stretched into a strip across the page.
+	 */
+	private static function photo_spans( array $fill, $pos, $n ) {
+		$left   = $n % 3;
+		$pairs  = 1 === $left ? 4 : $left; // One left over: it shares two rows of two with the three before it.
+		$half   = $pairs && $pos >= $n - $pairs;
+		$mobile = self::last_row_span( $pos, $n, 2 );
+		return array(
+			'_span'     => 'span ' . ( 1 === $n ? 6 : ( $half ? 3 : 2 ) ),
+			'_height'   => (string) $fill['photos'][ $half ? 1 : 0 ],
+			'_height_t' => (string) ( $fill['photos_tablet'] ?? $fill['photos'] )[ $half ? 1 : 0 ],
+			'_span_m'   => 'span ' . $mobile,
+			'_height_m' => (string) $fill['photos_mobile'][ $mobile - 1 ],
 		);
 	}
 
@@ -944,6 +1006,11 @@ class Templates {
 				}
 			}
 			// No image: Elementor shows its placeholder, ready to be replaced in the editor.
+		}
+		if ( 'e-form-select' === $type ) {
+			// Elementor's select always has a value, so the first option says that nothing is picked yet.
+			$options             = array_merge( array( __( 'Choose one', 'nori-for-elementor' ) ), (array) $this->fill( $node['options'] ?? array(), $scope ) );
+			$friendly['options'] = array_map( fn( $o ) => array( 'key' => $o, 'value' => $o ), $options );
 		}
 		if ( 'e-background-video' === $type && isset( $node['video'] ) ) {
 			$vid = $this->fill( $node['video'], $scope );
@@ -1194,7 +1261,7 @@ class Templates {
 	}
 
 	private function is_widget( $type ) {
-		return in_array( $type, array( 'e-heading', 'e-paragraph', 'e-svg', 'e-image', 'e-divider', 'e-form-label', 'e-form-input', 'e-form-textarea', 'e-form-submit-button' ), true );
+		return in_array( $type, array( 'e-heading', 'e-paragraph', 'e-svg', 'e-image', 'e-divider', 'e-form-label', 'e-form-input', 'e-form-textarea', 'e-form-select', 'e-form-submit-button' ), true );
 	}
 
 	/** @return string|null The Elementor class for an element type. */
@@ -1208,9 +1275,15 @@ class Templates {
 		return $e ? get_class( $e ) : null;
 	}
 
-	/** Elementor-style element id: 7 lowercase hex characters. */
+	/**
+	 * Elementor-style element id: 7 lowercase hex characters, never a plain number. Elementor Pro loses a
+	 * form field whose id is one: its answer arrives without its label, and Reply-To without its address.
+	 */
 	public static function new_id() {
-		return substr( bin2hex( random_bytes( 4 ) ), 0, 7 );
+		do {
+			$id = substr( bin2hex( random_bytes( 4 ) ), 0, 7 );
+		} while ( is_numeric( $id ) );
+		return $id;
 	}
 
 	/** Check settings and local styles with Elementor's own parsers. */

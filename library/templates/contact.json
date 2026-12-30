@@ -90,6 +90,20 @@
    "label": "Hours title",
    "type": "text",
    "help": "The small title over the hours, like When we teach. Hours when empty. Studio, Billboard and Lens show the hours without a title."
+  },
+  "social": {
+   "label": "Profile links",
+   "type": "list",
+   "max": 6,
+   "fields": {
+    "label": {
+     "type": "text"
+    },
+    "url": {
+     "type": "url"
+    }
+   },
+   "help": "The business's own profiles, like Instagram or Google reviews. Shown under the address."
   }
  },
  "variants": {
@@ -190,6 +204,46 @@
                 }
                },
                "if": "address"
+              },
+              {
+               "el": "e-flexbox",
+               "label": "Social links",
+               "children": [
+                {
+                 "each": "social",
+                 "as": "item",
+                 "node": {
+                  "el": "e-paragraph",
+                  "text": "{item.label}",
+                  "classes": [
+                   "type-lead"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "color": "var(text)",
+                    "margin": "0px"
+                   },
+                   "mobile": {
+                    "display": "flex",
+                    "line-height": "1.8em"
+                   }
+                  },
+                  "link": "{item.url}",
+                  "if": "item.url"
+                 }
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": "0px",
+                 "flex-direction": "row",
+                 "flex-wrap": "wrap"
+                }
+               },
+               "classes": [
+                "gap-s"
+               ],
+               "if": "social"
               }
              ],
              "css": {
@@ -508,6 +562,46 @@
                 }
                },
                "if": "address"
+              },
+              {
+               "el": "e-flexbox",
+               "label": "Social links",
+               "children": [
+                {
+                 "each": "social",
+                 "as": "item",
+                 "node": {
+                  "el": "e-paragraph",
+                  "text": "{item.label}",
+                  "classes": [
+                   "type-lead"
+                  ],
+                  "css": {
+                   "desktop": {
+                    "color": "var(text)",
+                    "margin": "0px"
+                   },
+                   "mobile": {
+                    "display": "flex",
+                    "line-height": "1.8em"
+                   }
+                  },
+                  "link": "{item.url}",
+                  "if": "item.url"
+                 }
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": "0px",
+                 "flex-direction": "row",
+                 "flex-wrap": "wrap"
+                }
+               },
+               "classes": [
+                "gap-s"
+               ],
+               "if": "social"
               }
              ],
              "css": {
@@ -897,6 +991,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             },
             {
              "el": "e-flexbox",
@@ -1313,6 +1447,46 @@
             },
             {
              "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
+            },
+            {
+             "el": "e-flexbox",
              "label": "Hours",
              "children": [
               {
@@ -1623,6 +1797,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             },
             {
              "el": "e-flexbox",
@@ -1965,6 +2179,46 @@
             },
             {
              "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
+            },
+            {
+             "el": "e-flexbox",
              "label": "Hours",
              "children": [
               {
@@ -2279,6 +2533,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             },
             {
              "el": "e-flexbox",
@@ -2703,6 +2997,46 @@
             },
             {
              "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
+            },
+            {
+             "el": "e-flexbox",
              "label": "Hours",
              "children": [
               {
@@ -3035,6 +3369,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             },
             {
              "el": "e-flexbox",
@@ -3547,6 +3921,46 @@
             },
             {
              "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
+            },
+            {
+             "el": "e-flexbox",
              "label": "Hours",
              "children": [
               {
@@ -3834,6 +4248,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             },
             {
              "el": "e-flexbox",
@@ -4295,6 +4749,46 @@
             },
             {
              "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
+            },
+            {
+             "el": "e-flexbox",
              "label": "Hours",
              "children": [
               {
@@ -4579,6 +5073,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             },
             {
              "el": "e-flexbox",
@@ -5086,6 +5620,46 @@
             },
             {
              "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
+            },
+            {
+             "el": "e-flexbox",
              "label": "Hours",
              "children": [
               {
@@ -5373,6 +5947,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             },
             {
              "el": "e-flexbox",
@@ -5830,6 +6444,46 @@
             },
             {
              "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
+            },
+            {
+             "el": "e-flexbox",
              "label": "Hours",
              "children": [
               {
@@ -6130,6 +6784,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             },
             {
              "el": "e-flexbox",
@@ -6580,6 +7274,46 @@
             },
             {
              "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
+            },
+            {
+             "el": "e-flexbox",
              "label": "Hours",
              "children": [
               {
@@ -6862,6 +7596,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-lead"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "1.8em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             },
             {
              "el": "e-flexbox",

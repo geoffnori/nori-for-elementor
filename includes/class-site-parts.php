@@ -168,12 +168,23 @@ class Site_Parts {
 		$making_header = ! isset( $status['parts']['header'] ) || in_array( 'header', $replace, true );
 		$modules       = Plugin::instance()->modules;
 		if ( $making_header && ! $modules->is_enabled( 'mobile-menu' ) ) {
-			$r = ( new Admin( Plugin::instance() ) )->app()->save( array( 'modules' => array( 'enabled' => array( 'mobile-menu' => true ) ) ) );
+			// On tablets a logo, menu, phone number and button take two rows, so they get the menu button too.
+			// Only here, where Nori switches the module on: a site that already has it keeps its own setting.
+			$r = ( new Admin( Plugin::instance() ) )->app()->save(
+				array(
+					'modules' => array(
+						'enabled'  => array( 'mobile-menu' => true ),
+						'settings' => array( 'mobile-menu' => array_merge( $modules->settings( 'mobile-menu' ), array( 'breakpoint' => 'tablet' ) ) ),
+					),
+				)
+			);
 			if ( $r['errors'] ) {
 				$notes[] = reset( $r['errors'] );
 			} else {
-				$notes[] = __( 'Mobile Menu is on, so phones get a menu button.', 'nori-for-elementor' );
+				$notes[] = __( 'Mobile Menu is on, so phones and tablets get a menu button.', 'nori-for-elementor' );
 			}
+		} elseif ( $making_header && 'tablet' !== ( $modules->settings( 'mobile-menu' )['breakpoint'] ?? '' ) ) {
+			$notes[] = __( 'Mobile Menu shows its button on phones only. If the header takes two rows on tablets, set it to Phones and tablets.', 'nori-for-elementor' );
 		}
 		foreach ( array(
 			'header' => 'site-header',

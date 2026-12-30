@@ -94,6 +94,20 @@
    "type": "text",
    "required": true,
    "sample": "© 2026 Alder Creek Plumbing LLC"
+  },
+  "social": {
+   "label": "Profile links",
+   "type": "list",
+   "max": 6,
+   "fields": {
+    "label": {
+     "type": "text"
+    },
+    "url": {
+     "type": "url"
+    }
+   },
+   "help": "The business's own profiles, like Instagram or Google reviews. Shown under the address."
   }
  },
  "variants": {
@@ -282,6 +296,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-small"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(on-band)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "2.4em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             }
            ],
            "css": {
@@ -340,6 +394,9 @@
              "padding": "0px",
              "flex-direction": "column",
              "align-items": "flex-start"
+            },
+            "mobile": {
+             "grid-column": "1 / -1"
             }
            },
            "classes": [
@@ -360,6 +417,9 @@
            "grid-template-columns": "repeat(4, minmax(0, 1fr))"
           },
           "mobile": {
+           "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+          },
+          "tablet": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
           }
          },
@@ -615,6 +675,46 @@
             }
            },
            "if": "address"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Social links",
+           "children": [
+            {
+             "each": "social",
+             "as": "item",
+             "node": {
+              "el": "e-paragraph",
+              "text": "{item.label}",
+              "classes": [
+               "type-small"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(on-band)",
+                "margin": "0px"
+               },
+               "mobile": {
+                "display": "flex",
+                "line-height": "2.4em"
+               }
+              },
+              "link": "{item.url}",
+              "if": "item.url"
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "flex-wrap": "wrap"
+            }
+           },
+           "classes": [
+            "gap-s"
+           ],
+           "if": "social"
           }
          ],
          "css": {
@@ -673,6 +773,9 @@
            "padding": "0px",
            "flex-direction": "column",
            "align-items": "flex-start"
+          },
+          "mobile": {
+           "grid-column": "1 / -1"
           }
          },
          "classes": [
@@ -706,6 +809,9 @@
          "grid-template-columns": "repeat(2, minmax(0, 1fr))",
          "padding": "26px",
          "border-radius": "18px"
+        },
+        "tablet": {
+         "grid-template-columns": "repeat(2, minmax(0, 1fr))"
         }
        },
        "classes": [
@@ -914,6 +1020,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-small"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(on-band)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "2.4em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             }
            ],
            "css": {
@@ -972,6 +1118,9 @@
              "padding": "0px",
              "flex-direction": "column",
              "align-items": "flex-start"
+            },
+            "mobile": {
+             "grid-column": "1 / -1"
             }
            },
            "classes": [
@@ -992,6 +1141,9 @@
            "grid-template-columns": "minmax(0, 1.4fr) repeat(3, minmax(0, 1fr))"
           },
           "mobile": {
+           "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+          },
+          "tablet": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
           }
          },
@@ -1261,6 +1413,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-small"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(text)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "2.4em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             }
            ],
            "css": {
@@ -1318,6 +1510,9 @@
              "padding": "0px",
              "flex-direction": "column",
              "align-items": "flex-start"
+            },
+            "mobile": {
+             "grid-column": "1 / -1"
             }
            },
            "classes": [
@@ -1333,6 +1528,9 @@
            "grid-template-columns": "minmax(0, 1.5fr) repeat(3, minmax(0, 1fr))"
           },
           "mobile": {
+           "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+          },
+          "tablet": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
           }
          },
@@ -1585,6 +1783,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-small"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(on-band)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "2.4em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             }
            ],
            "css": {
@@ -1643,6 +1881,9 @@
              "padding": "0px",
              "flex-direction": "column",
              "align-items": "flex-start"
+            },
+            "mobile": {
+             "grid-column": "1 / -1"
             }
            },
            "classes": [
@@ -1658,6 +1899,9 @@
            "grid-template-columns": "minmax(0, 1.4fr) repeat(3, minmax(0, 1fr))"
           },
           "mobile": {
+           "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+          },
+          "tablet": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
           }
          },
@@ -1916,6 +2160,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-small"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(primary)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "2.4em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             }
            ],
            "css": {
@@ -1974,6 +2258,9 @@
              "padding": "0px",
              "flex-direction": "column",
              "align-items": "flex-start"
+            },
+            "mobile": {
+             "grid-column": "1 / -1"
             }
            },
            "classes": [
@@ -1989,6 +2276,9 @@
            "grid-template-columns": "minmax(0, 1.4fr) repeat(3, minmax(0, 1fr))"
           },
           "mobile": {
+           "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+          },
+          "tablet": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
           }
          },
@@ -2262,6 +2552,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-small"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(primary)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "2.4em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             }
            ],
            "css": {
@@ -2320,6 +2650,9 @@
              "padding": "0px",
              "flex-direction": "column",
              "align-items": "flex-start"
+            },
+            "mobile": {
+             "grid-column": "1 / -1"
             }
            },
            "classes": [
@@ -2335,6 +2668,9 @@
            "grid-template-columns": "minmax(0, 1.4fr) repeat(3, minmax(0, 1fr))"
           },
           "mobile": {
+           "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+          },
+          "tablet": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
           }
          },
@@ -2595,6 +2931,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-small"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(on-band)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "2.4em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             }
            ],
            "css": {
@@ -2653,6 +3029,9 @@
              "padding": "0px",
              "flex-direction": "column",
              "align-items": "flex-start"
+            },
+            "mobile": {
+             "grid-column": "1 / -1"
             }
            },
            "classes": [
@@ -2668,6 +3047,9 @@
            "grid-template-columns": "minmax(0, 1.4fr) repeat(3, minmax(0, 1fr))"
           },
           "mobile": {
+           "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+          },
+          "tablet": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
           }
          },
@@ -2934,6 +3316,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-small"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(primary)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "2.4em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             }
            ],
            "css": {
@@ -2992,6 +3414,9 @@
              "padding": "0px",
              "flex-direction": "column",
              "align-items": "flex-start"
+            },
+            "mobile": {
+             "grid-column": "1 / -1"
             }
            },
            "classes": [
@@ -3007,6 +3432,9 @@
            "grid-template-columns": "minmax(0, 1.4fr) repeat(3, minmax(0, 1fr))"
           },
           "mobile": {
+           "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+          },
+          "tablet": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
           }
          },
@@ -3277,6 +3705,46 @@
               }
              },
              "if": "address"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Social links",
+             "children": [
+              {
+               "each": "social",
+               "as": "item",
+               "node": {
+                "el": "e-paragraph",
+                "text": "{item.label}",
+                "classes": [
+                 "type-small"
+                ],
+                "css": {
+                 "desktop": {
+                  "color": "var(primary)",
+                  "margin": "0px"
+                 },
+                 "mobile": {
+                  "display": "flex",
+                  "line-height": "2.4em"
+                 }
+                },
+                "link": "{item.url}",
+                "if": "item.url"
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "flex-wrap": "wrap"
+              }
+             },
+             "classes": [
+              "gap-s"
+             ],
+             "if": "social"
             }
            ],
            "css": {
@@ -3335,6 +3803,9 @@
              "padding": "0px",
              "flex-direction": "column",
              "align-items": "flex-start"
+            },
+            "mobile": {
+             "grid-column": "1 / -1"
             }
            },
            "classes": [
@@ -3350,6 +3821,9 @@
            "grid-template-columns": "minmax(0, 1.4fr) repeat(3, minmax(0, 1fr))"
           },
           "mobile": {
+           "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+          },
+          "tablet": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
           }
          },

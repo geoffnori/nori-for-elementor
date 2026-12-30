@@ -5,7 +5,7 @@ Tags: elementor, atomic, global classes, animations, design system
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.31.0
+Stable tag: 0.32.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,7 +33,7 @@ See every class, module and page template, with live demos, at [noriforelement.c
 * Seventy ready-made pages, seven in each style: Home, Services, About, Our work, Pricing, Book and Contact, shown as a grid of screenshots. One click makes a draft page with sample text.
 * Pages are built from seventeen sections (hero, services, about, steps, pricing, booking, numbers, logos, reviews, team, gallery, questions, call to action, contact, contact form and more), made of ordinary Atomic elements and Nori classes, so you can change anything in Elementor. Colors and type follow your brand preset and type scale, in light and dark mode.
 * A site header and footer for the whole site, in any style: in Elementor Pro's Theme Builder when you have Pro, or as Elementor templates Nori shows on every page with the Hello Elementor theme. Edit them once and every page changes. When Dark Mode is on, a header you make has a light/dark button.
-* A contact form section (name, email, phone and message) made of Elementor Pro's own form fields, which emails the address you give it. Without Elementor Pro the section shows an email button instead.
+* A contact form section (name, email, phone, message and up to four questions of your own) made of Elementor Pro's own form fields, which emails the address you give it. Without Elementor Pro the section shows an email button instead.
 
 **Built for MCP**
 
@@ -135,6 +135,16 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 
 == Changelog ==
 
+= 0.32.0 =
+* New: Over MCP, contact sections and footers take links to your profiles, like Instagram, Facebook or Google reviews.
+* New: Over MCP, the Contact form section takes up to four questions of your own, like a zip code or the service someone needs: a field to type in, or a list to pick from.
+* Improved: Gallery sections show each photo's caption, and photos have their own heights on tablets, so less of each one is cut off. This and the other template changes below are for sections, headers and footers you make from now on.
+* Improved: When you make a header and Mobile Menu is off, Nori switches it on for phones and tablets, so the header keeps to one row on tablets. If you already use Mobile Menu, your setting stays as it is.
+* Fixed: In galleries, the last photo no longer stretches into a thin strip across the page, whether you have 3 photos or 12.
+* Fixed: In footers, a long email address no longer overlaps the opening hours on tablets, and the hours stay on one line on phones.
+* Fixed: In Field and Lens, the hero buttons sit on the left on phones, under the text.
+* Fixed: In a Contact form section, a field could now and then arrive in the email with a number instead of its name, or without the address to reply to. If you see that in a form you already have, add the section again.
+
 = 0.31.0 =
 * Improved: Lightbox, carousels, Marquee, Mobile Menu and Smart Header work better from the keyboard, with a screen reader, on touch screens and on right-to-left sites. Their labels can be translated.
 * Improved: Video Carousel loads far fewer videos, so pages with it are lighter.
@@ -177,17 +187,5 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 * New: Six more page template styles, each with all seven pages and a site header and footer: Punch (bold and playful, thick outlines and a tilted sticker), Bloom (soft and warm, arch-topped photo and rounded panels), Ledger (tidy and businesslike, a left rail and ruled rows), Field (rugged and outdoorsy, a dark hero and a pennant badge), Pinboard (handmade, taped photos and sticky notes) and Window (modern and app-like, app windows and services as tabs). That makes 70 ready-made pages in ten styles.
 * Improved: nori/list-templates takes an optional style, and its full answer is shorter (it no longer lists each page's sections).
 * Improved: Parts of a template that would be empty with only the required content are left out, so the Elementor editor shows no empty boxes. Pages you already made are unchanged.
-
-= 0.27.0 =
-* New: A Booking section in all four styles shows a Google Calendar appointment schedule, a Calendly page or a Mindbody widget from the link you give, with a button to book for visitors whose browser blocks it. Nori writes the embed itself; for users who can't add unfiltered HTML the section shows only the button.
-* New: Pricing and Book page templates in each style, for 28 ready-made pages in all.
-* New: Pricing can show a compact price list for menus of services and add-ons, and each plan can have a second button.
-* New: Services can show a features grid: an icon, a title and a line of text per feature.
-* New: The header can show a second logo in dark mode (with the Dark Mode module on).
-* New: 13 more icons for tech, office and marketing businesses.
-* Improved: Bento services fill their grid for 3 to 9 services, and Bento about points share their row evenly. Pages you already made keep their look until rebuilt.
-* Improved: Making a page switches on only the modules, and adds only the classes, of the parts that actually show.
-* Improved: When a site stops discouraging search engines, Nori refreshes Yoast SEO's llms.txt so its page links appear right away; nori/set-seo explains why they're missing until then.
-* Fixed: FAQ questions take the full row on phones (the icon box was 200px wide).
 
 Older versions: https://noriforelement.com/changelog.html

@@ -4,7 +4,7 @@
  "group": "page",
  "order": 96,
  "anchor": "message",
- "description": "A message form (name, email, phone, message) made of Elementor Pro's own Atomic form elements, beside a heading and your phone number. It emails each message to the address you give. Without Elementor Pro it shows an email button instead.",
+ "description": "A message form (name, email, phone, message, and your own questions) made of Elementor Pro's own Atomic form elements, beside a heading and your phone number. It emails each message to the address you give. Without Elementor Pro it shows an email button instead.",
  "slots": {
   "eyebrow": {
    "label": "Eyebrow",
@@ -27,13 +27,33 @@
    "type": "text",
    "required": true,
    "sample": "hello@example.com",
-   "help": "The address that gets the messages: the business's own inbox, checked with the owner. Visitors don't see it in the form; it's only shown on the email button that replaces the form when Elementor Pro is missing."
+   "help": "The business's own inbox, checked with the owner. Visitors only see it on the email button that replaces the form when Elementor Pro is missing."
   },
   "phone": {
    "label": "Phone",
    "type": "text",
    "sample": "(541) 555-0148",
    "help": "Shown beside the form for people who'd rather call."
+  },
+  "extra_fields": {
+   "label": "Extra fields",
+   "type": "list",
+   "max": 4,
+   "fields": {
+    "label": {
+     "type": "text",
+     "help": "The question, like Zip code."
+    },
+    "options": {
+     "type": "choices",
+     "help": "Answers to pick from. Leave out for a field to type in."
+    },
+    "required": {
+     "type": "bool",
+     "help": "For a field to type in; left out, its label says (optional). A list can't be required."
+    }
+   },
+   "help": "Your own questions, like a zip code or the service they need. Ask only what you need to answer: every field costs messages."
   },
   "button_label": {
    "label": "Send button",
@@ -388,6 +408,252 @@
                  "align-items": "stretch"
                 }
                }
+              },
+              {
+               "el": "e-grid",
+               "label": "More fields",
+               "children": [
+                {
+                 "each": "extra_fields",
+                 "as": "item",
+                 "node": [
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": true,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-soft)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.required",
+                   "unless": "item.options"
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label} (optional)",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-soft)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "unless": [
+                    "item.required",
+                    "item.options"
+                   ]
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Choice field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-select",
+                     "label": "Choice",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-soft)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     },
+                     "options": "{item.options}"
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.options"
+                  }
+                 ],
+                 "fill": {
+                  "cols": 2
+                 }
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": "0px",
+                 "grid-template-rows": "auto",
+                 "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+                },
+                "mobile": {
+                 "grid-template-columns": "minmax(0, 1fr)"
+                }
+               },
+               "if": "extra_fields",
+               "classes": [
+                "gap-s"
+               ]
               },
               {
                "el": "e-flexbox",
@@ -1040,6 +1306,252 @@
                  "align-items": "stretch"
                 }
                }
+              },
+              {
+               "el": "e-grid",
+               "label": "More fields",
+               "children": [
+                {
+                 "each": "extra_fields",
+                 "as": "item",
+                 "node": [
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": true,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-s)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.required",
+                   "unless": "item.options"
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label} (optional)",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-s)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "unless": [
+                    "item.required",
+                    "item.options"
+                   ]
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Choice field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-select",
+                     "label": "Choice",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-s)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     },
+                     "options": "{item.options}"
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.options"
+                  }
+                 ],
+                 "fill": {
+                  "cols": 2
+                 }
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": "0px",
+                 "grid-template-rows": "auto",
+                 "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+                },
+                "mobile": {
+                 "grid-template-columns": "minmax(0, 1fr)"
+                }
+               },
+               "if": "extra_fields",
+               "classes": [
+                "gap-s"
+               ]
               },
               {
                "el": "e-flexbox",
@@ -1732,6 +2244,252 @@
                }
               },
               {
+               "el": "e-grid",
+               "label": "More fields",
+               "children": [
+                {
+                 "each": "extra_fields",
+                 "as": "item",
+                 "node": [
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": true,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "border-radius": "0px",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       }
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.required",
+                   "unless": "item.options"
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label} (optional)",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "border-radius": "0px",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       }
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "unless": [
+                    "item.required",
+                    "item.options"
+                   ]
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Choice field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-select",
+                     "label": "Choice",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "border-radius": "0px",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       }
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     },
+                     "options": "{item.options}"
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.options"
+                  }
+                 ],
+                 "fill": {
+                  "cols": 2
+                 }
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": "0px",
+                 "grid-template-rows": "auto",
+                 "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+                },
+                "mobile": {
+                 "grid-template-columns": "minmax(0, 1fr)"
+                }
+               },
+               "if": "extra_fields",
+               "classes": [
+                "gap-s"
+               ]
+              },
+              {
                "el": "e-flexbox",
                "label": "Message field",
                "children": [
@@ -2385,6 +3143,252 @@
                  "align-items": "stretch"
                 }
                }
+              },
+              {
+               "el": "e-grid",
+               "label": "More fields",
+               "children": [
+                {
+                 "each": "extra_fields",
+                 "as": "item",
+                 "node": [
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": true,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-s)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.required",
+                   "unless": "item.options"
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label} (optional)",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-s)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "unless": [
+                    "item.required",
+                    "item.options"
+                   ]
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Choice field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-select",
+                     "label": "Choice",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-s)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     },
+                     "options": "{item.options}"
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.options"
+                  }
+                 ],
+                 "fill": {
+                  "cols": 2
+                 }
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": "0px",
+                 "grid-template-rows": "auto",
+                 "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+                },
+                "mobile": {
+                 "grid-template-columns": "minmax(0, 1fr)"
+                }
+               },
+               "if": "extra_fields",
+               "classes": [
+                "gap-s"
+               ]
               },
               {
                "el": "e-flexbox",
@@ -3099,6 +4103,252 @@
                  "align-items": "stretch"
                 }
                }
+              },
+              {
+               "el": "e-grid",
+               "label": "More fields",
+               "children": [
+                {
+                 "each": "extra_fields",
+                 "as": "item",
+                 "node": [
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": true,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "2px",
+                       "border-style": "solid",
+                       "border-color": "var(primary)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-soft)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.required",
+                   "unless": "item.options"
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label} (optional)",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "2px",
+                       "border-style": "solid",
+                       "border-color": "var(primary)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-soft)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "unless": [
+                    "item.required",
+                    "item.options"
+                   ]
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Choice field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-select",
+                     "label": "Choice",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "2px",
+                       "border-style": "solid",
+                       "border-color": "var(primary)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-soft)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     },
+                     "options": "{item.options}"
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.options"
+                  }
+                 ],
+                 "fill": {
+                  "cols": 2
+                 }
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": "0px",
+                 "grid-template-rows": "auto",
+                 "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+                },
+                "mobile": {
+                 "grid-template-columns": "minmax(0, 1fr)"
+                }
+               },
+               "if": "extra_fields",
+               "classes": [
+                "gap-s"
+               ]
               },
               {
                "el": "e-flexbox",
@@ -3848,6 +5098,252 @@
                }
               },
               {
+               "el": "e-grid",
+               "label": "More fields",
+               "children": [
+                {
+                 "each": "extra_fields",
+                 "as": "item",
+                 "node": [
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": true,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-s)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.required",
+                   "unless": "item.options"
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label} (optional)",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-s)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "unless": [
+                    "item.required",
+                    "item.options"
+                   ]
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Choice field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-select",
+                     "label": "Choice",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-s)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     },
+                     "options": "{item.options}"
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.options"
+                  }
+                 ],
+                 "fill": {
+                  "cols": 2
+                 }
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": "0px",
+                 "grid-template-rows": "auto",
+                 "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+                },
+                "mobile": {
+                 "grid-template-columns": "minmax(0, 1fr)"
+                }
+               },
+               "if": "extra_fields",
+               "classes": [
+                "gap-s"
+               ]
+              },
+              {
                "el": "e-flexbox",
                "label": "Message field",
                "children": [
@@ -4557,6 +6053,252 @@
                  "align-items": "stretch"
                 }
                }
+              },
+              {
+               "el": "e-grid",
+               "label": "More fields",
+               "children": [
+                {
+                 "each": "extra_fields",
+                 "as": "item",
+                 "node": [
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": true,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "border-radius": "0px",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       }
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.required",
+                   "unless": "item.options"
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label} (optional)",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "border-radius": "0px",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       }
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "unless": [
+                    "item.required",
+                    "item.options"
+                   ]
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Choice field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-select",
+                     "label": "Choice",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "border-radius": "0px",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       }
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     },
+                     "options": "{item.options}"
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.options"
+                  }
+                 ],
+                 "fill": {
+                  "cols": 2
+                 }
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": "0px",
+                 "grid-template-rows": "auto",
+                 "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+                },
+                "mobile": {
+                 "grid-template-columns": "minmax(0, 1fr)"
+                }
+               },
+               "if": "extra_fields",
+               "classes": [
+                "gap-s"
+               ]
               },
               {
                "el": "e-flexbox",
@@ -5313,6 +7055,252 @@
                }
               },
               {
+               "el": "e-grid",
+               "label": "More fields",
+               "children": [
+                {
+                 "each": "extra_fields",
+                 "as": "item",
+                 "node": [
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": true,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-xs)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.required",
+                   "unless": "item.options"
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label} (optional)",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-xs)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "unless": [
+                    "item.required",
+                    "item.options"
+                   ]
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Choice field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-select",
+                     "label": "Choice",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-xs)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     },
+                     "options": "{item.options}"
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.options"
+                  }
+                 ],
+                 "fill": {
+                  "cols": 2
+                 }
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": "0px",
+                 "grid-template-rows": "auto",
+                 "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+                },
+                "mobile": {
+                 "grid-template-columns": "minmax(0, 1fr)"
+                }
+               },
+               "if": "extra_fields",
+               "classes": [
+                "gap-s"
+               ]
+              },
+              {
                "el": "e-flexbox",
                "label": "Message field",
                "children": [
@@ -6012,6 +8000,252 @@
                }
               },
               {
+               "el": "e-grid",
+               "label": "More fields",
+               "children": [
+                {
+                 "each": "extra_fields",
+                 "as": "item",
+                 "node": [
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": true,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-xs)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.required",
+                   "unless": "item.options"
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label} (optional)",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-xs)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "unless": [
+                    "item.required",
+                    "item.options"
+                   ]
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Choice field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-select",
+                     "label": "Choice",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-xs)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     },
+                     "options": "{item.options}"
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.options"
+                  }
+                 ],
+                 "fill": {
+                  "cols": 2
+                 }
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": "0px",
+                 "grid-template-rows": "auto",
+                 "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+                },
+                "mobile": {
+                 "grid-template-columns": "minmax(0, 1fr)"
+                }
+               },
+               "if": "extra_fields",
+               "classes": [
+                "gap-s"
+               ]
+              },
+              {
                "el": "e-flexbox",
                "label": "Message field",
                "children": [
@@ -6704,6 +8938,252 @@
                  "align-items": "stretch"
                 }
                }
+              },
+              {
+               "el": "e-grid",
+               "label": "More fields",
+               "children": [
+                {
+                 "each": "extra_fields",
+                 "as": "item",
+                 "node": [
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": true,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-soft)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.required",
+                   "unless": "item.options"
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Answer field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label} (optional)",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-input",
+                     "label": "Answer",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false,
+                      "type": "text"
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-soft)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     }
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "unless": [
+                    "item.required",
+                    "item.options"
+                   ]
+                  },
+                  {
+                   "el": "e-flexbox",
+                   "label": "Choice field",
+                   "children": [
+                    {
+                     "el": "e-form-label",
+                     "text": "{item.label}",
+                     "label": "Label",
+                     "classes": [
+                      "type-label"
+                     ],
+                     "settings": {
+                      "input-id": "extra-{_index|num}-{_uid}"
+                     },
+                     "css": {
+                      "desktop": {
+                       "color": "var(text)"
+                      }
+                     }
+                    },
+                    {
+                     "el": "e-form-select",
+                     "label": "Choice",
+                     "settings": {
+                      "_cssid": "extra-{_index|num}-{_uid}",
+                      "required": false
+                     },
+                     "css": {
+                      "desktop": {
+                       "width": "100%",
+                       "font-size": "16px",
+                       "color": "var(text)",
+                       "background": "var(background)",
+                       "border-width": "1px",
+                       "border-style": "solid",
+                       "border-color": "var(muted)",
+                       "margin": "0px",
+                       "height": "48px",
+                       "padding": {
+                        "block-start": "0px",
+                        "block-end": "0px",
+                        "inline-start": "14px",
+                        "inline-end": "14px"
+                       },
+                       "border-radius": "var(border-radius-soft)"
+                      },
+                      "desktop:focus": {
+                       "border-color": "var(primary)",
+                       "outline-style": "solid",
+                       "outline-width": "2px",
+                       "outline-color": "var(primary)",
+                       "outline-offset": "1px"
+                      }
+                     },
+                     "options": "{item.options}"
+                    }
+                   ],
+                   "css": {
+                    "desktop": {
+                     "padding": "0px",
+                     "flex-direction": "column",
+                     "gap": "6px",
+                     "align-items": "stretch",
+                     "grid-column": "{_span}"
+                    },
+                    "mobile": {
+                     "grid-column": "span 1"
+                    }
+                   },
+                   "if": "item.options"
+                  }
+                 ],
+                 "fill": {
+                  "cols": 2
+                 }
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": "0px",
+                 "grid-template-rows": "auto",
+                 "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+                },
+                "mobile": {
+                 "grid-template-columns": "minmax(0, 1fr)"
+                }
+               },
+               "if": "extra_fields",
+               "classes": [
+                "gap-s"
+               ]
               },
               {
                "el": "e-flexbox",
