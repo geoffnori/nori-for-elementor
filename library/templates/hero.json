@@ -2881,9 +2881,13 @@
              "css": {
               "desktop": {
                "flex-direction": "column",
-               "position": "absolute",
-               "inset-inline-start": "-36px",
-               "inset-block-end": "48px",
+               "position": "relative",
+               "margin": {
+                "block-start": "-112px",
+                "block-end": "0px",
+                "inline-start": "-36px",
+                "inline-end": "0px"
+               },
                "width": "170px",
                "height": "170px",
                "background": "var(accent)",
@@ -2894,11 +2898,23 @@
                "border-style": "solid",
                "border-color": "var(background)"
               },
+              "tablet": {
+               "margin": {
+                "block-start": "-84px",
+                "block-end": "0px",
+                "inline-start": "-24px",
+                "inline-end": "0px"
+               }
+              },
               "mobile": {
                "width": "136px",
                "height": "136px",
-               "inset-inline-start": "-10px",
-               "inset-block-end": "24px",
+               "margin": {
+                "block-start": "-68px",
+                "block-end": "0px",
+                "inline-start": "0px",
+                "inline-end": "0px"
+               },
                "padding": "14px"
               }
              },
@@ -2943,14 +2959,6 @@
              "padding": "0px",
              "flex-direction": "column",
              "position": "relative"
-            },
-            "mobile": {
-             "margin": {
-              "block-start": "0px",
-              "block-end": "0px",
-              "inline-start": "10px",
-              "inline-end": "0px"
-             }
             }
            }
           }

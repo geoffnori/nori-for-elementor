@@ -468,19 +468,19 @@ class Abilities {
 		wp_register_ability(
 			'nori/add-image',
 			array(
-				'label'               => __( 'Add an image to the media library', 'nori-for-elementor' ),
-				'description'         => __( 'Adds an image (JPEG, PNG, WebP, AVIF or GIF, up to 10 MB) or a short video (MP4 or WebM, up to 25 MB) to the media library from an https address or base64 data, with alt text, and returns its id for image and video slots in nori/create-page and for the logo in nori/site-setup. use_as logo makes it the site logo; site_icon makes it the browser tab icon (a square of at least 512×512). The same address or data gives back the image added before.', 'nori-for-elementor' ),
+				'label'               => __( 'Add an image, video or PDF to the media library', 'nori-for-elementor' ),
+				'description'         => __( 'Adds an image (JPEG, PNG, WebP, AVIF or GIF, up to 10 MB), a short video (MP4 or WebM, up to 25 MB) or a PDF (up to 25 MB) to the media library from an https address or base64 data, with alt text for images. Returns its id for image and video slots in nori/create-page and for the logo in nori/site-setup, and its url for a button or link to a PDF. use_as logo makes it the site logo; site_icon makes it the browser tab icon (a square of at least 512×512). The same address or data gives back the image added before.', 'nori-for-elementor' ),
 				'category'            => self::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
 					'properties'           => array(
 						'url'      => array(
 							'type'        => 'string',
-							'description' => __( 'The image\'s public https address. Use this or data.', 'nori-for-elementor' ),
+							'description' => __( 'The file\'s public https address. Use this or data.', 'nori-for-elementor' ),
 						),
 						'data'     => array(
 							'type'        => 'string',
-							'description' => __( 'The image file as base64 (a data: URL works too), for an image the owner gave you. Use this or url.', 'nori-for-elementor' ),
+							'description' => __( 'The file as base64 (a data: URL works too), for a file the owner gave you. Use this or url.', 'nori-for-elementor' ),
 						),
 						'filename' => array(
 							'type'        => 'string',
@@ -868,7 +868,7 @@ class Abilities {
 
 	/** What an AI connecting to Nori's MCP server is told first. */
 	public static function instructions() {
-		return __( 'Nori builds Elementor pages from ready-made templates and sets up the site\'s design system. Work in this order. 0. nori-site-status (read only; if Elementor Pro, Yoast SEO, the Hello Elementor theme or Elementor\'s Atomic editor is missing, tell the owner). 1. nori-list-templates (the ten styles, the page templates in each; once a style is picked, call it again with style set: that answer lists the sections on each of the style\'s pages; sections and their content slots, brand presets, site types, what the site knows) and, if motion or effects come up, nori-list-modules. Pick one style for the whole site from what the business is and how the owner wants it to feel; no style is the default, and each style\'s description says who it suits: Studio is quiet and editorial (designers, consultants, premium services), Bento is friendly and bold with tiles (gyms, studios, agencies, modern local businesses), Billboard is poster-sized type with full-width video (the business name fills the width with video inside the letters, so it suits short names and good footage), Lens is refined and full width with video moments (restaurants, hotels, real estate), Punch is loud and playful with thick outlines (shops, food, kids, events), Bloom is soft and rounded (salons, spas, wellness, childcare, pets, bakeries, florists), Ledger is tidy and businesslike with square corners (accountants, lawyers, consultants, clinics, insurance, B2B), Field is rugged with a dark hero (landscaping, tree care, fencing, roofing, outdoor trades), Pinboard is handmade with taped photos and sticky notes (tutors, makers, cafés, crafts, one-person businesses) and Window is modern and app-like with tabs (plumbers, HVAC, cleaners, IT help, services booked online). Ledger and Field headers take a top_line (address and hours); the Window hero takes chips_heading and chips, quick links to the main services. Billboard and Lens have video slots: pass the value sample (an abstract loop that ships with Nori; with samples false a video slot you leave out stays empty) unless the owner has their own clip: add it with nori-add-image (MP4 or WebM) and pass its id, or pass the https address of their MP4. 2. nori-add-image for the owner\'s logo with use_as logo and use_as site_icon (the favicon), and an image for every image slot: the owner\'s photos, or images you generate that show the work or the place, never people posing as the business\'s staff or customers. Never leave a placeholder image; leave out a section that needs photos you can\'t provide (like team). 3. nori-site-setup with starter true, the site title and tagline, the logo id, and header_footer with that style and the business\'s menu, phone and footer details; when the site gets a light/dark switch, do step 4 before header_footer, so the header is made with its switch button. 4. nori-apply-brand for the colors and the kind of site (light, dark, with or without a switch); when the owner\'s style guide gives exact colors (page background, cards, borders, muted text), pass them in colors, and its dark mode colors in second_colors, and nori-set-typography for the style guide\'s fonts and type scale; with no fonts from the owner, use the style\'s suggested pair from nori-list-templates (styles.<style>.fonts: heading_font, body_font, heading_weight, ratio). 5. nori-create-page for each page, using that style\'s page templates (like studio-home) or sections in that style, filling the slots with the business\'s own words. 6. nori-site-setup with front_page set to the home page. 7. nori-set-seo for every page (SEO title, meta description, a 1200×630 sharing image) and the site (organization, logo, default sharing image). 8. nori-set-modules for any effects the owner wants. Pages are drafts unless the site owner asked to publish. Use only facts the owner gave you: no made-up reviews, ratings, numbers or names; leave a slot\'s sample in place rather than invent one, and tell the owner what still needs their real details. Everything is normal Elementor Atomic elements with Nori classes, so the owner can edit it all in Elementor; to change a page after it exists, read it with nori-get-pages and change it with nori-update-page (never delete and recreate a page: that loses its address and SEO); for fine visual tweaks, Elementor\'s own MCP tools if they are connected.', 'nori-for-elementor' );
+		return __( 'Nori builds Elementor pages from ready-made templates and sets up the site\'s design system. Work in this order. 0. nori-site-status (read only; if Elementor Pro, Yoast SEO, the Hello Elementor theme or Elementor\'s Atomic editor is missing, tell the owner). 1. nori-list-templates (the ten styles, the page templates in each; once a style is picked, call it again with style set: that answer lists the sections on each of the style\'s pages; sections and their content slots, brand presets, site types, what the site knows) and, if motion or effects come up, nori-list-modules. Pick one style for the whole site from what the business is and how the owner wants it to feel; no style is the default, and each style\'s description says who it suits: Studio is quiet and editorial (designers, consultants, premium services), Bento is friendly and bold with tiles (gyms, studios, agencies, modern local businesses), Billboard is poster-sized type with full-width video (the business name fills the width with video inside the letters, so it suits short names and good footage), Lens is refined and full width with video moments (restaurants, hotels, real estate), Punch is loud and playful with thick outlines (shops, food, kids, events), Bloom is soft and rounded (salons, spas, wellness, childcare, pets, bakeries, florists), Ledger is tidy and businesslike with square corners (accountants, lawyers, consultants, clinics, insurance, B2B), Field is rugged with a dark hero (landscaping, tree care, fencing, roofing, outdoor trades), Pinboard is handmade with taped photos and sticky notes (tutors, makers, cafés, crafts, one-person businesses) and Window is modern and app-like with tabs (plumbers, HVAC, cleaners, IT help, services booked online). Ledger and Field headers take a top_line (address and hours); the Window hero takes chips_heading and chips, quick links to the main services. Billboard and Lens have video slots: pass the value sample (an abstract loop that ships with Nori; with samples false a video slot you leave out stays empty) unless the owner has their own clip: add it with nori-add-image (MP4 or WebM) and pass its id, or pass the https address of their MP4. 2. nori-add-image for the owner\'s logo with use_as logo and use_as site_icon (the favicon), and an image for every image slot: the owner\'s photos, or images you generate that show the work or the place, never people posing as the business\'s staff or customers. Never leave a placeholder image; leave out a section that needs photos you can\'t provide (like team). 3. nori-site-setup with starter true, the site title and tagline, the logo id, and header_footer with that style and the business\'s menu, phone and footer details; when the site gets a light/dark switch, do step 4 before header_footer, so the header is made with its switch button. 4. nori-apply-brand for the colors and the kind of site (light, dark, with or without a switch); when the owner\'s style guide gives exact colors (page background, cards, borders, muted text), pass them in colors, and its dark mode colors in second_colors, and nori-set-typography for the style guide\'s fonts and type scale; with no fonts from the owner, use the style\'s suggested pair from nori-list-templates (styles.<style>.fonts: heading_font, body_font, heading_weight, ratio). 5. nori-create-page for each page, using that style\'s page templates (like studio-home) or sections in that style, filling the slots with the business\'s own words. Sections no page template has, to add where they fit: profile (one person, like a doctor, agent or owner), video (one to watch with sound) and text (a policy, terms or a disclosure, in the owner\'s own wording: never write legal text for them). 6. nori-site-setup with front_page set to the home page. 7. nori-set-seo for every page (SEO title, meta description, a 1200×630 sharing image) and the site (organization, logo, default sharing image). 8. nori-set-modules for any effects the owner wants. Pages are drafts unless the site owner asked to publish. Use only facts the owner gave you: no made-up reviews, ratings, numbers or names; leave a slot\'s sample in place rather than invent one, and tell the owner what still needs their real details. Everything is normal Elementor Atomic elements with Nori classes, so the owner can edit it all in Elementor; to change a page after it exists, read it with nori-get-pages and change it with nori-update-page (never delete and recreate a page: that loses its address and SEO); for fine visual tweaks, Elementor\'s own MCP tools if they are connected.', 'nori-for-elementor' );
 	}
 
 	/* ------------------------------------------------------------------
@@ -892,14 +892,17 @@ class Abilities {
 				$sample = $s['sample'] ?? null;
 				unset( $s['sample'] );
 				if ( $examples && null !== $sample && ( ! is_array( $sample ) || array_filter( $sample ) ) ) { // A list of empty items says nothing.
-					$s['example'] = $sample;
+					$s['example'] = 'list' === ( $s['type'] ?? '' ) ? array_slice( (array) $sample, 0, 2 ) : $sample; // Two items show what one looks like.
+				}
+				if ( str_replace( ' ', '_', strtolower( (string) ( $s['label'] ?? '' ) ) ) === $skey ) {
+					unset( $s['label'] ); // It only says the slot's name again.
 				}
 				$slots[ $skey ] = $s;
 			}
 			$variants = array();
 			foreach ( (array) ( $t['variants'] ?? array() ) as $vkey => $v ) {
 				if ( $of_style( $vkey ) ) {
-					$variants[ $vkey ] = $v['label'] ?? $vkey;
+					$variants[ $vkey ] = preg_replace( '/^[^:]+: /', '', $v['label'] ?? $vkey ); // "Bloom: photo grid": the key has the style.
 				}
 			}
 			$sections[ $key ] = array(
@@ -918,8 +921,7 @@ class Abilities {
 			$page = array(
 				'key'         => $key,
 				'style'       => $p['style'] ?? '',
-				'label'       => $p['label'] ?? $key,
-				'title'       => $p['title'] ?? '',
+				'title'       => $p['title'] ?? $p['label'] ?? $key,
 				'description' => $p['description'] ?? '',
 				'sections'    => array_map(
 					fn( $s ) => array(
@@ -951,16 +953,18 @@ class Abilities {
 			'pages'      => $pages,
 			'sections'   => $sections,
 			'slot_types' => array(
-				'text'     => __( 'One line of plain text.', 'nori-for-elementor' ),
-				'textarea' => __( 'Plain text; line breaks are kept.', 'nori-for-elementor' ),
-				'url'      => __( 'A link: https://…, mailto:, tel:, #anchor or a path on this site like /contact/.', 'nori-for-elementor' ),
-				'link'     => __( 'A button or link: {"label": "…", "url": "…"} (url as for url).', 'nori-for-elementor' ),
-				'icon'     => __( 'An icon name from icons.', 'nori-for-elementor' ),
-				'image'    => __( 'A media library attachment id (add an image with nori/add-image first). Leave out for a placeholder.', 'nori-for-elementor' ),
-				'video'    => __( 'A media library id of an MP4 or WebM (add it with nori/add-image first), the https address of an MP4, or "sample" for the loop that ships with Nori.', 'nori-for-elementor' ),
-				'list'     => __( 'An array of objects with the slot\'s fields; min and max say how many.', 'nori-for-elementor' ),
-				'choices'  => __( 'An array of short texts, or one text with commas.', 'nori-for-elementor' ),
-				'bool'     => __( 'true or false.', 'nori-for-elementor' ),
+				'text'       => __( 'One line of plain text.', 'nori-for-elementor' ),
+				'textarea'   => __( 'Plain text; line breaks are kept.', 'nori-for-elementor' ),
+				'url'        => __( 'A link: https://…, mailto:, tel:, #anchor or a path on this site like /contact/.', 'nori-for-elementor' ),
+				'link'       => __( 'A button or link: {"label": "…", "url": "…"} (url as for url).', 'nori-for-elementor' ),
+				'icon'       => __( 'An icon name from icons.', 'nori-for-elementor' ),
+				'image'      => __( 'A media library attachment id (add an image with nori/add-image first). Leave out for a placeholder.', 'nori-for-elementor' ),
+				'video'      => __( 'A silent loop: a media library id of an MP4 or WebM (add it with nori/add-image first), the https address of an MP4, or "sample" for the loop that ships with Nori.', 'nori-for-elementor' ),
+				'video_link' => __( 'A video to watch with sound: the address of one YouTube or Vimeo video, an https address of an MP4 or WebM, or the media library id of a video. "sample" is the loop that ships with Nori.', 'nori-for-elementor' ),
+				'long_text'  => __( 'Long text in simple Markdown: ## and ### headings, an empty line between paragraphs, "- " and "1. " lists, **bold**, *italic* and [words](address) links. No HTML.', 'nori-for-elementor' ),
+				'list'       => __( 'An array of objects with the slot\'s fields; min and max say how many.', 'nori-for-elementor' ),
+				'choices'    => __( 'An array of short texts, or one text with commas.', 'nori-for-elementor' ),
+				'bool'       => __( 'true or false.', 'nori-for-elementor' ),
 			),
 			'icons'      => Templates::icons(),
 			'presets'    => $presets,

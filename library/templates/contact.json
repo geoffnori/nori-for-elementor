@@ -91,6 +91,11 @@
    "type": "text",
    "help": "The small title over the hours, like When we teach. Hours when empty. Studio, Billboard and Lens show the hours without a title."
   },
+  "fax": {
+   "label": "Fax",
+   "type": "text",
+   "help": "A fax number, shown under the email address. Leave empty when they don't use one."
+  },
   "social": {
    "label": "Profile links",
    "type": "list",
@@ -190,6 +195,20 @@
                },
                "link": "{email|mailto}",
                "if": "email"
+              },
+              {
+               "el": "e-paragraph",
+               "text": "Fax: {fax}",
+               "classes": [
+                "type-lead"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(muted)",
+                 "margin": "0px"
+                }
+               },
+               "if": "fax"
               },
               {
                "el": "e-paragraph",
@@ -548,6 +567,20 @@
                },
                "link": "{email|mailto}",
                "if": "email"
+              },
+              {
+               "el": "e-paragraph",
+               "text": "Fax: {fax}",
+               "classes": [
+                "type-lead"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(muted)",
+                 "margin": "0px"
+                }
+               },
+               "if": "fax"
               },
               {
                "el": "e-paragraph",
@@ -977,6 +1010,20 @@
              },
              "link": "{email|mailto}",
              "if": "email"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
             },
             {
              "el": "e-paragraph",
@@ -1433,6 +1480,20 @@
             },
             {
              "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
+            },
+            {
+             "el": "e-paragraph",
              "text": "{address}",
              "classes": [
               "type-lead"
@@ -1783,6 +1844,20 @@
              },
              "link": "{email|mailto}",
              "if": "email"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
             },
             {
              "el": "e-paragraph",
@@ -2165,6 +2240,20 @@
             },
             {
              "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
+            },
+            {
+             "el": "e-paragraph",
              "text": "{address}",
              "classes": [
               "type-lead"
@@ -2519,6 +2608,20 @@
              },
              "link": "{email|mailto}",
              "if": "email"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
             },
             {
              "el": "e-paragraph",
@@ -2983,6 +3086,20 @@
             },
             {
              "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
+            },
+            {
+             "el": "e-paragraph",
              "text": "{address}",
              "classes": [
               "type-lead"
@@ -3355,6 +3472,20 @@
              },
              "link": "{email|mailto}",
              "if": "email"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
             },
             {
              "el": "e-paragraph",
@@ -3907,6 +4038,20 @@
             },
             {
              "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
+            },
+            {
+             "el": "e-paragraph",
              "text": "{address}",
              "classes": [
               "type-lead"
@@ -4234,6 +4379,20 @@
              },
              "link": "{email|mailto}",
              "if": "email"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
             },
             {
              "el": "e-paragraph",
@@ -4735,6 +4894,20 @@
             },
             {
              "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
+            },
+            {
+             "el": "e-paragraph",
              "text": "{address}",
              "classes": [
               "type-lead"
@@ -5059,6 +5232,20 @@
              },
              "link": "{email|mailto}",
              "if": "email"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
             },
             {
              "el": "e-paragraph",
@@ -5606,6 +5793,20 @@
             },
             {
              "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
+            },
+            {
+             "el": "e-paragraph",
              "text": "{address}",
              "classes": [
               "type-lead"
@@ -5933,6 +6134,20 @@
              },
              "link": "{email|mailto}",
              "if": "email"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
             },
             {
              "el": "e-paragraph",
@@ -6430,6 +6645,20 @@
             },
             {
              "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
+            },
+            {
+             "el": "e-paragraph",
              "text": "{address}",
              "classes": [
               "type-lead"
@@ -6770,6 +6999,20 @@
              },
              "link": "{email|mailto}",
              "if": "email"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
             },
             {
              "el": "e-paragraph",
@@ -7260,6 +7503,20 @@
             },
             {
              "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
+            },
+            {
+             "el": "e-paragraph",
              "text": "{address}",
              "classes": [
               "type-lead"
@@ -7582,6 +7839,20 @@
              },
              "link": "{email|mailto}",
              "if": "email"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "Fax: {fax}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "fax"
             },
             {
              "el": "e-paragraph",

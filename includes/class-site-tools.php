@@ -25,6 +25,9 @@ class Site_Tools {
 	/** Videos (MP4 or WebM) for the Billboard and Lens video slots: short loops, so 25 MB is plenty. */
 	const MAX_VIDEO_BYTES = 26214400;
 
+	/** PDFs a page links to: a price list, a menu, a CV, a form to print. */
+	const MAX_PDF_BYTES = 26214400;
+
 	/** ISO media brands that are MP4 video (not HEIC, AVIF or QuickTime, which share the format). */
 	const MP4_BRANDS = array( 'isom', 'iso2', 'iso4', 'iso5', 'iso6', 'mp41', 'mp42', 'avc1', 'M4V ', 'dash' );
 
@@ -47,11 +50,11 @@ class Site_Tools {
 	}
 
 	/* ------------------------------------------------------------------
-	 * Images
+	 * Images, videos and PDFs
 	 * --------------------------------------------------------------- */
 
 	/**
-	 * Add an image to the media library from a web address or base64 data. The same source gives
+	 * Add an image, a short video or a PDF to the media library from a web address or base64 data. The same source gives
 	 * back the image added before. use_as: '' , 'logo' or 'site_icon'.
 	 *
 	 * @return array|WP_Error
@@ -61,7 +64,7 @@ class Site_Tools {
 		$url  = trim( (string) $url );
 		$data = (string) $data;
 		if ( ( '' === $url ) === ( '' === $data ) ) {
-			return new WP_Error( 'nori_image_input', __( 'Give either url (an https address of the image) or data (the image as base64), not both.', 'nori-for-elementor' ) );
+			return new WP_Error( 'nori_image_input', __( 'Give either url (an https address of the file) or data (the file as base64), not both.', 'nori-for-elementor' ) );
 		}
 		if ( '' !== $url && ( 'https' !== wp_parse_url( $url, PHP_URL_SCHEME ) || ! wp_http_validate_url( $url ) ) ) {
 			return new WP_Error( 'nori_image_input', __( 'url must be a public https address.', 'nori-for-elementor' ) );
@@ -80,15 +83,15 @@ class Site_Tools {
 
 		$id     = $this->image_from_source( $source );
 		$reused = (bool) $id;
-		if ( $reused && '' !== $use_as && self::is_video( $id ) ) {
-			return self::video_use_as_error();
+		if ( $reused && '' !== $use_as && ! wp_attachment_is_image( $id ) ) {
+			return self::not_an_image_error();
 		}
 		if ( ! $id ) {
 			if ( '' !== $url ) {
 				$tmp = download_url( $url, 30 );
 				if ( is_wp_error( $tmp ) ) {
 					/* translators: %s: error message. */
-					return new WP_Error( 'nori_image_download', sprintf( __( 'Couldn\'t download the image: %s', 'nori-for-elementor' ), $tmp->get_error_message() ) );
+					return new WP_Error( 'nori_image_download', sprintf( __( 'Couldn\'t download the file: %s', 'nori-for-elementor' ), $tmp->get_error_message() ) );
 				}
 			} else {
 				$tmp = wp_tempnam( 'nori-image' );
@@ -104,17 +107,20 @@ class Site_Tools {
 				'image/avif' => 'avif',
 			);
 			$image_ext = $info && isset( $exts[ $info['mime'] ] ) ? $exts[ $info['mime'] ] : '';
-			$ext       = '' !== $image_ext ? $image_ext : self::video_extension( $tmp );
-			$video     = '' === $image_ext && '' !== $ext;
+			$pdf       = '' === $image_ext && self::is_pdf_file( $tmp );
+			$ext       = '' !== $image_ext ? $image_ext : ( $pdf ? 'pdf' : self::video_extension( $tmp ) );
+			$video     = '' === $image_ext && ! $pdf && '' !== $ext;
 			$error     = null;
 			if ( '' === $ext ) {
-				$error = new WP_Error( 'nori_image_type', __( 'That isn\'t a JPEG, PNG, WebP, AVIF or GIF image, or an MP4 or WebM video. (SVG isn\'t accepted: give a PNG or WebP of the logo instead.)', 'nori-for-elementor' ) );
-			} elseif ( ! $video && $size > self::MAX_IMAGE_BYTES ) {
+				$error = new WP_Error( 'nori_image_type', __( 'That isn\'t a JPEG, PNG, WebP, AVIF or GIF image, an MP4 or WebM video, or a PDF. (SVG isn\'t accepted: give a PNG or WebP of the logo instead.)', 'nori-for-elementor' ) );
+			} elseif ( $pdf && $size > self::MAX_PDF_BYTES ) {
+				$error = new WP_Error( 'nori_pdf_size', __( 'The PDF is over 25 MB.', 'nori-for-elementor' ) );
+			} elseif ( '' !== $image_ext && $size > self::MAX_IMAGE_BYTES ) {
 				$error = new WP_Error( 'nori_image_size', __( 'The image is over 10 MB.', 'nori-for-elementor' ) );
 			} elseif ( $video && $size > self::MAX_VIDEO_BYTES ) {
 				$error = new WP_Error( 'nori_video_size', __( 'The video is over 25 MB.', 'nori-for-elementor' ) );
-			} elseif ( $video && '' !== $use_as ) {
-				$error = self::video_use_as_error();
+			} elseif ( '' === $image_ext && '' !== $use_as ) {
+				$error = self::not_an_image_error();
 			}
 			if ( $error ) {
 				wp_delete_file( $tmp );
@@ -125,7 +131,7 @@ class Site_Tools {
 				$name = sanitize_file_name( wp_basename( (string) wp_parse_url( $url, PHP_URL_PATH ) ) );
 			}
 			$name = preg_replace( '/\.[A-Za-z0-9]+$/', '', $name );
-			$name = ( '' !== $name ? $name : ( $video ? 'video' : 'image' ) ) . '.' . $ext;
+			$name = ( '' !== $name ? $name : ( $pdf ? 'document' : ( $video ? 'video' : 'image' ) ) ) . '.' . $ext;
 
 			$id = media_handle_sideload(
 				array(
@@ -142,7 +148,8 @@ class Site_Tools {
 			update_post_meta( $id, self::SOURCE_META, $source );
 		}
 
-		if ( null !== $alt ) {
+		$is_pdf = 'application/pdf' === get_post_mime_type( $id );
+		if ( null !== $alt && ! $is_pdf ) { // A PDF is linked to by name, not shown.
 			update_post_meta( $id, '_wp_attachment_image_alt', sanitize_text_field( (string) $alt ) );
 		}
 		if ( $reused && '' !== trim( (string) $title ) ) {
@@ -174,7 +181,7 @@ class Site_Tools {
 
 		return array(
 			'id'      => (int) $id,
-			'type'    => $is_video ? 'video' : 'image',
+			'type'    => $is_pdf ? 'pdf' : ( $is_video ? 'video' : 'image' ),
 			'url'     => (string) wp_get_attachment_url( $id ),
 			'width'   => $w,
 			'height'  => $h,
@@ -189,8 +196,13 @@ class Site_Tools {
 		return 0 === strpos( (string) get_post_mime_type( $id ), 'video/' );
 	}
 
-	private static function video_use_as_error() {
-		return new WP_Error( 'nori_video_use_as', __( 'A video can\'t be the logo or the site icon.', 'nori-for-elementor' ) );
+	private static function not_an_image_error() {
+		return new WP_Error( 'nori_media_use_as', __( 'Only an image can be the logo or the site icon.', 'nori-for-elementor' ) );
+	}
+
+	/** Whether a file is a PDF, by its first bytes. WordPress checks the type again as it adds the file. */
+	private static function is_pdf_file( $file ) {
+		return '%PDF-' === (string) file_get_contents( $file, false, null, 0, 5 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 	}
 
 	/** 'mp4' or 'webm' when the file is one of those videos (read from its first bytes), else ''. */
@@ -213,7 +225,7 @@ class Site_Tools {
 				'meta_value'     => $source, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 			)
 		);
-		return $found && ( wp_attachment_is_image( $found[0] ) || self::is_video( $found[0] ) ) ? (int) $found[0] : 0;
+		return $found && ( wp_attachment_is_image( $found[0] ) || self::is_video( $found[0] ) || 'application/pdf' === get_post_mime_type( $found[0] ) ) ? (int) $found[0] : 0;
 	}
 
 	/* ------------------------------------------------------------------
@@ -319,7 +331,7 @@ class Site_Tools {
 
 	/** schema.org LocalBusiness types a small-business site can be. */
 	public static function business_types() {
-		return array( 'LocalBusiness', 'HomeAndConstructionBusiness', 'GeneralContractor', 'Electrician', 'HVACBusiness', 'HousePainter', 'Locksmith', 'MovingCompany', 'Plumber', 'RoofingContractor', 'ProfessionalService', 'AccountingService', 'LegalService', 'AutomotiveBusiness', 'AutoRepair', 'HealthAndBeautyBusiness', 'BeautySalon', 'HairSalon', 'DaySpa', 'MedicalBusiness', 'Dentist', 'ChildCare', 'DryCleaningOrLaundry','EmergencyService', 'EntertainmentBusiness', 'SportsActivityLocation', 'ExerciseGym', 'FoodEstablishment', 'Bakery', 'CafeOrCoffeeShop', 'Restaurant', 'LodgingBusiness', 'RealEstateAgent', 'Store', 'TravelAgency', 'AnimalShelter', 'EmploymentAgency', 'FinancialService', 'InternetCafe', 'Library', 'RadioStation', 'RecyclingCenter', 'SelfStorage', 'ShoppingCenter', 'TouristInformationCenter' );
+		return array( 'LocalBusiness', 'HomeAndConstructionBusiness', 'GeneralContractor', 'Electrician', 'HVACBusiness', 'HousePainter', 'Locksmith', 'MovingCompany', 'Plumber', 'RoofingContractor', 'ProfessionalService', 'AccountingService', 'LegalService', 'AutomotiveBusiness', 'AutoRepair', 'HealthAndBeautyBusiness', 'BeautySalon', 'HairSalon', 'DaySpa', 'MedicalBusiness', 'MedicalClinic', 'Physician', 'Dentist', 'Physiotherapy', 'Optician', 'Pharmacy', 'ChildCare', 'DryCleaningOrLaundry', 'EmergencyService', 'EntertainmentBusiness', 'SportsActivityLocation', 'ExerciseGym', 'FoodEstablishment', 'Bakery', 'CafeOrCoffeeShop', 'Restaurant', 'LodgingBusiness', 'RealEstateAgent', 'Store', 'TravelAgency', 'AnimalShelter', 'EmploymentAgency', 'FinancialService', 'InternetCafe', 'Library', 'RadioStation', 'RecyclingCenter', 'SelfStorage', 'ShoppingCenter', 'TouristInformationCenter' );
 	}
 
 	/**

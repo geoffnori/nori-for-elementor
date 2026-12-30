@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Templates {
 
 	/** Element types a template may use. */
-	const ELEMENTS = array( 'e-flexbox', 'e-div-block', 'e-grid', 'e-heading', 'e-paragraph', 'e-svg', 'e-image', 'e-divider', 'e-accordion', 'e-accordion-item', 'e-accordion-item-header', 'e-accordion-item-title', 'e-accordion-item-icon', 'e-accordion-item-content', 'e-background-video', 'e-background-video-content', 'e-background-video-controls', 'e-background-video-play', 'e-background-video-pause', 'e-tabs', 'e-tabs-menu', 'e-tab', 'e-tabs-content-area', 'e-tab-content', 'e-form', 'e-form-label', 'e-form-input', 'e-form-textarea', 'e-form-select', 'e-form-submit-button', 'e-form-success-message', 'e-form-error-message' );
+	const ELEMENTS = array( 'e-flexbox', 'e-div-block', 'e-grid', 'e-heading', 'e-paragraph', 'e-svg', 'e-image', 'e-divider', 'e-accordion', 'e-accordion-item', 'e-accordion-item-header', 'e-accordion-item-title', 'e-accordion-item-icon', 'e-accordion-item-content', 'e-background-video', 'e-background-video-content', 'e-background-video-controls', 'e-background-video-play', 'e-background-video-pause', 'e-tabs', 'e-tabs-menu', 'e-tab', 'e-tabs-content-area', 'e-tab-content', 'e-list', 'e-list-item', 'e-list-item-marker', 'e-list-item-content', 'e-form', 'e-form-label', 'e-form-input', 'e-form-textarea', 'e-form-select', 'e-form-submit-button', 'e-form-success-message', 'e-form-error-message' );
 
 	/** The sample loop the page templates' video sections start with (slot value "sample"). */
 	const SAMPLE_VIDEO = 'assets/templates/sample-loop.mp4';
@@ -287,6 +287,10 @@ class Templates {
 			if ( $this->blank( $value ) && ! array_key_exists( $skey, $given ) && 'business_name' === $skey ) {
 				$value = self::site_details()['business_name'] ?? null; // The site title, when nothing else is given.
 			}
+			if ( 'video_link' === ( $slot['type'] ?? '' ) && $this->blank( $value ) && ! $this->blank( $given[ $skey ] ?? null ) ) {
+				/* translators: %s: slot name. */
+				return new WP_Error( 'nori_template_video', sprintf( __( '%s must be the address of one YouTube or Vimeo video, the https address of an MP4 or WebM file, or the media library id of a video (add it with nori/add-image).', 'nori-for-elementor' ), $skey ) );
+			}
 			if ( $this->blank( $value ) && ! empty( $slot['required'] ) ) {
 				$missing[] = $skey;
 			}
@@ -322,6 +326,8 @@ class Templates {
 			'Contact'                  => __( 'Contact', 'nori-for-elementor' ),
 			'Email'                    => __( 'Email', 'nori-for-elementor' ),
 			'Email us'                 => __( 'Email us', 'nori-for-elementor' ),
+			/* translators: %s: a fax number. */
+			'Fax: {fax}'               => sprintf( __( 'Fax: %s', 'nori-for-elementor' ), '{fax}' ),
 			'Get directions'           => __( 'Get directions', 'nori-for-elementor' ),
 			'Hours'                    => __( 'Hours', 'nori-for-elementor' ),
 			'Menu'                     => __( 'Menu', 'nori-for-elementor' ),
@@ -339,6 +345,7 @@ class Templates {
 			'Send us an email and we\'ll get back to you.' => __( 'Send us an email and we\'ll get back to you.', 'nori-for-elementor' ),
 			'Sorry, that didn\'t send. Please try again, or call us.' => __( 'Sorry, that didn\'t send. Please try again, or call us.', 'nori-for-elementor' ),
 			'Thanks! Your message is on its way.' => __( 'Thanks! Your message is on its way.', 'nori-for-elementor' ),
+			'Watch the video'          => __( 'Watch the video', 'nori-for-elementor' ),
 			'Your booking calendar shows here: a Google Calendar appointment page, a Calendly page or a Mindbody widget.' => __( 'Your booking calendar shows here: a Google Calendar appointment page, a Calendly page or a Mindbody widget.', 'nori-for-elementor' ),
 		);
 		$walk = function ( array $node, $in_link = false ) use ( &$walk, $words ) {
@@ -465,6 +472,10 @@ class Templates {
 					'label' => $label,
 					'url'   => '' === $url ? '#' : $url,
 				);
+			case 'video_link':
+				return is_scalar( $value ) ? self::video_page( (string) $value ) : null;
+			case 'long_text':
+				return is_scalar( $value ) ? $this->text_blocks( (string) $value ) : null;
 			case 'bool':
 				return in_array( $value, array( true, 1, '1', 'true', 'yes' ), true ) ? true : null;
 			case 'choices':
@@ -478,6 +489,7 @@ class Templates {
 				}
 				$fields = (array) ( $slot['fields'] ?? array() );
 				$items  = array();
+				$photos = in_array( 'image', array_column( $fields, 'type' ), true ); // There, an empty item is a placeholder to replace.
 				foreach ( array_values( $value ) as $item ) {
 					if ( ! is_array( $item ) ) {
 						continue;
@@ -486,7 +498,9 @@ class Templates {
 					foreach ( $fields as $fkey => $field ) {
 						$row[ $fkey ] = array_key_exists( $fkey, $item ) ? $this->clean( $field, $item[ $fkey ] ) : null;
 					}
-					$items[] = $row;
+					if ( $photos || array_filter( $row, fn( $v ) => ! $this->blank( $v ) ) ) { // Elsewhere it would leave an empty card or a lone icon.
+						$items[] = $row;
+					}
 				}
 				if ( isset( $slot['max'] ) ) {
 					$items = array_slice( $items, 0, (int) $slot['max'] );
@@ -494,6 +508,134 @@ class Templates {
 				return $items;
 		}
 		return null;
+	}
+
+	/**
+	 * The address of a video a visitor clicks to watch, or '': a YouTube or Vimeo video (rebuilt from its id, so
+	 * nothing else in the address is kept), an MP4 or WebM file by its https address or media library id, or
+	 * "sample" for the loop that ships with Nori.
+	 */
+	public static function video_page( $value ) {
+		$value = trim( $value );
+		if ( 'sample' === $value ) {
+			return NORI_FE_URL . self::SAMPLE_VIDEO;
+		}
+		if ( ctype_digit( $value ) ) {
+			$file = 0 === strpos( (string) get_post_mime_type( (int) $value ), 'video/' ) ? wp_get_attachment_url( (int) $value ) : '';
+			return $file ? (string) $file : '';
+		}
+		$url  = esc_url_raw( $value, array( 'http', 'https' ) );
+		$host = preg_replace( '/^(www|m|music|player)\./', '', strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) ) );
+		$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+		parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $query );
+		$arg = fn( $k ) => isset( $query[ $k ] ) && is_scalar( $query[ $k ] ) ? (string) $query[ $k ] : '';
+		if ( in_array( $host, array( 'youtube.com', 'youtube-nocookie.com', 'youtu.be' ), true ) ) {
+			$id = 'youtu.be' === $host ? trim( $path, '/' ) : ( preg_match( '#^/(?:embed|v|shorts|live)/([^/]+)#', $path, $m ) ? $m[1] : $arg( 'v' ) );
+			if ( ! preg_match( '/^[\w-]{11}$/', $id ) ) {
+				return '';
+			}
+			$start = (int) ( '' !== $arg( 't' ) ? $arg( 't' ) : $arg( 'start' ) );
+			return 'https://www.youtube.com/watch?v=' . $id . ( $start > 0 ? '&t=' . $start : '' );
+		}
+		if ( 'vimeo.com' === $host ) {
+			if ( ! preg_match( '#/(\d{5,})(?:/([A-Za-z0-9]+))?/?$#', $path, $m ) ) {
+				return '';
+			}
+			$hash = $m[2] ?? $arg( 'h' ); // An unlisted video only plays with its hash.
+			return 'https://vimeo.com/' . $m[1] . ( preg_match( '/^[A-Za-z0-9]+$/', $hash ) ? '/' . $hash : '' );
+		}
+		return 0 === strpos( $url, 'https://' ) && preg_match( '/\.(mp4|webm)$/i', $path ) ? $url : '';
+	}
+
+	/**
+	 * Long text (a policy, a disclosure, terms) as blocks for the template to lay out one by one, each an
+	 * element of its own in Elementor. It reads simple Markdown: ## and ### headings, paragraphs with an empty
+	 * line between them, "- " bullet points, "1. " numbered points, and **bold**, *italic* and [text](address)
+	 * inside them. HTML isn't used: tags are removed, and the notes say so.
+	 *
+	 * @return array[] array( 'h2'|'h3'|'p' => html, 'top' => space above a heading ), or
+	 *                 array( 'list'|'numbers' => array( array( 'num', 'text' ) ) ).
+	 */
+	private function text_blocks( $text ) {
+		$text = str_replace( array( "\r\n", "\r" ), "\n", wp_check_invalid_utf8( $text ) );
+		$text = (string) preg_replace( '/[\x00-\x08\x0b\x0c\x0e-\x1f]/', '', $text );
+		$text = (string) preg_replace( '#<((?:https?://|[^\s<>@"\'=/]+@)[^\s<>"\']+)>#i', '$1', $text ); // Markdown's <https://…>.
+		if ( preg_match( '#</?[a-z][^>]*>#i', $text ) ) {
+			$text          = (string) preg_replace( array( '#<br\s*/?>#i', '#</(?:p|div|li|h[1-6]|tr|ul|ol|blockquote)>#i' ), array( "\n", "\n\n" ), $text );
+			$this->notes[] = __( 'The text had HTML in it: the tags were removed and the words kept. For headings, lists, bold and links, give simple Markdown instead.', 'nori-for-elementor' );
+		}
+		$text   = wp_strip_all_tags( wp_pre_kses_less_than( $text ) );
+		$blocks = array();
+		$open   = false; // Whether a plain line carries on the block before it.
+		foreach ( explode( "\n", $text ) as $line ) {
+			$line = trim( (string) preg_replace( '/^\s*>\s?/', '', $line ) );
+			$last = count( $blocks ) - 1;
+			if ( '' === $line || preg_match( '/^([-*_])(?:\s*\1){2,}$/', $line ) ) {
+				$open = false;
+			} elseif ( preg_match( '/^(#{1,6})\s+(.+?)\s*#*$/', $line, $m ) ) {
+				$blocks[] = array(
+					( strlen( $m[1] ) < 3 ? 'h2' : 'h3' ) => $m[2],
+					'top'                                 => $blocks ? '18px' : '0px',
+				);
+				$open     = false;
+			} elseif ( preg_match( '/^(?:[-*•]|(\d{1,3}[.)]))\s+(.+)$/u', $line, $m ) ) {
+				$kind = '' === $m[1] ? 'list' : 'numbers';
+				if ( ! isset( $blocks[ $last ][ $kind ] ) ) {
+					$blocks[] = array( $kind => array() );
+					++$last;
+				}
+				$blocks[ $last ][ $kind ][] = array(
+					'num'  => $m[1],
+					'text' => $m[2],
+				);
+				$open = true;
+			} elseif ( ! $open ) {
+				$blocks[] = array( 'p' => $line );
+				$open     = true;
+			} elseif ( isset( $blocks[ $last ]['p'] ) ) {
+				$blocks[ $last ]['p'] .= "\n" . $line;
+			} else {
+				$kind = (string) array_key_first( $blocks[ $last ] );
+				$blocks[ $last ][ $kind ][ count( $blocks[ $last ][ $kind ] ) - 1 ]['text'] .= ' ' . $line;
+			}
+		}
+		foreach ( $blocks as $i => $block ) {
+			foreach ( $block as $kind => $value ) {
+				if ( is_array( $value ) ) {
+					$blocks[ $i ][ $kind ] = array_map( fn( $item ) => array( 'text' => $this->text_html( $item['text'] ) ) + $item, $value );
+				} elseif ( 'top' !== $kind ) {
+					$blocks[ $i ][ $kind ] = $this->text_html( $value );
+				}
+			}
+		}
+		return $blocks;
+	}
+
+	/** One paragraph, heading or point of a long text as HTML: escaped, then **bold**, *italic*, links and line breaks. */
+	private function text_html( $text ) {
+		$links = array();
+		$text  = (string) preg_replace_callback(
+			'/(!?)\[([^\[\]]+)\]\(\s*((?:[^\s()<>]|\([^\s()<>]*\))+)(?:\s+[^()]*)?\)/u',
+			function ( $m ) use ( &$links ) {
+				$url = '' === $m[1] ? self::clean_url( html_entity_decode( $m[3], ENT_QUOTES ) ) : '';
+				if ( '' === $url || '#' === $url ) {
+					/* translators: %s: the words of a link. */
+					$this->notes[] = sprintf( __( 'In the text, "%s" stayed plain words: links go to https addresses, mailto:, tel:, #anchors or pages of this site, and pictures aren\'t shown.', 'nori-for-elementor' ), $m[2] );
+					return $m[2];
+				}
+				// Marked with control characters, so nothing in the address is taken for bold or italic.
+				// Elementor shows a link in a paragraph like the words around it: underlined, it reads as one.
+				$links[ "\x02" . count( $links ) . "\x03" ] = '<a href="' . esc_url( $url ) . '"><u>';
+				return array_key_last( $links ) . $m[2] . "\x04";
+			},
+			$text
+		);
+		$text = (string) preg_replace(
+			array( '/\*\*(?=\S)(.+?)(?<=\S)\*\*/su', '/(?<![\w*])\*(?=[^\s*])([^*]+?)(?<=\S)\*(?![\w*])/u' ),
+			array( '<strong>$1</strong>', '<em>$1</em>' ),
+			esc_html( $text )
+		);
+		return strtr( $text, $links + array( "\x04" => '</u></a>', "\n" => '<br>' ) );
 	}
 
 	/** Links: http(s), mail, phone, a page anchor (#services) or a path on this site. */
@@ -566,6 +708,10 @@ class Templates {
 			'_book_online' => __( 'Book online', 'nori-for-elementor' ),
 			// The header's light/dark button: only on a site whose visitors can switch, so making a header never switches Dark Mode on.
 			'_dark_switch' => Plugin::instance()->modules->is_enabled( 'dark-mode' ) ? '1' : '',
+			// A long text's own headings sit one level under the section's, when it has one.
+			'_h2'          => $this->blank( $values['heading'] ?? null ) ? 'h2' : 'h3',
+			'_h3'          => $this->blank( $values['heading'] ?? null ) ? 'h3' : 'h4',
+			'_lists'       => $this->has_lists() ? '1' : '',
 		);
 
 		if ( false !== strpos( (string) wp_json_encode( $tree ), '"e-form"' ) ) {
@@ -973,7 +1119,8 @@ class Templates {
 			if ( $this->blank( $text ) ) {
 				return null;
 			}
-			$friendly[ self::TEXT_PROP[ $type ] ] = (string) $text;
+			// Line breaks in the owner's text show on the page too.
+			$friendly[ self::TEXT_PROP[ $type ] ] = in_array( $type, array( 'e-heading', 'e-paragraph' ), true ) ? str_replace( "\n", '<br>', (string) $text ) : (string) $text;
 		}
 		if ( isset( $node['link'] ) ) {
 			$url = $this->fill( $node['link'], $scope );
@@ -1197,6 +1344,8 @@ class Templates {
 	 * "headline" or "cta_primary.label" from the content; "item.title" from the loop.
 	 * "phone|tel" turns a phone number into a tel: link, "email|mailto" an address into a mailto: link,
 	 * "_index|num" a loop position into 01, 02…, "name|initials" a name into its initials.
+	 * For layout: "items|count" is how many there are, "items|pairs" the same but 2 for four (tablets),
+	 * "plans|plans" the columns for price cards; crowded() and poster_width() say what the others do.
 	 */
 	private function lookup( $path, array $scope ) {
 		$filter = '';
@@ -1213,6 +1362,18 @@ class Templates {
 		}
 		if ( 'count' === $filter ) {
 			return is_array( $value ) ? count( $value ) : 0;
+		}
+		if ( 'pairs' === $filter ) {
+			return is_array( $value ) && 4 === count( $value ) ? 2 : ( is_array( $value ) ? count( $value ) : 0 );
+		}
+		if ( 'crowded' === $filter ) {
+			return self::crowded( $value ) ? '1' : '';
+		}
+		if ( 'poster' === $filter ) {
+			return self::poster_width( $value );
+		}
+		if ( 'plans' === $filter || 'plans_tablet' === $filter ) {
+			return self::plan_columns( is_array( $value ) ? count( $value ) : 0, 'plans_tablet' === $filter );
 		}
 		if ( 'initials' === $filter ) {
 			$words = is_scalar( $value ) ? preg_split( '/\s+/', trim( (string) $value ) ) : array();
@@ -1239,6 +1400,42 @@ class Templates {
 			$value = is_array( $value ) && array_key_exists( $p, $value ) ? $value[ $p ] : null;
 		}
 		return $value;
+	}
+
+	/** Four numbers in a row with a long one among them, like $1,450: they take a smaller size to stay in their cards. */
+	private static function crowded( $items ) {
+		if ( ! is_array( $items ) || count( $items ) < 4 ) {
+			return false;
+		}
+		return self::longest_word( implode( ' ', array_filter( array_column( array_filter( $items, 'is_array' ), 'number' ), 'is_scalar' ) ) ) > 5;
+	}
+
+	/** The size of Billboard's big number as a share of the screen's width: the longer it is, the smaller. It sits in a column about a third of the screen wide. */
+	private static function poster_width( $number ) {
+		return (string) round( 48 / max( 2, self::longest_word( is_scalar( $number ) ? (string) $number : '' ) ), 1 );
+	}
+
+	/** Letters in the longest word: a text only breaks between words. */
+	private static function longest_word( $text ) {
+		return max( array_map( 'mb_strlen', preg_split( '/\s+/', (string) $text ) ) );
+	}
+
+	/**
+	 * Columns for price cards, so every card in a section is as wide as the others: one or two stay cards
+	 * (at most 440px, not bands across the page), three, five and six go three to a row, and the rest as many
+	 * as fit, up to four. Two to a row on tablets.
+	 */
+	private static function plan_columns( $n, $tablet = false ) {
+		if ( $n < 2 ) {
+			return 'minmax(0, 440px)';
+		}
+		if ( $tablet ) {
+			return 'repeat(2, minmax(0, 1fr))';
+		}
+		if ( 2 === $n ) {
+			return 'repeat(2, minmax(0, 440px))';
+		}
+		return in_array( $n, array( 3, 5, 6 ), true ) ? 'repeat(3, minmax(0, 1fr))' : 'repeat(auto-fit, minmax(max(250px, 22%), 1fr))';
 	}
 
 	private function set_anchor( array &$element, $anchor ) {
@@ -1273,6 +1470,21 @@ class Templates {
 		}
 		$e = $el->elements_manager->get_element_types( $type );
 		return $e ? get_class( $e ) : null;
+	}
+
+	/**
+	 * Whether this Elementor has the list element (an experiment in 4.3) in the shape the templates use:
+	 * bullet points are plain rows without it. show_markers has to be there, because the editor takes the
+	 * markers off a list that doesn't say so itself.
+	 */
+	private function has_lists() {
+		foreach ( array( 'e-list', 'e-list-item' ) as $type ) {
+			$class = $this->element_class( $type );
+			if ( ! $class || ! isset( $class::get_props_schema()['show_markers'] ) ) {
+				return false;
+			}
+		}
+		return $this->element_class( 'e-list-item-marker' ) && $this->element_class( 'e-list-item-content' );
 	}
 
 	/**

@@ -4576,29 +4576,34 @@
        ],
        "css": {
         "desktop": {
-         "flex-direction": "column",
-         "background": "var(surface)",
          "padding": {
           "block-start": "80px",
           "block-end": "80px",
-          "inline-start": "0px",
-          "inline-end": "0px"
+          "inline-start": "40px",
+          "inline-end": "40px"
          },
+         "flex-direction": "column",
+         "background": "var(surface)",
          "border-radius": "var(border-radius-l)"
+        },
+        "tablet": {
+         "padding": {
+          "block-start": "72px",
+          "block-end": "72px",
+          "inline-start": "30px",
+          "inline-end": "30px"
+         }
         },
         "mobile": {
          "border-radius": "28px",
          "padding": {
           "block-start": "48px",
           "block-end": "48px",
-          "inline-start": "0px",
-          "inline-end": "0px"
+          "inline-start": "16px",
+          "inline-end": "16px"
          }
         }
-       },
-       "classes": [
-        "section-gutter"
-       ]
+       }
       }
      ],
      "css": {

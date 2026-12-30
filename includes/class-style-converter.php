@@ -256,7 +256,7 @@ class Style_Converter {
 	}
 
 	/**
-	 * "12px" => [12, px]; "100%"; "-1px"; "1.5rem"; "200ms"; "auto"; 0 => [0, px].
+	 * "12px" => [12, px]; "100%"; "-1px"; "1.5rem"; "200ms"; "auto"; 0 => [0, px]; "min(160px, 8vw)" => [as is, custom].
 	 */
 	public function parse_size( $value ) {
 		if ( is_int( $value ) || is_float( $value ) ) {
@@ -273,6 +273,12 @@ class Style_Converter {
 			return [
 				'size' => '',
 				'unit' => 'auto',
+			];
+		}
+		if ( preg_match( '/^(min|max|clamp|calc)\([a-z0-9.,%+*\/ ()-]+\)$/i', $value ) ) {
+			return [
+				'size' => $value,
+				'unit' => 'custom', // Elementor's own unit for a size that's a CSS function.
 			];
 		}
 		if ( ! preg_match( '/^(-?\d*\.?\d+)\s*(px|%|em|rem|vw|vh|ch|vmin|vmax|s|ms|deg|rad|grad|turn|fr)?$/i', $value, $m ) ) {

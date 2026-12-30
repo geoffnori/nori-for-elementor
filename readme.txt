@@ -5,7 +5,7 @@ Tags: elementor, atomic, global classes, animations, design system
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.32.0
+Stable tag: 0.33.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,13 +31,14 @@ See every class, module and page template, with live demos, at [noriforelement.c
 
 * Ten styles to pick from: Studio (quiet and editorial, with large type, lots of white space and hairline rules), Bento (friendly and bold, with rounded tiles in mixed sizes and whole tiles in your accent color), Billboard (poster-sized type and full-width video, with your name across the page and the video playing inside the letters), Lens (refined and full width, with headlines that rise in word by word and a video that opens to the full screen as you scroll), Punch (bold and playful, with thick outlines, a tilted sticker and a ticker of your services), Bloom (soft and warm, with an arch-topped photo, rounded panels and pill buttons), Ledger (tidy and businesslike, with a contact strip, a left rail that labels each section and ruled rows), Field (rugged and outdoorsy, with a dark hero, a pennant badge and a signpost note), Pinboard (handmade and personal, with taped photos, pinned index cards and sticky notes) and Window (modern and app-like, with app windows, quick links and your services as tabs).
 * Seventy ready-made pages, seven in each style: Home, Services, About, Our work, Pricing, Book and Contact, shown as a grid of screenshots. One click makes a draft page with sample text.
-* Pages are built from seventeen sections (hero, services, about, steps, pricing, booking, numbers, logos, reviews, team, gallery, questions, call to action, contact, contact form and more), made of ordinary Atomic elements and Nori classes, so you can change anything in Elementor. Colors and type follow your brand preset and type scale, in light and dark mode.
+* Pages are built from twenty sections (hero, services, about, steps, pricing, booking, numbers, logos, reviews, team, profile, gallery, video, questions, call to action, contact, contact form, text, header and footer), made of ordinary Atomic elements and Nori classes, so you can change anything in Elementor. Colors and type follow your brand preset and type scale, in light and dark mode.
 * A site header and footer for the whole site, in any style: in Elementor Pro's Theme Builder when you have Pro, or as Elementor templates Nori shows on every page with the Hello Elementor theme. Edit them once and every page changes. When Dark Mode is on, a header you make has a light/dark button.
+* Three sections to add over MCP, in every style: Profile (one person's portrait, biography, credentials and license line), Video (a YouTube or Vimeo video, or an MP4, that visitors watch with sound) and Text (a privacy policy, terms or a disclosure, with headings, lists and links).
 * A contact form section (name, email, phone, message and up to four questions of your own) made of Elementor Pro's own form fields, which emails the address you give it. Without Elementor Pro the section shows an email button instead.
 
 **Built for MCP**
 
-* Nori is built to be driven over MCP (the Model Context Protocol). On WordPress 6.9 or later it adds twelve abilities that MCP clients, such as AI assistants, can call: check which versions of Elementor, Elementor Pro, Yoast SEO, Hello Elementor and Nori the site runs (read only), list the templates and modules, add the logo and photos to the media library, set up the site (starter design system, title, logo, header and footer, home page), apply a brand, set the fonts and type scale, make pages from the templates with your own text, change existing pages in place (one section or the whole page), set each page's SEO title, description and sharing image in Yoast SEO, and switch modules on.
+* Nori is built to be driven over MCP (the Model Context Protocol). On WordPress 6.9 or later it adds twelve abilities that MCP clients, such as AI assistants, can call: check which versions of Elementor, Elementor Pro, Yoast SEO, Hello Elementor and Nori the site runs (read only), list the templates and modules, add the logo, photos, videos and PDFs to the media library, set up the site (starter design system, title, logo, header and footer, home page), apply a brand, set the fonts and type scale, make pages from the templates with your own text, change existing pages in place (one section or the whole page), set each page's SEO title, description and sharing image in Yoast SEO, and switch modules on.
 * Only administrators can use them, with an application password. Nori never calls an AI service itself.
 * The same abilities are available to any code through WordPress's Abilities API.
 
@@ -100,11 +101,11 @@ Nori itself sends nothing to Nori or anyone else, with one exception for MCP cli
   * When you set up a bridge in WP Admin, your server and your browser read the form's public definition (field names, labels, required fields and privacy settings) from forms.hsforms.com (or your region's forms-<region>.hsforms.com). The request your server makes includes your site's address. You can also send one test entry to api.hsforms.com (or api-<region>.hsforms.com).
   * When a visitor submits a bridged form, their browser sends the entry to api.hsforms.com (or api-<region>.hsforms.com): the fields on the form (for example name and email), the page URL and title, the HubSpot tracking cookie (hubspotutk) if the visitor has one, and any utm_*/gclid values in the page URL. With the module's Respect privacy choices setting on (the default), the cookie is left out when the visitor has opted out: Global Privacy Control, declining HubSpot's cookie banner, or no marketing consent in a consent plugin that uses the WP Consent API.
   * HubSpot terms: https://legal.hubspot.com/terms-of-service · Privacy policy: https://legal.hubspot.com/privacy-policy
-* **Images you ask for (MCP abilities).** nori/add-image downloads an image from the https address the administrator's MCP client gives it, into your media library. Nothing about your site is sent beyond a normal web request.
+* **Files you ask for (MCP abilities).** nori/add-image downloads an image, a video or a PDF from the https address the administrator's MCP client gives it, into your media library. Nothing about your site is sent beyond a normal web request.
 * **Google Fonts and Adobe Fonts (Font Preconnect module).** Adds preconnect hints so visitors' browsers open a connection to fonts.googleapis.com / fonts.gstatic.com or use.typekit.net / p.typekit.net a little earlier. Nori loads no fonts itself; your theme or Elementor decides which fonts load. The browser's normal request data (IP address, user agent) goes to those hosts.
   * Google: https://policies.google.com/terms · https://policies.google.com/privacy
   * Adobe: https://www.adobe.com/legal/terms.html · https://www.adobe.com/privacy/policy.html
-* **YouTube and Vimeo (Lightbox and Video Carousel modules).** Only for videos you add to your pages. The player loads from www.youtube-nocookie.com or player.vimeo.com when a visitor presses play. In the Video Carousel, YouTube poster images load with the page from i.ytimg.com.
+* **YouTube and Vimeo (Lightbox and Video Carousel modules, and the Video section, which uses Lightbox).** Only for videos you add to your pages. The player loads from www.youtube-nocookie.com or player.vimeo.com when a visitor presses play. In the Video Carousel, YouTube poster images load with the page from i.ytimg.com.
   * YouTube: https://www.youtube.com/t/terms · https://policies.google.com/privacy
   * Vimeo: https://vimeo.com/terms · https://vimeo.com/privacy
 * **Google Calendar, Calendly and Mindbody (Booking section).** Only when you add a Booking section and give it your own booking page or Mindbody widget id. The page then shows that booking calendar: visitors' browsers load it from calendar.google.com, calendly.com or brandedweb.mindbodyonline.com (Mindbody's widget script) when they open the page, and what they enter to book goes to that service. Nothing is sent when you build the section.
@@ -134,6 +135,18 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 6. Button effects, each its own module with a live preview.
 
 == Changelog ==
+
+= 0.33.0 =
+* New: Over MCP, a Profile section for one person, like a doctor, an agent or an owner: a portrait shown whole, a short biography, credentials and a license line.
+* New: Over MCP, a Video section for a YouTube or Vimeo video, or an MP4, that visitors watch with sound. Nothing loads from YouTube or Vimeo until someone presses play.
+* New: Over MCP, a Text section for a privacy policy, terms or a disclosure, with headings, lists and links.
+* New: Over MCP, contact sections take a fax number, PDFs can be added to the media library, and the business details for search have types for medical practices, like a clinic, a physician or a pharmacy.
+* Improved: In Bloom, the round badge on the home page hangs from the bottom of the photo, so it no longer covers a face. This and the template changes below are for sections you make from now on.
+* Fixed: In every style, long numbers like 9,000+ or $1,450 stay inside their cards on tablets and small laptops. In Billboard, such a number could make the page scroll sideways.
+* Fixed: In every style, the price cards in a section are all the same width.
+* Fixed: In Bloom, the services and reviews keep a margin inside their panels, and the arch on the home page is centered on phones.
+* Fixed: In Bento, Bloom, Punch and Studio, the round initials beside a review are no longer squashed, and icons sit in the middle of their round marks.
+* Fixed: Line breaks in a section's text show on the page, and an empty item in a list no longer leaves an empty card or a lone icon.
 
 = 0.32.0 =
 * New: Over MCP, contact sections and footers take links to your profiles, like Instagram, Facebook or Google reviews.
@@ -182,10 +195,5 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 * New: The Contact section's "Call us" button and "Hours" title can have your own words.
 * Fixed: In a header Nori made with a logo for dark mode, both logos showed after Dark Mode was switched off. Now only the right one shows, and the light/dark button is hidden until Dark Mode is on again.
 * Fixed: In new Pinboard pages, the hero's sticky note no longer covers the photo's caption.
-
-= 0.28.0 =
-* New: Six more page template styles, each with all seven pages and a site header and footer: Punch (bold and playful, thick outlines and a tilted sticker), Bloom (soft and warm, arch-topped photo and rounded panels), Ledger (tidy and businesslike, a left rail and ruled rows), Field (rugged and outdoorsy, a dark hero and a pennant badge), Pinboard (handmade, taped photos and sticky notes) and Window (modern and app-like, app windows and services as tabs). That makes 70 ready-made pages in ten styles.
-* Improved: nori/list-templates takes an optional style, and its full answer is shorter (it no longer lists each page's sections).
-* Improved: Parts of a template that would be empty with only the required content are left out, so the Elementor editor shows no empty boxes. Pages you already made are unchanged.
 
 Older versions: https://noriforelement.com/changelog.html

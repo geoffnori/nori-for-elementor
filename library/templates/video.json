@@ -1,0 +1,3404 @@
+{
+ "key": "video",
+ "label": "Video",
+ "group": "page",
+ "order": 44,
+ "anchor": "video",
+ "description": "A video to watch with sound: a still picture with a play button that opens a YouTube or Vimeo video, or an MP4, over the page. Nothing loads from YouTube or Vimeo until a visitor presses play. Switches the Lightbox module on.",
+ "slots": {
+  "eyebrow": {
+   "label": "Eyebrow",
+   "type": "text",
+   "sample": "See us at work"
+  },
+  "heading": {
+   "label": "Heading",
+   "type": "text",
+   "required": true,
+   "sample": "A two-minute look at a visit"
+  },
+  "intro": {
+   "label": "Intro",
+   "type": "textarea",
+   "sample": "From the first call to a clean kitchen floor."
+  },
+  "video": {
+   "label": "Video",
+   "type": "video_link",
+   "required": true,
+   "sample": "sample"
+  },
+  "image": {
+   "label": "Still picture",
+   "type": "image",
+   "help": "A wide picture (16:9, 1600x900 or more) shown until the video plays: a frame from it, or a photo that belongs with it. Upload it: Nori never fetches one from YouTube. Without one the play button sits on your band color."
+  },
+  "length": {
+   "label": "Length",
+   "type": "text",
+   "help": "How long it is, like 2 min. Shown by the play button."
+  },
+  "cta": {
+   "label": "Button",
+   "type": "link",
+   "help": "A button under the video, like Book a visit or More on our channel."
+  }
+ },
+ "variants": {
+  "studio": {
+   "label": "Studio: a wide still with a play button",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Video",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{eyebrow}",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "eyebrow"
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Video",
+         "children": [
+          {
+           "el": "e-image",
+           "image": "{image}",
+           "label": "Still picture",
+           "css": {
+            "desktop": {
+             "width": "100%",
+             "object-fit": "cover",
+             "position": "absolute",
+             "inset-block-start": "0px",
+             "inset-inline-start": "0px",
+             "height": "100%"
+            }
+           },
+           "if": "image"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Play button",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "play",
+             "css": {
+              "desktop": {
+               "width": "34px",
+               "height": "34px",
+               "color": "var(on-accent)"
+              }
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "width": "84px",
+             "height": "84px",
+             "background": "var(accent)",
+             "align-items": "center",
+             "justify-content": "center",
+             "z-index": "1"
+            },
+            "mobile": {
+             "width": "64px",
+             "height": "64px"
+            }
+           },
+           "classes": [
+            "border-radius-pill"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Watch",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Watch the video",
+             "classes": [
+              "type-label"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "tag": "span"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{length}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "tag": "span",
+             "if": "length"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": {
+              "block-start": "8px",
+              "block-end": "8px",
+              "inline-start": "18px",
+              "inline-end": "18px"
+             },
+             "flex-direction": "row",
+             "position": "absolute",
+             "inset-block-end": "20px",
+             "inset-inline-start": "20px",
+             "z-index": "1",
+             "width": "auto",
+             "align-items": "center",
+             "background": "var(background)"
+            },
+            "mobile": {
+             "inset-block-end": "12px",
+             "inset-inline-start": "12px",
+             "padding": {
+              "block-start": "6px",
+              "block-end": "6px",
+              "inline-start": "14px",
+              "inline-end": "14px"
+             }
+            }
+           },
+           "classes": [
+            "border-radius-pill",
+            "gap-xs"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "position": "relative",
+           "aspect-ratio": "16/9",
+           "background": "var(band)",
+           "align-items": "center",
+           "justify-content": "center"
+          }
+         },
+         "classes": [
+          "open-lightbox",
+          "card-border-radius"
+         ],
+         "tag": "a",
+         "link": "{video}"
+        },
+        {
+         "el": "button",
+         "link": "{cta}",
+         "classes": [
+          "btn-outline"
+         ],
+         "label": "Button",
+         "icon": "arrow-right",
+         "css": {
+          "desktop": {
+           "align-self": "flex-start"
+          }
+         },
+         "if": "cta"
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "bento": {
+   "label": "Bento: a video tile",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Video",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{eyebrow}",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "eyebrow"
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start"
+            }
+           },
+           "classes": [
+            "gap-xs"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": {
+            "block-start": "40px",
+            "block-end": "10px",
+            "inline-start": "0px",
+            "inline-end": "0px"
+           },
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          },
+          "mobile": {
+           "padding": {
+            "block-start": "24px",
+            "block-end": "4px",
+            "inline-start": "0px",
+            "inline-end": "0px"
+           }
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Video",
+         "children": [
+          {
+           "el": "e-image",
+           "image": "{image}",
+           "label": "Still picture",
+           "css": {
+            "desktop": {
+             "width": "100%",
+             "object-fit": "cover",
+             "position": "absolute",
+             "inset-block-start": "0px",
+             "inset-inline-start": "0px",
+             "height": "100%"
+            }
+           },
+           "if": "image"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Play button",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "play",
+             "css": {
+              "desktop": {
+               "width": "34px",
+               "height": "34px",
+               "color": "var(on-accent)"
+              }
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "width": "84px",
+             "height": "84px",
+             "background": "var(accent)",
+             "align-items": "center",
+             "justify-content": "center",
+             "z-index": "1"
+            },
+            "mobile": {
+             "width": "64px",
+             "height": "64px"
+            }
+           },
+           "classes": [
+            "border-radius-pill"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Watch",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Watch the video",
+             "classes": [
+              "type-label"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "tag": "span"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{length}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "tag": "span",
+             "if": "length"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": {
+              "block-start": "8px",
+              "block-end": "8px",
+              "inline-start": "18px",
+              "inline-end": "18px"
+             },
+             "flex-direction": "row",
+             "position": "absolute",
+             "inset-block-end": "20px",
+             "inset-inline-start": "20px",
+             "z-index": "1",
+             "width": "auto",
+             "align-items": "center",
+             "background": "var(background)"
+            },
+            "mobile": {
+             "inset-block-end": "12px",
+             "inset-inline-start": "12px",
+             "padding": {
+              "block-start": "6px",
+              "block-end": "6px",
+              "inline-start": "14px",
+              "inline-end": "14px"
+             }
+            }
+           },
+           "classes": [
+            "border-radius-pill",
+            "gap-xs"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "position": "relative",
+           "aspect-ratio": "16/9",
+           "background": "var(band)",
+           "align-items": "center",
+           "justify-content": "center"
+          },
+          "mobile": {
+           "border-radius": "18px"
+          }
+         },
+         "classes": [
+          "open-lightbox",
+          "card-border-radius"
+         ],
+         "tag": "a",
+         "link": "{video}"
+        },
+        {
+         "el": "button",
+         "link": "{cta}",
+         "classes": [
+          "btn-outline",
+          "btn-pill"
+         ],
+         "label": "Button",
+         "icon": "arrow-right",
+         "css": {
+          "desktop": {
+           "align-self": "flex-start"
+          }
+         },
+         "if": "cta"
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-s",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(surface)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-s"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "billboard": {
+   "label": "Billboard: an edge-to-edge still with a square play button",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Video",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{eyebrow}",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "eyebrow"
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2",
+              "all-caps"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Video",
+         "children": [
+          {
+           "el": "e-image",
+           "image": "{image}",
+           "label": "Still picture",
+           "css": {
+            "desktop": {
+             "width": "100%",
+             "object-fit": "cover",
+             "position": "absolute",
+             "inset-block-start": "0px",
+             "inset-inline-start": "0px",
+             "height": "100%"
+            }
+           },
+           "if": "image"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Play button",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "play",
+             "css": {
+              "desktop": {
+               "width": "34px",
+               "height": "34px",
+               "color": "var(on-accent)"
+              }
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "width": "84px",
+             "height": "84px",
+             "background": "var(accent)",
+             "border-radius": "0px",
+             "align-items": "center",
+             "justify-content": "center",
+             "z-index": "1"
+            },
+            "mobile": {
+             "width": "64px",
+             "height": "64px"
+            }
+           }
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Watch",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Watch the video",
+             "classes": [
+              "type-label"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "tag": "span"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{length}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "tag": "span",
+             "if": "length"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": {
+              "block-start": "8px",
+              "block-end": "8px",
+              "inline-start": "18px",
+              "inline-end": "18px"
+             },
+             "flex-direction": "row",
+             "position": "absolute",
+             "inset-block-end": "20px",
+             "inset-inline-start": "20px",
+             "z-index": "1",
+             "width": "auto",
+             "align-items": "center",
+             "background": "var(background)",
+             "border-radius": "0px"
+            },
+            "mobile": {
+             "inset-block-end": "12px",
+             "inset-inline-start": "12px",
+             "padding": {
+              "block-start": "6px",
+              "block-end": "6px",
+              "inline-start": "14px",
+              "inline-end": "14px"
+             }
+            }
+           },
+           "classes": [
+            "gap-xs"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "position": "relative",
+           "aspect-ratio": "16/9",
+           "overflow": "hidden",
+           "background": "var(band)",
+           "align-items": "center",
+           "justify-content": "center"
+          }
+         },
+         "classes": [
+          "open-lightbox"
+         ],
+         "tag": "a",
+         "link": "{video}"
+        },
+        {
+         "el": "button",
+         "link": "{cta}",
+         "classes": [
+          "btn-outline",
+          "btn-lg",
+          "btn-sharp"
+         ],
+         "label": "Button",
+         "icon": "arrow-right",
+         "css": {
+          "desktop": {
+           "align-self": "flex-start"
+          }
+         },
+         "if": "cta"
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1600",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "lens": {
+   "label": "Lens: a wide rounded still with a play button",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Video",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{eyebrow}",
+             "classes": [
+              "type-overline"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "if": "eyebrow"
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2",
+              "headline-refined"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Video",
+         "children": [
+          {
+           "el": "e-image",
+           "image": "{image}",
+           "label": "Still picture",
+           "css": {
+            "desktop": {
+             "width": "100%",
+             "object-fit": "cover",
+             "position": "absolute",
+             "inset-block-start": "0px",
+             "inset-inline-start": "0px",
+             "height": "100%"
+            }
+           },
+           "if": "image"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Play button",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "play",
+             "css": {
+              "desktop": {
+               "width": "34px",
+               "height": "34px",
+               "color": "var(on-accent)"
+              }
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "width": "84px",
+             "height": "84px",
+             "background": "var(accent)",
+             "align-items": "center",
+             "justify-content": "center",
+             "z-index": "1"
+            },
+            "mobile": {
+             "width": "64px",
+             "height": "64px"
+            }
+           },
+           "classes": [
+            "border-radius-pill"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Watch",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Watch the video",
+             "classes": [
+              "type-label"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "tag": "span"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{length}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "tag": "span",
+             "if": "length"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": {
+              "block-start": "8px",
+              "block-end": "8px",
+              "inline-start": "18px",
+              "inline-end": "18px"
+             },
+             "flex-direction": "row",
+             "position": "absolute",
+             "inset-block-end": "20px",
+             "inset-inline-start": "20px",
+             "z-index": "1",
+             "width": "auto",
+             "align-items": "center",
+             "background": "var(background)"
+            },
+            "mobile": {
+             "inset-block-end": "12px",
+             "inset-inline-start": "12px",
+             "padding": {
+              "block-start": "6px",
+              "block-end": "6px",
+              "inline-start": "14px",
+              "inline-end": "14px"
+             }
+            }
+           },
+           "classes": [
+            "border-radius-pill",
+            "gap-xs"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "position": "relative",
+           "aspect-ratio": "16/9",
+           "background": "var(band)",
+           "align-items": "center",
+           "justify-content": "center"
+          },
+          "mobile": {
+           "border-radius": "22px"
+          }
+         },
+         "classes": [
+          "open-lightbox",
+          "card-border-radius"
+         ],
+         "tag": "a",
+         "link": "{video}"
+        },
+        {
+         "el": "button",
+         "link": "{cta}",
+         "classes": [
+          "btn-outline",
+          "btn-lg",
+          "btn-pill"
+         ],
+         "label": "Button",
+         "icon": "arrow-right",
+         "css": {
+          "desktop": {
+           "align-self": "flex-start"
+          }
+         },
+         "if": "cta"
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1400",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "punch": {
+   "label": "Punch: a still with a hard edge and a play button",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Video",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-flexbox",
+             "label": "Eyebrow",
+             "children": [
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Mark",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "14px",
+                 "width": "14px",
+                 "background": "var(accent)",
+                 "border-width": "2px",
+                 "border-style": "solid",
+                 "border-color": "var(primary)"
+                }
+               }
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{eyebrow}",
+               "classes": [
+                "type-label"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px"
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "align-items": "center",
+               "width": "auto"
+              }
+             },
+             "if": "eyebrow",
+             "classes": [
+              "gap-xs"
+             ]
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Video",
+         "children": [
+          {
+           "el": "e-image",
+           "image": "{image}",
+           "label": "Still picture",
+           "css": {
+            "desktop": {
+             "width": "100%",
+             "object-fit": "cover",
+             "position": "absolute",
+             "inset-block-start": "0px",
+             "inset-inline-start": "0px",
+             "height": "100%"
+            }
+           },
+           "if": "image"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Play button",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "play",
+             "css": {
+              "desktop": {
+               "width": "34px",
+               "height": "34px",
+               "color": "var(on-accent)"
+              }
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "width": "84px",
+             "height": "84px",
+             "background": "var(accent)",
+             "align-items": "center",
+             "justify-content": "center",
+             "z-index": "1",
+             "border-width": {
+              "block-start": "2px",
+              "inline-end": "4px",
+              "block-end": "4px",
+              "inline-start": "2px"
+             },
+             "border-style": "solid",
+             "border-color": "var(primary)"
+            },
+            "mobile": {
+             "width": "64px",
+             "height": "64px"
+            }
+           },
+           "classes": [
+            "border-radius-pill"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Watch",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Watch the video",
+             "classes": [
+              "type-label"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "tag": "span"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{length}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "tag": "span",
+             "if": "length"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": {
+              "block-start": "8px",
+              "block-end": "8px",
+              "inline-start": "18px",
+              "inline-end": "18px"
+             },
+             "flex-direction": "row",
+             "position": "absolute",
+             "inset-block-end": "20px",
+             "inset-inline-start": "20px",
+             "z-index": "1",
+             "width": "auto",
+             "align-items": "center",
+             "background": "var(background)",
+             "border-width": "2px",
+             "border-style": "solid",
+             "border-color": "var(primary)"
+            },
+            "mobile": {
+             "inset-block-end": "12px",
+             "inset-inline-start": "12px",
+             "padding": {
+              "block-start": "6px",
+              "block-end": "6px",
+              "inline-start": "14px",
+              "inline-end": "14px"
+             }
+            }
+           },
+           "classes": [
+            "border-radius-pill",
+            "gap-xs"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "position": "relative",
+           "aspect-ratio": "16/9",
+           "overflow": "hidden",
+           "background": "var(band)",
+           "align-items": "center",
+           "justify-content": "center",
+           "border-width": {
+            "block-start": "2px",
+            "inline-end": "9px",
+            "block-end": "9px",
+            "inline-start": "2px"
+           },
+           "border-style": "solid",
+           "border-color": "var(primary)",
+           "border-radius": "var(border-radius-s)"
+          }
+         },
+         "classes": [
+          "open-lightbox"
+         ],
+         "tag": "a",
+         "link": "{video}"
+        },
+        {
+         "el": "button",
+         "link": "{cta}",
+         "classes": [
+          "btn-outline",
+          "btn-lg"
+         ],
+         "label": "Button",
+         "icon": "arrow-right",
+         "css": {
+          "desktop": {
+           "align-self": "flex-start",
+           "border-width": {
+            "block-start": "2px",
+            "inline-end": "4px",
+            "block-end": "4px",
+            "inline-start": "2px"
+           },
+           "border-style": "solid",
+           "border-color": "var(primary)",
+           "background": "var(background)"
+          }
+         },
+         "if": "cta"
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(surface)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "bloom": {
+   "label": "Bloom: a softly rounded still with a play button",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Video",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-flexbox",
+             "label": "Eyebrow",
+             "children": [
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Dot",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "10px",
+                 "width": "10px",
+                 "background": "var(accent)"
+                }
+               },
+               "classes": [
+                "border-radius-pill"
+               ]
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{eyebrow}",
+               "classes": [
+                "type-label"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px"
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "align-items": "center",
+               "width": "auto",
+               "align-self": "flex-start"
+              }
+             },
+             "if": "eyebrow",
+             "classes": [
+              "gap-xs"
+             ]
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Video",
+         "children": [
+          {
+           "el": "e-image",
+           "image": "{image}",
+           "label": "Still picture",
+           "css": {
+            "desktop": {
+             "width": "100%",
+             "object-fit": "cover",
+             "position": "absolute",
+             "inset-block-start": "0px",
+             "inset-inline-start": "0px",
+             "height": "100%"
+            }
+           },
+           "if": "image"
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Play button",
+           "children": [
+            {
+             "el": "e-svg",
+             "icon": "play",
+             "css": {
+              "desktop": {
+               "width": "34px",
+               "height": "34px",
+               "color": "var(on-accent)"
+              }
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "width": "84px",
+             "height": "84px",
+             "background": "var(accent)",
+             "align-items": "center",
+             "justify-content": "center",
+             "z-index": "1"
+            },
+            "mobile": {
+             "width": "64px",
+             "height": "64px"
+            }
+           },
+           "classes": [
+            "border-radius-pill"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Watch",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "Watch the video",
+             "classes": [
+              "type-label"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px"
+              }
+             },
+             "tag": "span"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{length}",
+             "classes": [
+              "type-small"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px"
+              }
+             },
+             "tag": "span",
+             "if": "length"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": {
+              "block-start": "8px",
+              "block-end": "8px",
+              "inline-start": "18px",
+              "inline-end": "18px"
+             },
+             "flex-direction": "row",
+             "position": "absolute",
+             "inset-block-end": "20px",
+             "inset-inline-start": "20px",
+             "z-index": "1",
+             "width": "auto",
+             "align-items": "center",
+             "background": "var(background)"
+            },
+            "mobile": {
+             "inset-block-end": "12px",
+             "inset-inline-start": "12px",
+             "padding": {
+              "block-start": "6px",
+              "block-end": "6px",
+              "inline-start": "14px",
+              "inline-end": "14px"
+             }
+            }
+           },
+           "classes": [
+            "border-radius-pill",
+            "gap-xs"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "position": "relative",
+           "aspect-ratio": "16/9",
+           "overflow": "hidden",
+           "background": "var(band)",
+           "align-items": "center",
+           "justify-content": "center",
+           "border-radius": "var(border-radius-l)"
+          },
+          "mobile": {
+           "border-radius": "28px"
+          }
+         },
+         "classes": [
+          "open-lightbox"
+         ],
+         "tag": "a",
+         "link": "{video}"
+        },
+        {
+         "el": "button",
+         "link": "{cta}",
+         "classes": [
+          "btn-outline",
+          "btn-lg",
+          "btn-pill"
+         ],
+         "label": "Button",
+         "icon": "arrow-right",
+         "css": {
+          "desktop": {
+           "align-self": "flex-start"
+          }
+         },
+         "if": "cta"
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "ledger": {
+   "label": "Ledger: a square-cornered still beside the rail",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Video",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-grid",
+         "label": "Rail and content",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Rail",
+           "children": [
+            {
+             "el": "e-flexbox",
+             "label": "Eyebrow",
+             "children": [
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Mark",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "11px",
+                 "width": "11px",
+                 "background": "var(accent)"
+                }
+               }
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{eyebrow}",
+               "classes": [
+                "type-label"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px"
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "align-items": "center",
+               "width": "auto"
+              }
+             },
+             "if": "eyebrow",
+             "classes": [
+              "gap-xs"
+             ]
+            },
+            {
+             "el": "e-svg",
+             "shape": true,
+             "label": "Hold",
+             "css": {
+              "desktop": {
+               "display": "block",
+               "height": "0px",
+               "width": "0px"
+              }
+             },
+             "unless": "eyebrow"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "position": "sticky",
+             "inset-block-start": "32px",
+             "align-self": "start"
+            },
+            "mobile": {
+             "position": "relative",
+             "inset-block-start": "0px"
+            }
+           },
+           "classes": [
+            "gap-xs"
+           ]
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Content",
+           "children": [
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            },
+            {
+             "el": "e-paragraph",
+             "text": "{intro}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "max-width": "640px"
+              }
+             },
+             "if": "intro"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Video",
+             "children": [
+              {
+               "el": "e-image",
+               "image": "{image}",
+               "label": "Still picture",
+               "css": {
+                "desktop": {
+                 "width": "100%",
+                 "object-fit": "cover",
+                 "position": "absolute",
+                 "inset-block-start": "0px",
+                 "inset-inline-start": "0px",
+                 "height": "100%"
+                }
+               },
+               "if": "image"
+              },
+              {
+               "el": "e-flexbox",
+               "label": "Play button",
+               "children": [
+                {
+                 "el": "e-svg",
+                 "icon": "play",
+                 "css": {
+                  "desktop": {
+                   "width": "34px",
+                   "height": "34px",
+                   "color": "var(on-accent)"
+                  }
+                 }
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": "0px",
+                 "flex-direction": "row",
+                 "width": "84px",
+                 "height": "84px",
+                 "background": "var(accent)",
+                 "border-radius": "0px",
+                 "align-items": "center",
+                 "justify-content": "center",
+                 "z-index": "1"
+                },
+                "mobile": {
+                 "width": "64px",
+                 "height": "64px"
+                }
+               }
+              },
+              {
+               "el": "e-flexbox",
+               "label": "Watch",
+               "children": [
+                {
+                 "el": "e-paragraph",
+                 "text": "Watch the video",
+                 "classes": [
+                  "type-label"
+                 ],
+                 "css": {
+                  "desktop": {
+                   "color": "var(primary)",
+                   "margin": "0px"
+                  }
+                 },
+                 "tag": "span"
+                },
+                {
+                 "el": "e-paragraph",
+                 "text": "{length}",
+                 "classes": [
+                  "type-small"
+                 ],
+                 "css": {
+                  "desktop": {
+                   "color": "var(muted)",
+                   "margin": "0px"
+                  }
+                 },
+                 "tag": "span",
+                 "if": "length"
+                }
+               ],
+               "css": {
+                "desktop": {
+                 "padding": {
+                  "block-start": "8px",
+                  "block-end": "8px",
+                  "inline-start": "18px",
+                  "inline-end": "18px"
+                 },
+                 "flex-direction": "row",
+                 "position": "absolute",
+                 "inset-block-end": "20px",
+                 "inset-inline-start": "20px",
+                 "z-index": "1",
+                 "width": "auto",
+                 "align-items": "center",
+                 "background": "var(background)",
+                 "border-radius": "0px"
+                },
+                "mobile": {
+                 "inset-block-end": "12px",
+                 "inset-inline-start": "12px",
+                 "padding": {
+                  "block-start": "6px",
+                  "block-end": "6px",
+                  "inline-start": "14px",
+                  "inline-end": "14px"
+                 }
+                }
+               },
+               "classes": [
+                "gap-xs"
+               ]
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "position": "relative",
+               "aspect-ratio": "16/9",
+               "overflow": "hidden",
+               "background": "var(band)",
+               "align-items": "center",
+               "justify-content": "center"
+              }
+             },
+             "classes": [
+              "open-lightbox"
+             ],
+             "tag": "a",
+             "link": "{video}"
+            },
+            {
+             "el": "button",
+             "link": "{cta}",
+             "classes": [
+              "btn-outline",
+              "btn-lg",
+              "btn-sharp"
+             ],
+             "label": "Button",
+             "icon": "arrow-right",
+             "css": {
+              "desktop": {
+               "align-self": "flex-start"
+              }
+             },
+             "if": "cta"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "stretch"
+            }
+           },
+           "classes": [
+            "gap-m"
+           ]
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "grid-template-rows": "auto",
+           "grid-template-columns": "minmax(0, 1fr) minmax(0, 3fr)",
+           "align-items": "start"
+          },
+          "mobile": {
+           "grid-template-columns": "minmax(0, 1fr)",
+           "gap": "16px"
+          }
+         },
+         "classes": [
+          "gap-l"
+         ]
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": {
+          "block-start": "0px",
+          "block-end": "72px",
+          "inline-start": "0px",
+          "inline-end": "0px"
+         },
+         "flex-direction": "column",
+         "align-items": "stretch",
+         "border-width": {
+          "block-start": "0px",
+          "inline-end": "0px",
+          "block-end": "2px",
+          "inline-start": "0px"
+         },
+         "border-style": "solid",
+         "border-color": "var(primary)"
+        },
+        "mobile": {
+         "padding": {
+          "block-start": "0px",
+          "block-end": "48px",
+          "inline-start": "0px",
+          "inline-end": "0px"
+         }
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      },
+      "mobile": {
+       "padding": {
+        "block-start": "48px",
+        "block-end": "0px",
+        "inline-start": "18px",
+        "inline-end": "18px"
+       }
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "field": {
+   "label": "Field: a framed still with a play button",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Video",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-flexbox",
+             "label": "Eyebrow",
+             "children": [
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Mark",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "11px",
+                 "width": "11px",
+                 "background": "var(accent)",
+                 "border-width": "2px",
+                 "border-style": "solid",
+                 "border-color": "var(primary)",
+                 "transform": {
+                  "transform-functions": [
+                   {
+                    "$$type": "transform-rotate",
+                    "x": "0deg",
+                    "y": "0deg",
+                    "z": "45deg"
+                   }
+                  ]
+                 }
+                }
+               }
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{eyebrow}",
+               "classes": [
+                "type-label"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px"
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "align-items": "center",
+               "width": "auto"
+              }
+             },
+             "if": "eyebrow",
+             "classes": [
+              "gap-s"
+             ]
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Photo frame",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Video",
+           "children": [
+            {
+             "el": "e-image",
+             "image": "{image}",
+             "label": "Still picture",
+             "css": {
+              "desktop": {
+               "width": "100%",
+               "object-fit": "cover",
+               "position": "absolute",
+               "inset-block-start": "0px",
+               "inset-inline-start": "0px",
+               "height": "100%"
+              }
+             },
+             "if": "image"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Play button",
+             "children": [
+              {
+               "el": "e-svg",
+               "icon": "play",
+               "css": {
+                "desktop": {
+                 "width": "34px",
+                 "height": "34px",
+                 "color": "var(on-accent)"
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "width": "84px",
+               "height": "84px",
+               "background": "var(accent)",
+               "align-items": "center",
+               "justify-content": "center",
+               "z-index": "1"
+              },
+              "mobile": {
+               "width": "64px",
+               "height": "64px"
+              }
+             },
+             "classes": [
+              "border-radius-pill"
+             ]
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Watch",
+             "children": [
+              {
+               "el": "e-paragraph",
+               "text": "Watch the video",
+               "classes": [
+                "type-label"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px"
+                }
+               },
+               "tag": "span"
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{length}",
+               "classes": [
+                "type-small"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(muted)",
+                 "margin": "0px"
+                }
+               },
+               "tag": "span",
+               "if": "length"
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": {
+                "block-start": "8px",
+                "block-end": "8px",
+                "inline-start": "18px",
+                "inline-end": "18px"
+               },
+               "flex-direction": "row",
+               "position": "absolute",
+               "inset-block-end": "20px",
+               "inset-inline-start": "20px",
+               "z-index": "1",
+               "width": "auto",
+               "align-items": "center",
+               "background": "var(background)"
+              },
+              "mobile": {
+               "inset-block-end": "12px",
+               "inset-inline-start": "12px",
+               "padding": {
+                "block-start": "6px",
+                "block-end": "6px",
+                "inline-start": "14px",
+                "inline-end": "14px"
+               }
+              }
+             },
+             "classes": [
+              "border-radius-pill",
+              "gap-xs"
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "position": "relative",
+             "aspect-ratio": "16/9",
+             "overflow": "hidden",
+             "background": "var(band)",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "open-lightbox"
+           ],
+           "tag": "a",
+           "link": "{video}"
+          },
+          {
+           "el": "e-svg",
+           "shape": true,
+           "label": "Top left",
+           "css": {
+            "desktop": {
+             "display": "block",
+             "height": "34px",
+             "position": "absolute",
+             "width": "34px",
+             "border-width": {
+              "block-start": "2px",
+              "block-end": "0px",
+              "inline-start": "2px",
+              "inline-end": "0px"
+             },
+             "border-style": "solid",
+             "border-color": "var(primary)",
+             "inset-block-start": "0px",
+             "inset-inline-start": "0px"
+            }
+           }
+          },
+          {
+           "el": "e-svg",
+           "shape": true,
+           "label": "Top right",
+           "css": {
+            "desktop": {
+             "display": "block",
+             "height": "34px",
+             "position": "absolute",
+             "width": "34px",
+             "border-width": {
+              "block-start": "2px",
+              "block-end": "0px",
+              "inline-start": "0px",
+              "inline-end": "2px"
+             },
+             "border-style": "solid",
+             "border-color": "var(primary)",
+             "inset-block-start": "0px",
+             "inset-inline-end": "0px"
+            }
+           }
+          },
+          {
+           "el": "e-svg",
+           "shape": true,
+           "label": "Bottom left",
+           "css": {
+            "desktop": {
+             "display": "block",
+             "height": "34px",
+             "position": "absolute",
+             "width": "34px",
+             "border-width": {
+              "block-start": "0px",
+              "block-end": "2px",
+              "inline-start": "2px",
+              "inline-end": "0px"
+             },
+             "border-style": "solid",
+             "border-color": "var(primary)",
+             "inset-block-end": "0px",
+             "inset-inline-start": "0px"
+            }
+           }
+          },
+          {
+           "el": "e-svg",
+           "shape": true,
+           "label": "Bottom right",
+           "css": {
+            "desktop": {
+             "display": "block",
+             "height": "34px",
+             "position": "absolute",
+             "width": "34px",
+             "border-width": {
+              "block-start": "0px",
+              "block-end": "2px",
+              "inline-start": "0px",
+              "inline-end": "2px"
+             },
+             "border-style": "solid",
+             "border-color": "var(primary)",
+             "inset-block-end": "0px",
+             "inset-inline-end": "0px"
+            }
+           }
+          }
+         ],
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "position": "relative"
+          }
+         },
+         "classes": [
+          "padding-xs"
+         ]
+        },
+        {
+         "el": "button",
+         "link": "{cta}",
+         "classes": [
+          "btn-outline",
+          "btn-lg"
+         ],
+         "label": "Button",
+         "icon": "arrow-right",
+         "css": {
+          "desktop": {
+           "align-self": "flex-start"
+          }
+         },
+         "if": "cta"
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "pinboard": {
+   "label": "Pinboard: a taped still with a play button",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Video",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{eyebrow}",
+             "classes": [
+              "type-lead"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(muted)",
+               "margin": "0px",
+               "font-family": "Caveat",
+               "font-weight": "700",
+               "font-size": "28px",
+               "line-height": "1.1em",
+               "transform": {
+                "transform-functions": [
+                 {
+                  "$$type": "transform-rotate",
+                  "x": "0deg",
+                  "y": "0deg",
+                  "z": "-2deg"
+                 }
+                ]
+               }
+              }
+             },
+             "if": "eyebrow"
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Paper",
+         "children": [
+          {
+           "el": "e-svg",
+           "shape": true,
+           "label": "Tape",
+           "css": {
+            "desktop": {
+             "display": "block",
+             "height": "30px",
+             "position": "absolute",
+             "width": "110px",
+             "background": "var(accent)",
+             "opacity": "80%",
+             "z-index": "2",
+             "inset-block-start": "-14px",
+             "inset-inline-start": "50%",
+             "margin": {
+              "block-start": "0px",
+              "block-end": "0px",
+              "inline-start": "-55px",
+              "inline-end": "0px"
+             },
+             "transform": {
+              "transform-functions": [
+               {
+                "$$type": "transform-rotate",
+                "x": "0deg",
+                "y": "0deg",
+                "z": "-4deg"
+               }
+              ]
+             }
+            }
+           }
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Video",
+           "children": [
+            {
+             "el": "e-image",
+             "image": "{image}",
+             "label": "Still picture",
+             "css": {
+              "desktop": {
+               "width": "100%",
+               "object-fit": "cover",
+               "position": "absolute",
+               "inset-block-start": "0px",
+               "inset-inline-start": "0px",
+               "height": "100%"
+              }
+             },
+             "if": "image"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Play button",
+             "children": [
+              {
+               "el": "e-svg",
+               "icon": "play",
+               "css": {
+                "desktop": {
+                 "width": "34px",
+                 "height": "34px",
+                 "color": "var(on-accent)"
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "width": "84px",
+               "height": "84px",
+               "background": "var(accent)",
+               "align-items": "center",
+               "justify-content": "center",
+               "z-index": "1"
+              },
+              "mobile": {
+               "width": "64px",
+               "height": "64px"
+              }
+             },
+             "classes": [
+              "border-radius-pill"
+             ]
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Watch",
+             "children": [
+              {
+               "el": "e-paragraph",
+               "text": "Watch the video",
+               "classes": [
+                "type-label"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px"
+                }
+               },
+               "tag": "span"
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{length}",
+               "classes": [
+                "type-small"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(muted)",
+                 "margin": "0px"
+                }
+               },
+               "tag": "span",
+               "if": "length"
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": {
+                "block-start": "8px",
+                "block-end": "8px",
+                "inline-start": "18px",
+                "inline-end": "18px"
+               },
+               "flex-direction": "row",
+               "position": "absolute",
+               "inset-block-end": "20px",
+               "inset-inline-start": "20px",
+               "z-index": "1",
+               "width": "auto",
+               "align-items": "center",
+               "background": "var(background)"
+              },
+              "mobile": {
+               "inset-block-end": "12px",
+               "inset-inline-start": "12px",
+               "padding": {
+                "block-start": "6px",
+                "block-end": "6px",
+                "inline-start": "14px",
+                "inline-end": "14px"
+               }
+              }
+             },
+             "classes": [
+              "border-radius-pill",
+              "gap-xs"
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "position": "relative",
+             "aspect-ratio": "16/9",
+             "overflow": "hidden",
+             "background": "var(band)",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "open-lightbox"
+           ],
+           "tag": "a",
+           "link": "{video}"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "flex-direction": "column",
+           "background": "var(background)",
+           "position": "relative",
+           "box-shadow": [
+            {
+             "hOffset": "0px",
+             "vOffset": "16px",
+             "blur": "28px",
+             "spread": "-16px",
+             "color": "rgba(0, 0, 0, 0.45)"
+            }
+           ]
+          }
+         },
+         "classes": [
+          "padding-xs"
+         ]
+        },
+        {
+         "el": "button",
+         "link": "{cta}",
+         "classes": [
+          "btn-secondary",
+          "btn-lg"
+         ],
+         "label": "Button",
+         "icon": "arrow-right",
+         "css": {
+          "desktop": {
+           "align-self": "flex-start"
+          }
+         },
+         "if": "cta"
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(surface)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  },
+  "window": {
+   "label": "Window: a video in an app window",
+   "tree": [
+    {
+     "el": "e-flexbox",
+     "label": "Video",
+     "children": [
+      {
+       "el": "e-flexbox",
+       "label": "Inner",
+       "children": [
+        {
+         "el": "e-flexbox",
+         "label": "Top",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Heading",
+           "children": [
+            {
+             "el": "e-paragraph",
+             "text": "{eyebrow}",
+             "classes": [
+              "type-label",
+              "border-radius-pill"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "margin": "0px",
+               "background": "var(surface)",
+               "padding": {
+                "block-start": "4px",
+                "block-end": "4px",
+                "inline-start": "12px",
+                "inline-end": "12px"
+               },
+               "align-self": "flex-start"
+              }
+             },
+             "if": "eyebrow"
+            },
+            {
+             "el": "e-heading",
+             "text": "{heading}",
+             "classes": [
+              "type-h2"
+             ],
+             "css": {
+              "desktop": {
+               "color": "var(primary)",
+               "max-width": "760px"
+              }
+             },
+             "tag": "h2"
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "column",
+             "align-items": "flex-start",
+             "flex": {
+              "flexGrow": 1,
+              "flexShrink": 1,
+              "flexBasis": "420px"
+             }
+            }
+           },
+           "classes": [
+            "gap-s"
+           ]
+          },
+          {
+           "el": "e-paragraph",
+           "text": "{intro}",
+           "classes": [
+            "type-body"
+           ],
+           "css": {
+            "desktop": {
+             "color": "var(muted)",
+             "margin": "0px",
+             "max-width": "420px"
+            }
+           },
+           "if": "intro"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "row",
+           "justify-content": "space-between",
+           "align-items": "flex-end",
+           "flex-wrap": "wrap"
+          }
+         },
+         "classes": [
+          "gap-m"
+         ]
+        },
+        {
+         "el": "e-flexbox",
+         "label": "Window",
+         "children": [
+          {
+           "el": "e-flexbox",
+           "label": "Title bar",
+           "children": [
+            {
+             "el": "e-flexbox",
+             "label": "Dots",
+             "children": [
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Dot",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "11px",
+                 "width": "11px",
+                 "background": "var(line)"
+                }
+               },
+               "classes": [
+                "border-radius-pill"
+               ]
+              },
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Dot",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "11px",
+                 "width": "11px",
+                 "background": "var(line)"
+                }
+               },
+               "classes": [
+                "border-radius-pill"
+               ]
+              },
+              {
+               "el": "e-svg",
+               "shape": true,
+               "label": "Dot",
+               "css": {
+                "desktop": {
+                 "display": "block",
+                 "height": "11px",
+                 "width": "11px",
+                 "background": "var(line)"
+                }
+               },
+               "classes": [
+                "border-radius-pill"
+               ]
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "gap": "7px",
+               "width": "auto"
+              }
+             }
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": {
+              "block-start": "11px",
+              "block-end": "11px",
+              "inline-start": "16px",
+              "inline-end": "16px"
+             },
+             "flex-direction": "row",
+             "align-items": "center",
+             "background": "var(surface)",
+             "border-width": {
+              "block-start": "0px",
+              "inline-end": "0px",
+              "block-end": "1px",
+              "inline-start": "0px"
+             },
+             "border-style": "solid",
+             "border-color": "var(line)"
+            }
+           }
+          },
+          {
+           "el": "e-flexbox",
+           "label": "Video",
+           "children": [
+            {
+             "el": "e-image",
+             "image": "{image}",
+             "label": "Still picture",
+             "css": {
+              "desktop": {
+               "width": "100%",
+               "object-fit": "cover",
+               "position": "absolute",
+               "inset-block-start": "0px",
+               "inset-inline-start": "0px",
+               "height": "100%"
+              }
+             },
+             "if": "image"
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Play button",
+             "children": [
+              {
+               "el": "e-svg",
+               "icon": "play",
+               "css": {
+                "desktop": {
+                 "width": "34px",
+                 "height": "34px",
+                 "color": "var(on-accent)"
+                }
+               }
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": "0px",
+               "flex-direction": "row",
+               "width": "84px",
+               "height": "84px",
+               "background": "var(accent)",
+               "align-items": "center",
+               "justify-content": "center",
+               "z-index": "1"
+              },
+              "mobile": {
+               "width": "64px",
+               "height": "64px"
+              }
+             },
+             "classes": [
+              "border-radius-pill"
+             ]
+            },
+            {
+             "el": "e-flexbox",
+             "label": "Watch",
+             "children": [
+              {
+               "el": "e-paragraph",
+               "text": "Watch the video",
+               "classes": [
+                "type-label"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(primary)",
+                 "margin": "0px"
+                }
+               },
+               "tag": "span"
+              },
+              {
+               "el": "e-paragraph",
+               "text": "{length}",
+               "classes": [
+                "type-small"
+               ],
+               "css": {
+                "desktop": {
+                 "color": "var(muted)",
+                 "margin": "0px"
+                }
+               },
+               "tag": "span",
+               "if": "length"
+              }
+             ],
+             "css": {
+              "desktop": {
+               "padding": {
+                "block-start": "8px",
+                "block-end": "8px",
+                "inline-start": "18px",
+                "inline-end": "18px"
+               },
+               "flex-direction": "row",
+               "position": "absolute",
+               "inset-block-end": "20px",
+               "inset-inline-start": "20px",
+               "z-index": "1",
+               "width": "auto",
+               "align-items": "center",
+               "background": "var(background)"
+              },
+              "mobile": {
+               "inset-block-end": "12px",
+               "inset-inline-start": "12px",
+               "padding": {
+                "block-start": "6px",
+                "block-end": "6px",
+                "inline-start": "14px",
+                "inline-end": "14px"
+               }
+              }
+             },
+             "classes": [
+              "border-radius-pill",
+              "gap-xs"
+             ]
+            }
+           ],
+           "css": {
+            "desktop": {
+             "padding": "0px",
+             "flex-direction": "row",
+             "position": "relative",
+             "aspect-ratio": "16/9",
+             "overflow": "hidden",
+             "background": "var(band)",
+             "align-items": "center",
+             "justify-content": "center"
+            }
+           },
+           "classes": [
+            "open-lightbox"
+           ],
+           "tag": "a",
+           "link": "{video}"
+          }
+         ],
+         "css": {
+          "desktop": {
+           "padding": "0px",
+           "flex-direction": "column",
+           "background": "var(background)",
+           "overflow": "hidden",
+           "border-width": "1px",
+           "border-style": "solid",
+           "border-color": "var(line)",
+           "box-shadow": [
+            {
+             "hOffset": "0px",
+             "vOffset": "24px",
+             "blur": "48px",
+             "spread": "-28px",
+             "color": "rgba(20, 20, 40, 0.35)"
+            }
+           ],
+           "border-radius": "var(border-radius-s)"
+          }
+         }
+        },
+        {
+         "el": "button",
+         "link": "{cta}",
+         "classes": [
+          "btn-outline",
+          "btn-lg"
+         ],
+         "label": "Button",
+         "icon": "arrow-right",
+         "css": {
+          "desktop": {
+           "align-self": "flex-start"
+          }
+         },
+         "if": "cta"
+        }
+       ],
+       "css": {
+        "desktop": {
+         "padding": "0px",
+         "flex-direction": "column",
+         "align-items": "stretch"
+        }
+       },
+       "classes": [
+        "container-max-1200",
+        "gap-l",
+        "scroll-anim"
+       ]
+      }
+     ],
+     "css": {
+      "desktop": {
+       "flex-direction": "column",
+       "background": "var(background)"
+      }
+     },
+     "classes": [
+      "section-gutter",
+      "section-tb-padding-l"
+     ],
+     "tag": "section"
+    }
+   ]
+  }
+ }
+}

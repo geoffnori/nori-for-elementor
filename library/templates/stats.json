@@ -99,7 +99,23 @@
                 "margin": "0px",
                 "letter-spacing": "-0.04em"
                }
-              }
+              },
+              "unless": "items|crowded"
+             },
+             {
+              "el": "e-paragraph",
+              "text": "{item.number}",
+              "classes": [
+               "type-h1"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px",
+                "letter-spacing": "-0.04em"
+               }
+              },
+              "if": "items|crowded"
              },
              {
               "el": "e-paragraph",
@@ -139,6 +155,9 @@
            "padding": "0px",
            "grid-template-rows": "auto",
            "grid-template-columns": "repeat({items|count}, minmax(0, 1fr))"
+          },
+          "tablet": {
+           "grid-template-columns": "repeat({items|pairs}, minmax(0, 1fr))"
           },
           "mobile": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
@@ -231,7 +250,23 @@
                 "margin": "0px",
                 "letter-spacing": "-0.03em"
                }
-              }
+              },
+              "unless": "items|crowded"
+             },
+             {
+              "el": "e-paragraph",
+              "text": "{item.number}",
+              "classes": [
+               "type-h2"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px",
+                "letter-spacing": "-0.03em"
+               }
+              },
+              "if": "items|crowded"
              },
              {
               "el": "e-paragraph",
@@ -271,6 +306,9 @@
            "padding": "0px",
            "grid-template-rows": "auto",
            "grid-template-columns": "repeat({items|count}, minmax(0, 1fr))"
+          },
+          "tablet": {
+           "grid-template-columns": "repeat({items|pairs}, minmax(0, 1fr))"
           },
           "mobile": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
@@ -426,13 +464,13 @@
             "desktop": {
              "color": "var(on-accent)",
              "margin": "0px",
-             "font-size": "160px"
+             "font-size": "min(160px, {items.0.number|poster}vw)"
             },
             "tablet": {
-             "font-size": "120px"
+             "font-size": "min(120px, {items.0.number|poster}vw)"
             },
             "mobile": {
-             "font-size": "96px"
+             "font-size": "min(96px, {items.0.number|poster}vw * 2.8)"
             }
            }
           }
@@ -596,7 +634,23 @@
                 "color": "var(primary)",
                 "margin": "0px"
                }
-              }
+              },
+              "unless": "items|crowded"
+             },
+             {
+              "el": "e-paragraph",
+              "text": "{item.number}",
+              "classes": [
+               "type-h1",
+               "headline-refined"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px"
+               }
+              },
+              "if": "items|crowded"
              },
              {
               "el": "e-paragraph",
@@ -636,6 +690,9 @@
            "padding": "0px",
            "grid-template-rows": "auto",
            "grid-template-columns": "repeat({items|count}, minmax(0, 1fr))"
+          },
+          "tablet": {
+           "grid-template-columns": "repeat({items|pairs}, minmax(0, 1fr))"
           },
           "mobile": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
@@ -722,7 +779,23 @@
                 "margin": "0px",
                 "letter-spacing": "-0.03em"
                }
-              }
+              },
+              "unless": "items|crowded"
+             },
+             {
+              "el": "e-paragraph",
+              "text": "{item.number}",
+              "classes": [
+               "type-h2"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px",
+                "letter-spacing": "-0.03em"
+               }
+              },
+              "if": "items|crowded"
              },
              {
               "el": "e-paragraph",
@@ -769,6 +842,9 @@
            "padding": "0px",
            "grid-template-rows": "auto",
            "grid-template-columns": "repeat({items|count}, minmax(0, 1fr))"
+          },
+          "tablet": {
+           "grid-template-columns": "repeat({items|pairs}, minmax(0, 1fr))"
           },
           "mobile": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
@@ -854,7 +930,22 @@
                 "color": "var(primary)",
                 "margin": "0px"
                }
-              }
+              },
+              "unless": "items|crowded"
+             },
+             {
+              "el": "e-paragraph",
+              "text": "{item.number}",
+              "classes": [
+               "type-h2"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px"
+               }
+              },
+              "if": "items|crowded"
              },
              {
               "el": "e-paragraph",
@@ -894,6 +985,9 @@
            "padding": "0px",
            "grid-template-rows": "auto",
            "grid-template-columns": "repeat({items|count}, minmax(0, 1fr))"
+          },
+          "tablet": {
+           "grid-template-columns": "repeat({items|pairs}, minmax(0, 1fr))"
           },
           "mobile": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
@@ -979,7 +1073,22 @@
                 "color": "var(primary)",
                 "margin": "0px"
                }
-              }
+              },
+              "unless": "items|crowded"
+             },
+             {
+              "el": "e-paragraph",
+              "text": "{item.number}",
+              "classes": [
+               "type-h2"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px"
+               }
+              },
+              "if": "items|crowded"
              },
              {
               "el": "e-paragraph",
@@ -1020,6 +1129,9 @@
            "padding": "0px",
            "grid-template-rows": "auto",
            "grid-template-columns": "repeat({items|count}, minmax(0, 1fr))"
+          },
+          "tablet": {
+           "grid-template-columns": "repeat({items|pairs}, minmax(0, 1fr))"
           },
           "mobile": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
@@ -1134,7 +1246,22 @@
                 "color": "var(primary)",
                 "margin": "0px"
                }
-              }
+              },
+              "unless": "items|crowded"
+             },
+             {
+              "el": "e-paragraph",
+              "text": "{item.number}",
+              "classes": [
+               "type-h2"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px"
+               }
+              },
+              "if": "items|crowded"
              },
              {
               "el": "e-paragraph",
@@ -1181,6 +1308,9 @@
            "padding": "0px",
            "grid-template-rows": "auto",
            "grid-template-columns": "repeat({items|count}, minmax(0, 1fr))"
+          },
+          "tablet": {
+           "grid-template-columns": "repeat({items|pairs}, minmax(0, 1fr))"
           },
           "mobile": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
@@ -1266,7 +1396,22 @@
                 "color": "var(primary)",
                 "margin": "0px"
                }
-              }
+              },
+              "unless": "items|crowded"
+             },
+             {
+              "el": "e-paragraph",
+              "text": "{item.number}",
+              "classes": [
+               "type-h2"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px"
+               }
+              },
+              "if": "items|crowded"
              },
              {
               "el": "e-paragraph",
@@ -1313,6 +1458,9 @@
            "padding": "0px",
            "grid-template-rows": "auto",
            "grid-template-columns": "repeat({items|count}, minmax(0, 1fr))"
+          },
+          "tablet": {
+           "grid-template-columns": "repeat({items|pairs}, minmax(0, 1fr))"
           },
           "mobile": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"
@@ -1398,7 +1546,22 @@
                 "color": "var(primary)",
                 "margin": "0px"
                }
-              }
+              },
+              "unless": "items|crowded"
+             },
+             {
+              "el": "e-paragraph",
+              "text": "{item.number}",
+              "classes": [
+               "type-h2"
+              ],
+              "css": {
+               "desktop": {
+                "color": "var(primary)",
+                "margin": "0px"
+               }
+              },
+              "if": "items|crowded"
              },
              {
               "el": "e-paragraph",
@@ -1440,6 +1603,9 @@
            "padding": "0px",
            "grid-template-rows": "auto",
            "grid-template-columns": "repeat({items|count}, minmax(0, 1fr))"
+          },
+          "tablet": {
+           "grid-template-columns": "repeat({items|pairs}, minmax(0, 1fr))"
           },
           "mobile": {
            "grid-template-columns": "repeat(2, minmax(0, 1fr))"

@@ -1399,6 +1399,7 @@
                     "icon": "check",
                     "css": {
                      "desktop": {
+                      "line-height": "0px",
                       "width": "16px",
                       "height": "16px",
                       "color": "var(on-accent)"
@@ -1715,6 +1716,7 @@
                         "icon": "check",
                         "css": {
                          "desktop": {
+                          "line-height": "0px",
                           "width": "14px",
                           "height": "14px",
                           "color": "var(on-accent)"
@@ -2169,6 +2171,7 @@
                     "icon": "check",
                     "css": {
                      "desktop": {
+                      "line-height": "0px",
                       "width": "17px",
                       "height": "17px",
                       "color": "var(accent)"
