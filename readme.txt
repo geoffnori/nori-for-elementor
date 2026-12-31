@@ -5,7 +5,7 @@ Tags: elementor, atomic, global classes, animations, design system
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.33.0
+Stable tag: 0.33.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,6 +136,9 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 
 == Changelog ==
 
+= 0.33.1 =
+* Fixed: Split Reveal no longer cuts a sliver off the letters at the edges of a word. It showed in big headlines with tight letter spacing, like the Lens style's, and with italics and accents. Your text stays exactly where it was.
+
 = 0.33.0 =
 * New: Over MCP, a Profile section for one person, like a doctor, an agent or an owner: a portrait shown whole, a short biography, credentials and a license line.
 * New: Over MCP, a Video section for a YouTube or Vimeo video, or an MP4, that visitors watch with sound. Nothing loads from YouTube or Vimeo until someone presses play.
@@ -188,12 +191,5 @@ Nori's own JavaScript (assets/admin/app.js and the module scripts) is handwritte
 * Improved: In new headers, a wide logo is kept to 330px (190px on phones), so it no longer pushes the phone number and buttons onto a second row on most screens. It keeps its proportions, and headers you already have aren't changed.
 * Fixed: Reviews sections in Studio, Billboard and Lens show all six reviews. They left out any after the fourth.
 * Fixed: After deleting and reinstalling Nori, changing the type scale updates your type classes again. Classes you edited in Elementor are still left alone.
-
-= 0.29.0 =
-* New: Headers in all ten styles have a light/dark button when they're made with the Dark Mode module on. Headers you already have aren't changed: make the header again to add it, or put theme-toggle-np on any button.
-* New: A Contact form section in all ten styles, made of Elementor Pro's own form fields (name, email, phone and message), which emails the address you give it. Without Elementor Pro it shows an email button instead.
-* New: The Contact section's "Call us" button and "Hours" title can have your own words.
-* Fixed: In a header Nori made with a logo for dark mode, both logos showed after Dark Mode was switched off. Now only the right one shows, and the light/dark button is hidden until Dark Mode is on again.
-* Fixed: In new Pinboard pages, the hero's sticky note no longer covers the photo's caption.
 
 Older versions: https://noriforelement.com/changelog.html

@@ -1,7 +1,10 @@
 /* Nori: Split Reveal. Put .split-reveal-np on a heading or paragraph: its words rise into place one
    after another when it scrolls into view. Words are only hidden once the JS has split them, so the
    text is always readable without JavaScript, in the editor and with reduced motion. */
-.split-reveal-np.nori-sr .nori-sr-w { display: inline-block; overflow: hidden; vertical-align: top; padding-block-end: 0.08em; margin-block-end: -0.08em; }
+/* Each word rises from behind its own lower edge. Letters reach past their box (tight letter spacing, italics,
+   accents, a g), so the sides stay open and there is room above and below; the margins take that room back,
+   so no text moves. Browsers without clip keep hidden until the word has arrived. */
+.split-reveal-np.nori-sr .nori-sr-w { display: inline-block; overflow: hidden; overflow: visible clip; vertical-align: top; padding-block: 0.2em; margin-block: -0.2em; }
 .split-reveal-np.nori-sr .nori-sr-w > span {
 	display: inline-block;
 	transform: translateY(var(--nori-sr-distance, 105%));
@@ -11,6 +14,7 @@
 .split-reveal-np.nori-sr.nori-sr-in .nori-sr-w > span { transform: none; opacity: 1; }
 /* Once the entrance is over, the words are simply there (even if the transition never ran, as in a
    background tab). */
+.split-reveal-np.nori-sr.nori-sr-done .nori-sr-w { overflow: visible; }
 .split-reveal-np.nori-sr.nori-sr-done .nori-sr-w > span { transition: none; transform: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
 	.split-reveal-np.nori-sr .nori-sr-w > span { transform: none !important; opacity: 1 !important; transition: none !important; }
